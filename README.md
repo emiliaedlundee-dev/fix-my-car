@@ -1,0 +1,27 @@
+# Fix My Car
+
+A do-it-yourself car repair guide. Choose your car brand, model, year and engine, tap the part of the car that needs fixing, and follow a numbered step-by-step guide or open how-to videos on YouTube.
+
+- 16 car brands with their most common models
+- 141 repair jobs in 14 areas, from wiper blades to clutches
+- Difficulty, time, tools, safety warnings and steps for every job
+- Jobs marked **Workshop** are best left to a professional
+- Works offline once opened, and can be added to a phone's home screen
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The whole app |
+| `manifest.webmanifest` | Lets phones install the app on the home screen |
+| `sw.js` | Keeps the app working without internet |
+| `icon-*.png` | App icons |
+| `PRIVACY.md` | Privacy policy (needed for the app stores) |
+
+## Try it on your computer
+
+Download the files and double-click `index.html`.
+
+## Disclaimer
+
+All information is general guidance only, and all work is done at your own risk. If you are unsure or new to cars, take your car to a workshop. See the full disclaimer in the app.

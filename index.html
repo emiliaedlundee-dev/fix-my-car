@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix My Car</title>
+<meta name="claude:search" content="A do-it-yourself car repair guide app. Pick a car brand, model and year, tap a part of the car or a category such as brakes, battery, lights, wipers, filters, suspension, exhaust, cooling or clutch, search over 140 jobs, and open a part card with difficulty, time, tools, safety tips, numbered step-by-step instructions and a link to how-to videos on YouTube. Styled like a workshop service manual with a side-view car drawing that changes shape and colour to match the chosen model, such as hatchback, estate, SUV or van.">
+<meta name="theme-color" content="#d7261e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday, friendly and practical, for people who have never opened a bonnet
+   IDEA a workshop service manual: a cutaway car diagram with numbered zones, parts as catalogue cards
+   PICTURE a large side-view car drawing with tappable hotspots for each repair area
+   COLOUR white ground, charcoal ink, signal red accent, warm grey support; night charcoal
+   TYPE Barlow Condensed (garage signage lettering) + Barlow
+   LAYOUT brand chips across the top, car diagram full width, category tabs, parts grid; phone stacks the same order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181b);--ink:light-dark(#17191c,#eef0f2);--mut:light-dark(#5c6168,#a3a9b1);--line:light-dark(#dfe2e6,#2e3237);--card:light-dark(#f4f5f6,#1f2226);--red:light-dark(#d7261e,#ff5a4f);--redbg:light-dark(#fde9e7,#3a1d1b);--body:light-dark(#2b2f35,#c9ced5);--glass:light-dark(#bcd6e6,#4a6578);--tyre:light-dark(#22252a,#0b0c0e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(34px,6vw,52px);text-wrap:balance}
+h2{font-size:30px}
+h3{font-size:22px}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--red);color:#fff;padding-bottom:18px}
+header p{margin:6px 0 0;max-width:60ch;opacity:.95}
+.lab{font-size:14px;color:var(--mut);margin:0 0 8px;font-weight:600}
+header .lab{color:#fff;opacity:.9;margin-top:18px}
+.brands{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.brands button{flex:none;scroll-snap-align:start}
+button,input{font:inherit}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:#fff;color:#a3150f;border-color:#fff}
+.chip:focus-visible,.tab:focus-visible,.part:focus-visible,.btn:focus-visible,.hot:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+header .chip:focus-visible{outline-color:#fff}
+.model{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;max-width:820px}
+.f span,.model select,.model input,.diagram{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:center}
+.fig{position:relative;aspect-ratio:16/8;width:100%}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.hot{cursor:pointer}
+.hot circle.d{fill:var(--red);stroke:var(--bg);stroke-width:3}
+.hot text{fill:#fff;font:700 15px Barlow,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hot .ring{fill:none;stroke:var(--red);stroke-width:2;opacity:.5}
+.hot.on circle.d{fill:var(--ink)}
+.hot.on text{fill:var(--bg)}
+@media (prefers-reduced-motion:no-preference){.hot.on .ring{animation:p 1.6s ease-out infinite}@keyframes p{from{r:16;opacity:.7}to{r:30;opacity:0}}}
+.cap{font:700 26px/1.1 "Barlow Condensed",Barlow,sans-serif;margin:0 0 8px}
+.paints{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sw{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed=true]{outline:3px solid var(--red);outline-offset:2px}
+.key{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.key button{display:flex;gap:12px;align-items:center;width:100%;min-height:44px;padding:6px 10px;border:0;border-radius:8px;background:transparent;color:var(--ink);text-align:left;cursor:pointer;font-weight:500}
+.key button:hover{background:var(--card)}
+.key button[aria-pressed=true]{background:var(--redbg)}
+.key b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:14px}
+.key small{color:var(--mut);margin-left:auto;white-space:nowrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid var(--line);margin-bottom:20px}
+.tab{flex:none;min-height:44px;padding:8px 14px;border:0;background:none;color:var(--mut);font-weight:600;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:end;margin-bottom:14px}
+.search{font-size:16px;min-height:44px;padding:8px 12px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:min(300px,100%)}
+.search:focus{outline:none;border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.part{display:flex;flex-direction:column;gap:6px;text-align:left;padding:16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.part:hover{border-color:var(--red)}
+.part h3{font-size:22px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut)}
+.meta span{white-space:nowrap}
+.lvl{display:inline-flex;gap:3px;vertical-align:middle}
+.lvl i{width:9px;height:9px;border-radius:2px;background:var(--line)}
+.lvl i.f{background:var(--red)}
+.part .w{margin-top:auto;font-weight:600;color:var(--red);font-size:15px}
+.empty{color:var(--mut);padding:20px 0}
+.risk{background:var(--redbg);border-bottom:2px solid var(--red);padding-block:14px;font-size:16px}
+.disc{font-size:14px;color:var(--mut);margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.safety{background:var(--card);border-top:2px solid var(--line)}
+.safety .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.safety ul{margin:8px 0 0;padding-left:20px}
+.safety li{margin-bottom:6px}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+.sheet{position:fixed;inset:0;display:none;background:rgba(0,0,0,.45);z-index:10;align-items:end;justify-content:center}
+.sheet.open{display:flex}
+.panel{background:var(--bg);width:min(640px,100%);max-height:92%;overflow-y:auto;border-radius:16px 16px 0 0;padding:22px max(20px,4vw) 28px}
+@media(min-width:700px){.sheet{align-items:center}.panel{border-radius:16px}}
+.ph{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.facts div{background:var(--card);border-radius:10px;padding:10px 12px}
+.facts small{display:block;color:var(--mut);font-size:13px}
+.facts b{font-size:17px}
+.warn{background:var(--redbg);border-left:4px solid var(--red);padding:10px 14px;border-radius:6px;margin:12px 0}
+.sh{font-size:22px;margin:18px 0 8px}
+.steps{margin:0;padding-left:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:8px 0 8px 44px;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:18px;margin-top:16px}
+.btn svg{width:22px;height:22px}
+.alt{display:block;text-align:center;margin-top:10px;color:var(--mut);font-size:15px}
+@media(max-width:760px){.diagram{grid-template-columns:minmax(0,1fr);gap:12px}.safety .wrap{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hot text{font-size:20px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Fix my car</h1>
+  <p>Choose your car brand, tap the part that needs fixing, and follow the step-by-step guide or watch a video.</p>
+  <p class="lab" style="margin-top:6px;opacity:.75">Version 8</p>
+  <p class="lab">1. Your car brand</p>
+  <div class="brands" id="brands" role="group" aria-label="Car brand"></div>
+  <p class="lab">2. Your model and year</p>
+  <div class="model">
+   <label class="f"><span>Model</span><select id="mod"></select></label>
+   <label class="f"><span>Year</span><select id="year"></select></label>
+   <label class="f"><span>Engine or details (optional)</span><input id="model" placeholder="e.g. 1.6 diesel" autocomplete="off"></label>
+  </div>
+</div></header>
+
+<div class="risk band"><div class="wrap"><strong>All repairs are done at your own risk.</strong> This app only gives general guidance and cannot see your car. Always check that a video matches your exact car before you start. If you are unsure or new to cars, take your car to a workshop instead.</div></div>
+
+<section class="band"><div class="wrap diagram">
+  <div class="fig"><svg id="car" viewBox="0 0 800 400" role="img" aria-label="Car diagram with repair areas"></svg></div>
+  <div><p class="cap" id="carcap"></p><div class="paints" id="paints" role="group" aria-label="Paint colour"></div><p class="lab">3. Tap an area of the car</p><ul class="key" id="key"></ul></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="top"><h2 id="ctitle">Brakes</h2><input class="search" id="q" type="search" placeholder="Search all parts" aria-label="Search all parts"></div>
+  <div class="grid" id="parts"></div>
+  <p class="note">Difficulty and time are rough guides for a first-timer and vary by model. Jobs marked Workshop are best left to a professional. Videos open on YouTube, searched for your brand and model.</p>
+</div></section>
+
+<section class="band safety"><div class="wrap">
+  <div><h2>Before you start</h2><p>Most of these jobs are safe for a beginner. A few things matter every time.</p></div>
+  <ul>
+    <li>Park on flat ground, handbrake on, engine off and cool.</li>
+    <li>Never get under a car held up only by a jack. Use axle stands.</li>
+    <li>Brakes, steering and tyres keep you alive. If you are unsure after a repair, have a garage check it before you drive.</li>
+    <li>Wear gloves and eye protection around the battery and fluids, and recycle old oil and batteries at a recycling centre.</li>
+    <li>Never touch airbags. They can go off and cause serious injury.</li>
+    <li>Electric and hybrid cars have high-voltage parts, often with orange cables. Do not touch them.</li>
+  </ul>
+  <p class="disc" style="grid-column:1/-1"><strong>Disclaimer:</strong> All information in this app and in the linked videos is general guidance only, and all work you carry out on your car is done entirely at your own risk. The videos are made by other people, not by this app. We cannot guarantee that the information or videos are correct, complete or suitable for your car, and we accept no responsibility for errors, injury, damage or costs that may result. Before you start any work, it is your responsibility to make sure the video and the parts match your car&#39;s exact brand, model, year and engine. If you are unsure, inexperienced or new to cars, always take your car to a workshop or qualified mechanic.</p>
+</div></section>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="panel" id="panel"></div></div>
+
+<script>
+{
+const BRANDS=["Toyota","Volkswagen","Volvo","Ford","Honda","BMW","Mercedes-Benz","Audi","Kia","Hyundai","Nissan","Skoda","Peugeot","Renault","Mazda","Opel"];
+const CATS=[
+ {id:"brakes",n:"Brakes",x:200,y:300},
+ {id:"elec",n:"Battery and electrics",x:150,y:188},
+ {id:"lights",n:"Lights and bulbs",x:68,y:225},
+ {id:"wipers",n:"Wipers and windscreen",x:300,y:150},
+ {id:"fluids",n:"Oil, filters and fluids",x:220,y:205},
+ {id:"engine",n:"Engine parts",x:115,y:262},
+ {id:"cooling",n:"Cooling system",x:52,y:285},
+ {id:"hvac",n:"Heating and air con",x:395,y:215},
+ {id:"susp",n:"Suspension and steering",x:295,y:272},
+ {id:"clutch",n:"Clutch and gearbox",x:395,y:290},
+ {id:"fuel",n:"Fuel system",x:690,y:212},
+ {id:"exhaust",n:"Exhaust",x:715,y:298},
+ {id:"wheels",n:"Wheels and tyres",x:600,y:300},
+ {id:"body",n:"Body, doors and interior",x:520,y:215}
+];
+// [area, name, YouTube search words, level 1 easy 2 medium 3 hard 4 workshop, time, tools, tip, safety]
+const RAW=[
+["brakes","Brake pads","brake pads replacement",2,"1 to 2 h","Jack, axle stands, socket set, brake piston tool","Do both wheels on the same axle so the car brakes evenly.","Brakes are safety critical. Test them gently at low speed before driving normally."],
+["brakes","Brake discs","brake disc rotor replacement",3,"2 to 3 h","Jack, axle stands, socket set, torque wrench","New discs usually go with new pads.","Brakes are safety critical. Have a garage check the work if you are unsure."],
+["brakes","Brake fluid top-up","check brake fluid level top up",1,"10 min","The correct brake fluid (see your handbook)","A low level can mean worn pads or a leak.","Brake fluid damages paint and eyes. Wipe spills straight away."],
+["brakes","Brake fluid change (bleeding)","brake fluid flush bleed brakes",3,"1 h","Bleed kit or a helper, spanner, clear tube, brake fluid","Start at the wheel furthest from the master cylinder unless your video says otherwise.","Air left in the system makes the pedal soft. Do not drive if the pedal feels spongy."],
+["brakes","Brake caliper","brake caliper replacement",3,"1 to 2 h","Jack, axle stands, socket set, hose clamp, brake fluid","","The brakes must be bled afterwards. Safety critical."],
+["brakes","Brake hose","brake hose replacement",3,"1 h","Brake pipe spanner, hose clamp, brake fluid","","The brakes must be bled afterwards. Safety critical."],
+["brakes","Rear drum brake shoes","rear drum brake shoes replacement",3,"2 h","Jack, axle stands, pliers, drum brake spring tool","Take a photo of the springs before you take anything apart.","Brake dust can be harmful. Do not blow it with air; wipe it with brake cleaner."],
+["brakes","Handbrake cable","handbrake parking brake cable replacement",3,"1 to 2 h","Jack, axle stands, socket set","","Chock the wheels, because the handbrake will not hold the car while you work."],
+["brakes","Electronic handbrake service mode","electronic parking brake service mode",2,"10 min","Sometimes a diagnostic scanner","Many cars need this before rear pads can be changed."],
+["brakes","ABS sensor","ABS wheel speed sensor replacement",2,"30 min","Socket set, jack, OBD2 scanner to clear the light","The ABS warning light often points to this sensor."],
+["brakes","Brake light switch","brake light switch replacement",2,"20 min","Torch, sometimes pliers","If the brake lights stay on or never come on, check this switch."],
+["elec","Car battery","battery replacement",1,"30 min","Spanners (often 10 mm), gloves","Take a photo of the cables before you start.","Disconnect the black (minus) cable first and reconnect it last."],
+["elec","Jump-start a flat battery","how to jump start car safely",1,"15 min","Jump leads and another car, or a jump starter","","Connect red to red, then black to a bare metal point away from the flat battery."],
+["elec","Clean battery terminals","clean corroded battery terminals",1,"15 min","Wire brush, baking soda and water, gloves","","Wear gloves and eye protection. Battery acid burns."],
+["elec","Fuses","fuse box location replace fuse",1,"15 min","Fuse puller (often in the fuse box), spare fuses","Always use a fuse with the same number (amps).","If a new fuse blows again at once, there is a fault. Get it checked."],
+["elec","Relays","relay replacement fuse box",1,"15 min","None, sometimes pliers","Swapping with an identical relay is an easy test."],
+["elec","Read fault codes (warning lights)","how to use OBD2 scanner read fault codes",1,"10 min","OBD2 scanner (cheap online)","The socket is usually under the dashboard near the steering wheel."],
+["elec","Key fob battery","key fob battery replacement",1,"5 min","Small screwdriver or coin, coin cell battery","The battery type is printed on the old one, for example CR2032."],
+["elec","Alternator","alternator replacement",3,"2 to 3 h","Socket set, belt tensioner tool","A battery warning light while driving can mean a faulty alternator.","Disconnect the battery first."],
+["elec","Starter motor","starter motor replacement",3,"2 to 3 h","Socket set, extensions, jack and axle stands","A click but no start can mean the starter.","Disconnect the battery first."],
+["elec","Horn","car horn replacement",2,"30 min","Socket set, sometimes bumper removal","Check the fuse first."],
+["elec","Car radio","car radio stereo replacement",2,"1 h","Trim tools, radio removal keys, wiring adapter",""],
+["elec","Parking sensor","parking sensor replacement",2,"30 min","Trim tools, sometimes bumper removal",""],
+["lights","Headlight bulb","headlight bulb replacement",1,"15 to 45 min","Gloves, sometimes a screwdriver","Do not touch the glass of a halogen bulb with bare fingers.","Many newer cars have LED or xenon lights that cannot be changed at home. Xenon lamps carry high voltage."],
+["lights","Brake light and tail light bulb","tail light brake light bulb replacement",1,"15 min","Screwdriver","Ask someone to press the brake pedal so you can check it works."],
+["lights","Indicator bulb","indicator turn signal bulb replacement",1,"15 min","Screwdriver","Fast blinking on the dashboard usually means a bulb is out."],
+["lights","Reversing light bulb","reverse light bulb replacement",1,"15 min","Screwdriver",""],
+["lights","Fog light bulb","fog light bulb replacement",1,"20 min","Screwdriver, sometimes jack for access",""],
+["lights","Number plate light","number plate license plate light bulb replacement",1,"10 min","Small screwdriver",""],
+["lights","Third brake light","third brake light replacement",2,"30 min","Trim tools, screwdriver",""],
+["lights","Mirror indicator","side mirror indicator light replacement",2,"30 min","Plastic trim tool",""],
+["lights","Daytime running light","daytime running light DRL replacement",2,"30 min","Screwdriver, sometimes bumper removal",""],
+["lights","Whole headlight unit","headlight assembly replacement",3,"1 to 2 h","Socket set, trim tools, often bumper removal","Have the beam aimed afterwards."],
+["lights","Cloudy headlight restoration","headlight restoration polishing",1,"1 h","Headlight restoration kit, masking tape","Finish with a UV protective coat or they go yellow again."],
+["lights","Headlight aiming","headlight alignment adjustment",2,"30 min","Flat wall, tape measure, screwdriver","Many garages and inspection stations can check this cheaply."],
+["wipers","Wiper blades","wiper blades replacement",1,"10 min","None","Lift the wiper arm gently and put a towel on the glass in case it snaps back."],
+["wipers","Rear wiper blade","rear wiper blade replacement",1,"10 min","None",""],
+["wipers","Washer fluid","fill windscreen washer fluid",1,"5 min","Washer fluid","In winter use fluid rated for frost."],
+["wipers","Washer jets","windscreen washer jets clean adjust",1,"15 min","Needle or pin, or new jets",""],
+["wipers","Washer pump","windscreen washer pump replacement",2,"1 h","Socket set, sometimes wheel arch liner removal","Listen for the pump humming when you press the washer stalk."],
+["wipers","Wiper arms","wiper arm replacement",1,"20 min","Socket set, wiper arm puller","Mark the park position on the glass with tape first."],
+["wipers","Wiper motor","wiper motor linkage replacement",3,"1 to 2 h","Socket set, trim tools","","Disconnect the battery first."],
+["wipers","Windscreen chip repair","windscreen chip repair kit",2,"30 min","Windscreen repair kit","Repair chips early before they spread into cracks."],
+["wipers","Windscreen replacement","windscreen replacement",4,"2 to 3 h","Specialist tools","Often covered by car insurance.","A badly fitted windscreen weakens the car's roof in a crash."],
+["fluids","Check engine oil level","how to check engine oil level dipstick",1,"5 min","Paper towel","Check on flat ground with the engine off for a few minutes."],
+["fluids","Engine oil and oil filter","oil change oil filter",2,"1 h","Jack and stands or ramps, oil filter wrench, drain pan, correct oil","Your handbook lists the right oil type and amount.","Hot oil burns. Let the engine cool for a while first."],
+["fluids","Engine air filter","engine air filter replacement",1,"15 min","Screwdriver, sometimes none",""],
+["fluids","Cabin (pollen) filter","cabin pollen filter replacement",1,"20 min","Often none, sometimes a screwdriver","Usually behind the glovebox. Note the airflow arrow."],
+["fluids","Coolant top-up","check coolant level top up",1,"10 min","The correct coolant","","Never open the coolant cap on a hot engine. It can spray boiling liquid."],
+["fluids","Power steering fluid","power steering fluid check top up",1,"10 min","The correct fluid","Many newer cars have electric steering with no fluid."],
+["fluids","Manual gearbox oil","manual transmission gearbox oil change",3,"1 h","Jack and stands, socket or hex keys, fluid pump","Always undo the fill plug before the drain plug."],
+["fluids","Automatic gearbox oil","automatic transmission fluid change",4,"1 to 2 h","Lift, specialist fill tools, scanner","","Wrong level or fluid can ruin an automatic gearbox."],
+["fluids","AdBlue top-up (diesel)","AdBlue top up",1,"10 min","AdBlue","The filler is usually next to the diesel filler with a blue cap.","Never put AdBlue in the diesel tank."],
+["engine","Spark plugs","spark plugs replacement",2,"1 h","Spark plug socket, extension, torque wrench","Change one at a time so the leads stay in order. Diesel cars have no spark plugs."],
+["engine","Ignition coil","ignition coil replacement",2,"30 min","Socket set","A misfire code for one cylinder often means one coil."],
+["engine","Glow plugs (diesel)","glow plugs replacement",3,"1 to 2 h","Deep socket, torque wrench","","They can snap if forced. Stop if one will not turn."],
+["engine","Drive belt","serpentine drive belt replacement",3,"1 to 2 h","Belt tensioner tool or long spanner","Photograph or sketch how the belt runs before removing it.","Never touch the belt with the engine running."],
+["engine","Timing belt","timing belt replacement",4,"4 to 8 h","Engine locking tools, torque wrench","Change it at the age or distance in your service book.","A wrong fit can destroy the engine."],
+["engine","Timing chain","timing chain replacement",4,"6 to 12 h","Engine locking tools, torque wrench","A rattle on cold start can be a worn chain.","A wrong fit can destroy the engine."],
+["engine","Throttle body cleaning","throttle body cleaning",2,"30 min","Throttle body cleaner, cloth, screwdriver",""],
+["engine","Air flow sensor (MAF)","MAF sensor clean replace",2,"20 min","MAF cleaner spray, screwdriver","Use only cleaner made for MAF sensors and never touch the wire."],
+["engine","Oxygen (lambda) sensor","oxygen lambda sensor replacement",2,"30 min","Oxygen sensor socket, penetrating oil",""],
+["engine","Crankshaft and camshaft sensors","crankshaft camshaft position sensor replacement",3,"1 h","Socket set",""],
+["engine","EGR valve","EGR valve cleaning replacement",3,"1 to 3 h","Socket set, gaskets, cleaner",""],
+["engine","Valve cover gasket","valve cover gasket replacement",3,"1 to 2 h","Socket set, torque wrench, gasket","Oil leaking down the side of the engine often comes from here."],
+["engine","Engine mount","engine mount replacement",3,"1 to 2 h","Jack, wood block, socket set","","Support the engine securely before removing a mount."],
+["engine","Fuel injectors","fuel injector replacement",4,"2 to 4 h","Specialist tools, new seals","","Fuel is under high pressure, especially on diesels."],
+["engine","Turbo","turbo replacement",4,"4 to 8 h","Specialist tools",""],
+["engine","Head gasket","head gasket replacement",4,"1 to 2 days","Engine tools, torque wrench","White smoke and losing coolant can be signs.",""],
+["cooling","Coolant change","coolant flush change",2,"1 h","Drain pan, funnel, correct coolant","Bleed out air afterwards as the video shows.","Only on a cold engine. Coolant is poisonous to pets and people."],
+["cooling","Radiator cap and expansion tank cap","radiator expansion tank cap replacement",1,"5 min","None","A worn cap can cause overheating and leaks.","Only open on a cold engine."],
+["cooling","Expansion tank","coolant expansion tank replacement",2,"1 h","Screwdriver, hose clamp pliers, coolant",""],
+["cooling","Radiator hoses","radiator hose replacement",2,"1 h","Hose clamp pliers, drain pan, coolant",""],
+["cooling","Thermostat","thermostat replacement",3,"1 to 2 h","Socket set, new gasket, coolant","A temperature gauge that stays low or goes too high can be the thermostat."],
+["cooling","Radiator","radiator replacement",3,"2 to 3 h","Socket set, hose clamp pliers, coolant",""],
+["cooling","Radiator fan","radiator cooling fan replacement",3,"1 to 2 h","Socket set","","The fan can start by itself even with the engine off. Disconnect the battery first."],
+["cooling","Coolant temperature sensor","coolant temperature sensor replacement",2,"30 min","Socket or spanner, a little coolant",""],
+["cooling","Water pump","water pump replacement",4,"2 to 5 h","Socket set, often timing belt tools","Often changed together with the timing belt."],
+["hvac","Heater blower motor","heater blower motor replacement",2,"1 h","Screwdriver, socket set","Usually under the glovebox."],
+["hvac","Blower speed resistor","blower motor resistor replacement",2,"30 min","Screwdriver","If the fan only works on the highest speed, this is the usual cause."],
+["hvac","Bad smell from vents","car AC smell cleaning treatment",1,"20 min","AC cleaner spray, new cabin filter",""],
+["hvac","Air con recharge","car air conditioning regas recharge",4,"1 h","Workshop AC machine","","In many countries only certified workshops may handle AC gas."],
+["hvac","Air con compressor","AC compressor replacement",4,"3 to 5 h","Workshop AC machine",""],
+["hvac","Air con condenser","AC condenser replacement",4,"2 to 3 h","Workshop AC machine",""],
+["hvac","Heater core","heater core replacement",4,"4 to 10 h","Dashboard removal tools","A sweet smell or a wet passenger floor can be signs."],
+["susp","Anti-roll bar links","sway bar anti roll bar link replacement",2,"30 min per side","Jack, axle stands, spanners, hex key","A clunk over bumps is often a link."],
+["susp","Shock absorbers","shock absorber replacement",3,"1 to 2 h per pair","Jack, axle stands, socket set","Change them in pairs on the same axle.",""],
+["susp","Coil springs","coil spring replacement",3,"2 h per side","Spring compressors, socket set","","A compressed spring stores huge force and can kill. Use proper spring compressors, or ask a workshop."],
+["susp","Strut top mount","strut top mount replacement",3,"2 h per side","Spring compressors, socket set","","Compressed springs are very dangerous. Use proper tools."],
+["susp","Control arm","control arm replacement",3,"1 to 2 h","Jack, axle stands, socket set, ball joint splitter","Get a wheel alignment afterwards.","Safety critical. Tighten bolts to the right torque."],
+["susp","Ball joint","ball joint replacement",3,"1 to 2 h","Ball joint splitter, socket set","","Safety critical. Have a garage check if unsure."],
+["susp","Track rod end","tie rod end replacement",3,"1 h","Ball joint splitter, spanners","Count the turns on the old one, then get a wheel alignment.","Safety critical for steering."],
+["susp","Suspension bushes","suspension bushing replacement",3,"2 to 3 h","Press or bush tool, socket set",""],
+["susp","CV boot and driveshaft","CV boot driveshaft replacement",3,"2 to 3 h","Jack, axle stands, large socket, grease","A clicking noise when turning sharply often means a worn CV joint.",""],
+["susp","Wheel bearing","wheel bearing replacement",4,"2 to 3 h","Press or hub puller","A humming noise that grows with speed is a common sign.","Safety critical."],
+["susp","Wheel alignment","wheel alignment",4,"1 h","Workshop alignment machine","Uneven tyre wear or a car pulling to one side are signs."],
+["susp","Power steering pump","power steering pump replacement",3,"2 h","Socket set, belt tool, fluid",""],
+["clutch","Clutch fluid bleeding","clutch bleeding",2,"30 min","Spanner, tube, brake fluid, helper","Many cars share brake fluid with the clutch."],
+["clutch","Clutch slave and master cylinder","clutch slave master cylinder replacement",3,"1 to 3 h","Socket set, brake fluid",""],
+["clutch","Gear linkage and cables","gear shift cable linkage replacement",3,"1 to 2 h","Socket set, trim tools","Loose or vague gears can come from worn bushes in the linkage."],
+["clutch","Gearbox mount","transmission gearbox mount replacement",3,"1 h","Jack, socket set","","Support the gearbox securely."],
+["clutch","Clutch kit","clutch replacement",4,"5 to 8 h","Lift, gearbox jack, clutch alignment tool","A clutch that slips or bites very high is wearing out.","The gearbox is very heavy. A workshop is recommended."],
+["clutch","Flywheel","dual mass flywheel replacement",4,"6 to 8 h","Lift, gearbox jack","Usually changed together with the clutch."],
+["fuel","Fuel cap","fuel cap replacement",1,"2 min","None","A loose cap can turn on the engine warning light."],
+["fuel","Fuel flap","fuel door flap actuator replacement",2,"30 min","Trim tools, screwdriver",""],
+["fuel","Fuel filter","fuel filter replacement",3,"30 min to 1 h","Spanners, drain pan, rags","Diesel filters may need priming afterwards.","Fuel is flammable. No smoking or sparks, and work outdoors."],
+["fuel","Fuel pump","fuel pump replacement",4,"2 to 4 h","Socket set, often seat removal","","Fuel vapour can ignite. A workshop is recommended."],
+["fuel","Fuel level sender","fuel level sensor sender replacement",4,"2 h","Socket set, lock ring tool","","Fuel vapour can ignite."],
+["exhaust","Exhaust rubber hangers","exhaust hanger rubber replacement",1,"15 min","Pry bar, lubricant spray, jack and stands","A rattling or low exhaust is often a broken hanger.","Let the exhaust cool fully. It gets very hot."],
+["exhaust","Heat shield rattle","exhaust heat shield rattle fix",2,"30 min","Hose clamp or clip, jack and stands","","Let the exhaust cool fully."],
+["exhaust","Rear silencer","rear exhaust silencer muffler replacement",2,"1 h","Socket set, exhaust clamp, penetrating oil","","Let the exhaust cool fully."],
+["exhaust","Exhaust gasket","exhaust manifold gasket replacement",3,"1 to 3 h","Socket set, penetrating oil","A ticking noise from a cold engine can be a leaking gasket.","Exhaust fumes are poisonous. Never run the engine in a closed garage."],
+["exhaust","Catalytic converter","catalytic converter replacement",4,"1 to 3 h","Lift, socket set","Usually needs to match emissions rules."],
+["exhaust","Diesel particulate filter (DPF)","DPF diesel particulate filter cleaning",4,"2 to 4 h","Scanner, specialist cleaning","A long motorway drive can sometimes clear a DPF warning."],
+["wheels","Change a flat tyre","how to change a flat tyre spare wheel",1,"30 min","Jack and wheel brace (in the boot), locking wheel nut key","Loosen the nuts a little before lifting the car.","Turn on hazard lights and stand well away from traffic."],
+["wheels","Puncture repair kit","how to use tyre puncture repair kit",1,"15 min","Repair kit from the boot","Drive slowly to a tyre shop afterwards."],
+["wheels","Tyre pressure","check tyre pressure",1,"10 min","Pressure gauge or petrol station pump","The right pressure is on a sticker in the door frame or fuel flap."],
+["wheels","Tyre pressure warning reset","TPMS tyre pressure warning reset",1,"5 min","None","Fill the tyres first, then reset."],
+["wheels","Check tyre tread","check tyre tread depth",1,"5 min","Tread depth gauge or a coin","Check the legal minimum in your country. Winter tyres often need more."],
+["wheels","Swap summer and winter wheels","swap winter wheels change wheels",2,"1 h","Jack, wheel brace, torque wrench","","Tighten the nuts again after about 50 km."],
+["wheels","Rotate tyres","tyre rotation",2,"1 h","Jack, axle stands, torque wrench",""],
+["wheels","Wheel trims and hubcaps","wheel trim hubcap fitting",1,"10 min","None",""],
+["wheels","Wheel balancing","wheel balancing",4,"30 min","Tyre shop balancing machine","Shaking in the steering wheel at speed is a common sign."],
+["body","Wing mirror glass","side mirror glass replacement",1,"15 min","Gloves, plastic trim tool",""],
+["body","Whole wing mirror","side mirror assembly replacement",2,"1 h","Trim tools, socket set","The door card usually has to come off."],
+["body","Door card (inner door panel)","door panel removal",2,"30 min","Trim tools, screwdriver","Needed for most jobs inside the door.","Clips break easily. Buy a few spares."],
+["body","Window regulator and motor","window regulator motor replacement",3,"1 to 2 h","Trim tools, socket set, tape","Tape the window up before you start."],
+["body","Door handle","door handle replacement",3,"1 h","Trim tools, socket set",""],
+["body","Door lock actuator","door lock actuator replacement",3,"1 to 2 h","Trim tools, socket set",""],
+["body","Door and window seals","door seal replacement",1,"30 min","None, sometimes trim tools",""],
+["body","Tailgate gas struts","tailgate boot gas strut replacement",1,"20 min","Small screwdriver, someone to hold the tailgate","","Prop the tailgate open safely. Old struts can drop it suddenly."],
+["body","Bonnet release cable","bonnet hood release cable replacement",3,"1 h","Trim tools, pliers",""],
+["body","Bumper removal","front bumper removal",2,"30 min to 1 h","Trim tools, socket set, screwdriver","Needed for many light and sensor jobs."],
+["body","Small scratches and chips","paint scratch chip touch up repair",1,"1 h","Touch-up paint in your colour code, fine sandpaper, polish","The colour code is on a sticker in the door frame or boot."],
+["body","Small dents","paintless dent repair DIY",2,"1 h","Dent puller kit","Deep or sharp dents are best left to a body shop."],
+["body","Rust spots","car rust repair",3,"2 to 4 h","Sandpaper, rust converter, primer, paint",""],
+["body","Mud flaps","mud flaps fitting",1,"30 min","Screwdriver, drill sometimes",""],
+["body","Number plate","number plate fitting",1,"15 min","Screwdriver or double-sided pads",""],
+["body","Sunroof drains","sunroof drain cleaning",1,"30 min","Thin flexible wire or trimmer line","Water inside the car after rain is often blocked drains."],
+["body","Interior light bulb","interior dome light bulb replacement",1,"10 min","Plastic trim tool",""],
+["body","Seats and seat belts","seat belt replacement",4,"1 to 2 h","Torx sockets","","Seat belts and airbags are safety systems. Never touch airbags yourself; use a workshop."]
+];
+const PARTS=RAW.map(r=>({c:r[0],n:r[1],q:r[2],l:r[3],t:r[4],tools:r[5],tip:r[6],s:r[7]}));
+const STEPS={
+"Brake pads":"Loosen the wheel nuts a little, jack up the car and put it on axle stands, then take the wheel off.|Find the two caliper bolts on the back of the brake caliper and undo them.|Lift the caliper off the disc and hang it with a cable tie or wire. Never let it hang from the brake hose.|Take out the old pads and any clips, noting how they sat.|Push the caliper piston back in with the piston tool. Some rear pistons must be screwed in, not pushed. Watch the brake fluid level so it does not overflow.|Fit the new clips and pads, put the caliper back and tighten the bolts to the right torque.|Refit the wheel, lower the car and tighten the wheel nuts.|Pump the brake pedal until it feels firm before you drive. Do the other side the same way.",
+"Brake discs":"Take the wheel off with the car safely on axle stands.|Remove the caliper and pads as for a pad change and hang the caliper up.|Undo the two bolts that hold the caliper carrier (bracket) and remove it.|Remove the small screw that holds the disc, if there is one, and pull the old disc off. A rubber mallet helps if it is rusted on.|Clean the rust off the hub face with a wire brush so the new disc sits flat.|Clean the protective oil off the new disc with brake cleaner and fit it.|Refit the carrier with the right torque, then new pads and the caliper.|Refit the wheel, pump the pedal until firm and drive gently for the first 300 km so the new parts bed in.",
+"Brake fluid top-up":"Park on flat ground and open the bonnet.|Find the brake fluid reservoir, usually at the back of the engine bay on the driver's side, with a warning symbol on the cap.|Check that the level is between MIN and MAX on the side of the reservoir.|Wipe the cap clean, open it and top up slowly with the fluid type written on the cap (for example DOT 4).|Close the cap tightly and wipe up any drops straight away.|If the level drops again quickly, have the brakes checked for leaks.",
+"Brake fluid change (bleeding)":"Find the right fluid type in your handbook and buy enough (usually about 1 litre).|Suck most of the old fluid out of the reservoir and fill it with new fluid.|Raise the car safely and take off the wheels if needed to reach the bleed nipples.|Start at the wheel your manual says, usually the one furthest from the reservoir. Put a clear tube on the bleed nipple into a bottle.|Have a helper press and hold the pedal while you open the nipple a quarter turn, then close it before they release.|Repeat until clean fluid with no air bubbles comes out. Keep the reservoir topped up the whole time.|Do every wheel in turn, then refit the wheels.|Check the pedal is firm before driving. If it feels soft, do not drive.",
+"Brake caliper":"Raise the car safely and take off the wheel.|Clamp the rubber brake hose with a hose clamp to stop fluid running out.|Undo the brake hose bolt (banjo bolt) or pipe on the caliper and catch the drips.|Undo the caliper bolts and remove the caliper and pads.|Fit the new caliper with the pads, using new copper washers on the banjo bolt.|Tighten all bolts to the right torque and remove the hose clamp.|Bleed the brakes at that wheel until no air comes out.|Refit the wheel and check the pedal is firm before driving.",
+"Brake hose":"Raise the car safely and take off the wheel.|Clamp the old hose or put cling film under the reservoir cap to slow the leak.|Undo the metal brake pipe from the hose with a brake pipe spanner so you do not round the nut.|Remove the clip that holds the hose to its bracket, then undo the hose from the caliper.|Fit the new hose with new washers, making sure it is not twisted.|Turn the steering lock to lock to check the hose does not rub on anything.|Bleed the brakes at that wheel.|Check the pedal is firm and look for leaks before driving.",
+"Rear drum brake shoes":"Chock the front wheels, raise the rear safely and take off the wheel. Release the handbrake.|Remove the drum. It may be held by small screws, or by the hub nut on some cars.|Take a clear photo of how all springs and parts sit.|Remove the springs and retaining pins, then lift off the old shoes.|Move the adjuster and springs onto the new shoes, copying your photo.|Fit the new shoes, refit the drum and adjust until the wheel turns with only light drag.|Refit the wheel and do the other side.|Pump the pedal and check the handbrake works before driving.",
+"Handbrake cable":"Chock the wheels, raise the car safely and release the handbrake.|Loosen the adjuster, often under the handbrake lever or under the car.|Unhook the old cable from the rear brakes and from its clips along the floor.|Fit the new cable along the same route and into the same clips.|Hook it into the rear brakes and the equalizer in the middle.|Adjust the cable so the handbrake holds firmly after a few clicks but the wheels turn freely when released.|Lower the car and test the handbrake on a slope.",
+"Electronic handbrake service mode":"Read your handbook or search for your exact model, because every car does this differently.|On some cars, a key-and-pedal combination puts the brake into service mode.|On others, you need an OBD2 scanner that supports electronic handbrakes. Plug it in and choose service or pad-change mode.|Wait until the motors have fully wound back before you touch the rear calipers.|After the job, use the same method to leave service mode.|Apply and release the handbrake a few times and check there are no warning lights.",
+"ABS sensor":"Read the fault code with an OBD2 scanner to find which wheel's sensor is faulty.|Raise the car safely and take the wheel off.|Follow the sensor's cable to its plug and unclip it.|Undo the bolt that holds the sensor in the hub and pull it out gently. Penetrating oil helps if it is stuck.|Clean the hole and fit the new sensor with the bolt.|Clip the cable back along the same route, away from moving parts.|Clear the fault code and test drive. The ABS light should go out.",
+"Brake light switch":"Find the switch at the top of the brake pedal arm, under the dashboard.|Unplug the electric connector.|Twist or unclip the old switch from its bracket. Some switches turn a quarter turn to release.|Press the brake pedal down, fit the new switch, then let the pedal up so it adjusts itself (if your type does that).|Plug it back in.|Ask someone to press the pedal and check that both brake lights come on and go off.",
+"Car battery":"Turn off the engine and everything electric, and take the key out.|Find the radio code if your car needs one after a battery change.|Undo the black minus (-) cable first and move it away from the battery.|Undo the red plus (+) cable.|Remove the battery clamp at the bottom and lift the battery out. It is heavy, so lift with your legs.|Clean the terminals, put the new battery in and fit the clamp.|Connect the red plus (+) cable first, then the black minus (-) cable.|Start the car. Reset the clock and windows if needed. Recycle the old battery.",
+"Jump-start a flat battery":"Park the good car close but not touching, and turn both engines off.|Connect one red lead clamp to the plus (+) on the flat battery.|Connect the other red clamp to the plus (+) on the good battery.|Connect a black clamp to the minus (-) on the good battery.|Connect the last black clamp to bare metal on the engine of the flat car, away from the battery.|Start the good car and let it run for a few minutes, then start the flat car.|Remove the leads in the opposite order.|Drive for at least 30 minutes to charge the battery. If it goes flat again, test or replace it.",
+"Clean battery terminals":"Turn everything off and remove the key.|Put on gloves and eye protection.|Undo the minus (-) cable first, then the plus (+).|Mix a spoon of baking soda in a cup of water and brush it onto the white or green crust. It will fizz.|Scrub the posts and cable clamps with a wire brush until shiny.|Rinse with a little clean water and dry with a cloth.|Reconnect plus (+) first, then minus (-), and tighten firmly.|A thin layer of petroleum jelly on the terminals helps stop it coming back.",
+"Fuses":"Turn off the ignition.|Find the fuse box. It is usually under the dashboard, in the glovebox area or under the bonnet. The lid or handbook shows which fuse does what.|Pull out the fuse with the plastic puller.|Look at the thin wire inside. If it is broken, the fuse is blown.|Push in a new fuse with exactly the same amp number and colour.|Turn on the ignition and test the part.|If the new fuse blows straight away, stop and have the electrics checked.",
+"Relays":"Turn off the ignition.|Find the relay in the fuse box using the diagram on the lid or in the handbook.|Pull it straight out. Wiggle gently if it is tight.|Push in a new relay with the same part number, or swap in an identical relay from a less important circuit to test.|Test whether the part now works.|If it does, buy a new relay and put any borrowed one back.",
+"Read fault codes (warning lights)":"Buy a simple OBD2 scanner. Cheap Bluetooth ones work with a phone app.|Find the OBD2 socket. It is usually under the dashboard near the steering wheel.|Plug in the scanner with the ignition off, then turn the ignition on.|Choose read codes. Write down each code, for example P0301.|Search for the code with your car brand to learn what it means.|Fix the cause first. Only then clear the codes.|If a code comes back or the warning light flashes, have the car checked.",
+"Key fob battery":"Find the small slot on the edge of the key.|Gently twist a coin or small flat screwdriver in the slot to open the case. Remove the metal key blade first if needed.|Note which way up the old battery sits (+ side).|Slide the old battery out and put the new one in the same way.|Snap the case back together.|Test lock and unlock. Most keys work straight away; a few need re-syncing as the handbook says.",
+"Alternator":"Disconnect the battery minus (-) cable.|Draw or photograph how the drive belt runs.|Use the tensioner tool to release the belt and slip it off the alternator pulley.|Unplug the connectors and undo the thick cable nut on the back of the alternator.|Undo the mounting bolts and lift the alternator out.|Fit the new alternator, bolts, cable and plugs.|Refit the belt along the same route and check it sits in every groove.|Reconnect the battery, start the engine and check that the battery warning light goes out.",
+"Starter motor":"Disconnect the battery minus (-) cable.|Raise the car safely if the starter is reached from underneath.|Find the starter where the engine meets the gearbox. It has a thick cable from the battery.|Undo the small wire and the thick cable nut, and label them.|Undo the two or three mounting bolts and remove the starter.|Fit the new starter and tighten the bolts.|Reconnect the cables exactly as before.|Reconnect the battery and test start.",
+"Horn":"Check the horn fuse and relay first.|Find the horn, usually behind the front bumper or grille.|Remove the grille or bumper parts needed to reach it.|Unplug the wire and undo the bolt holding the horn.|Fit the new horn and plug it in.|Test the horn before refitting the trim.",
+"Car radio":"Disconnect the battery minus (-) cable, and find the radio code if needed.|Remove the trim around the radio with plastic trim tools, or use removal keys in the small slots.|Slide the radio out and unplug the connectors and aerial.|Connect the new radio using the correct wiring adapter for your car.|Test it before pushing it all the way in.|Push it in until it clicks and refit the trim.",
+"Parking sensor":"Find which sensor is faulty. Often the warning shows which side, or the faulty one does not click when you put your ear close.|Reach the back of the bumper. Some sensors are reached from below, others need the bumper off.|Unplug the sensor and press its clips to push it out of the holder.|Push the new sensor into the holder and plug it in.|Test by reversing slowly toward a soft object.|Paint the sensor in your car's colour if needed.",
+"Headlight bulb":"Turn off the lights and the engine and open the bonnet.|Find the back of the headlight. You may need to remove a cover or the air filter box on some cars.|Unplug the connector from the bulb.|Release the spring clip or twist the bulb holder anticlockwise.|Take out the old bulb and check the type, for example H7.|Fit the new bulb without touching the glass. Use gloves or a clean cloth.|Refit the clip or holder, plug it back in and refit the cover.|Test dipped and full beam.",
+"Brake light and tail light bulb":"Open the boot and find the back of the rear light.|Remove the cover panel or undo the screws holding the light cluster.|Twist the bulb holder out of the light.|Push in and twist the old bulb anticlockwise to remove it.|Fit a new bulb of the same type.|Refit the holder, then test with someone pressing the brake pedal.",
+"Indicator bulb":"Front: reach behind the headlight or through the wheel arch. Rear: open the boot and remove the panel.|Twist the indicator bulb holder anticlockwise and pull it out.|Remove the old bulb (orange or clear) and fit one of the same type.|Refit the holder.|Turn on the indicator and check it blinks at normal speed.",
+"Reversing light bulb":"Open the boot and remove the panel behind the rear light. On some cars the light is in the bumper or tailgate.|Twist the bulb holder out.|Swap the bulb for one of the same type.|Refit the holder.|Turn on the ignition, select reverse with the handbrake on and clutch down (or foot on the brake), and ask someone to check.",
+"Fog light bulb":"Find the fog light in the lower bumper.|Reach it from below through the bumper or wheel arch liner. You may need to remove a few clips or screws.|Unplug and twist out the bulb holder.|Swap the bulb without touching the glass.|Refit and test the fog light.",
+"Number plate light":"Find the small lights above the rear number plate.|Unscrew or prise the lens out gently with a small screwdriver.|Pull out the small push-in bulb.|Push in the new bulb. LED units are swapped as a whole.|Refit the lens and test with the lights on.",
+"Third brake light":"Find out how the third brake light comes off. It is often inside the rear window or in the spoiler.|Remove the cover or trim with plastic tools.|Unplug the connector and undo the screws or clips.|Fit the new light unit or bulbs and plug it in.|Test with someone pressing the brake pedal, then refit the trim.",
+"Mirror indicator":"Tilt the mirror glass inwards and gently prise it off its clips.|Undo the screws that hold the mirror cover or indicator unit.|Slide the indicator unit out and unplug it.|Plug in the new unit and fit it.|Press the mirror glass back on until it clicks and test the indicator.",
+"Daytime running light":"Find whether the light is a bulb or a sealed LED unit.|For a bulb: reach behind the light, twist the holder out and swap the bulb.|For an LED unit: you may need to remove the bumper or headlight to replace the whole part.|Plug in and test.|Refit any trim or covers.",
+"Whole headlight unit":"Disconnect the battery minus (-) cable.|Remove the grille or bumper if they cover the headlight bolts.|Unplug all headlight connectors.|Undo the mounting bolts and lift the headlight out.|Move bulbs or parts over if the new unit came without them.|Fit the new headlight, plug it in and tighten the bolts.|Refit the bumper and reconnect the battery.|Have the beam aimed by a garage or inspection station.",
+"Cloudy headlight restoration":"Wash and dry the headlights.|Mask the paint around the lights with tape.|Sand wet with the coarse paper in the kit, then the finer grades, until the surface looks evenly frosted.|Polish with the polish in the kit until the light is clear.|Clean off all dust.|Apply the UV protection coat from the kit and let it dry as the instructions say.",
+"Headlight aiming":"Make sure tyres are at the right pressure and the car is on flat ground.|Park facing a flat wall about 5 metres away.|Mark the centre of each headlight on the wall with tape.|Turn on dipped beam. The top edge should be a little lower than the tape marks; your handbook gives the exact amount.|Turn the adjusting screws on the back of the headlights until each beam is right.|Check that the beam level switch on the dashboard is at 0.|If you are unsure, ask a garage or inspection station to check.",
+"Wiper blades":"Lift the wiper arm away from the windscreen until it stays up.|Put a towel on the glass in case the arm snaps back.|Press the small tab where the blade meets the arm and slide the old blade off.|Slide the new blade on until it clicks.|Lower the arm gently onto the glass.|Spray washer fluid and test the wipers.",
+"Rear wiper blade":"Lift the rear wiper arm away from the glass.|Turn the blade at right angles to the arm and press the tab or pull to release it.|Click the new blade into place.|Lower the arm gently and test.",
+"Washer fluid":"Open the bonnet and find the washer tank cap with a windscreen symbol.|Open the cap.|Fill with ready-mixed washer fluid, or mix concentrate with water as the bottle says.|Close the cap and test the washers.",
+"Washer jets":"Check the washer tank is full and the pump works (you hear a hum).|Poke a thin needle or pin gently into the jet hole to clear dirt.|Use the needle to aim the jet so the spray hits the middle of the windscreen.|If it still does not work, unclip the old jet from under the bonnet, unplug the hose and fit a new jet.",
+"Washer pump":"Check the fuse first.|Find the pump on the washer tank. It is often reached by removing the wheel arch liner.|Put a container underneath, as fluid will run out.|Unplug the wire and hose, then pull the pump out of its rubber seal.|Push in the new pump with a new seal and reconnect.|Refill the tank and test.",
+"Wiper arms":"Mark where the wiper blade rests on the glass with a piece of tape.|Lift the cap at the bottom of the arm and undo the nut.|Pull the arm off. Use a wiper arm puller if it is stuck.|Fit the new arm, lining the blade up with your tape mark.|Tighten the nut and refit the cap.|Test the wipers and check they do not hit the edge of the windscreen.",
+"Wiper motor":"Disconnect the battery minus (-) cable.|Remove both wiper arms (mark their positions first).|Remove the plastic panel under the windscreen.|Unplug the motor and undo the bolts holding the linkage.|Lift out the motor and linkage together.|Move the linkage to the new motor if needed and fit it back.|Reconnect the battery, run the wipers once and let them park, then fit the arms in their marked positions.",
+"Windscreen chip repair":"Repair the chip as soon as possible, in shade and on dry glass.|Clean the chip and pick out any loose glass with a pin.|Fix the kit's holder over the chip.|Add resin and use the plunger as the kit says to push it into the chip.|Remove the holder, put a curing strip over the chip and leave it in the sun or under UV light.|Scrape off the extra resin with a blade.|If the crack is longer than a few centimetres or in front of the driver, see a windscreen shop.",
+"Windscreen replacement":"This job is best done by a windscreen company.|They cut out the old glass and clean the frame.|New glue and the new windscreen are fitted and need time to set before you drive.|Cameras for safety systems often need recalibrating afterwards.|Check if your insurance covers the cost.",
+"Check engine oil level":"Park on flat ground and turn off the engine. Wait about five minutes.|Pull out the dipstick (usually yellow or orange) and wipe it clean.|Push it all the way back in and pull it out again.|The oil should be between the MIN and MAX marks.|If it is low, top up with the correct oil a little at a time and check again.|Never fill above MAX.",
+"Engine oil and oil filter":"Drive a short while so the oil is warm, not hot, then park on flat ground.|Raise the car safely on ramps or axle stands.|Put a drain pan under the sump plug and undo the plug. Watch out, the oil comes out fast.|When it stops draining, fit the plug with a new washer.|Undo the old oil filter with the filter wrench and catch the oil.|Rub a little new oil on the new filter's rubber seal and screw it on by hand.|Fill the engine with the right amount of new oil through the top.|Start the engine for a minute, check for leaks, then check the dipstick and top up. Take the old oil to recycling.",
+"Engine air filter":"Find the air filter box, a black plastic box with a big hose.|Undo the clips or screws on the lid.|Lift out the old filter and note which way it sat.|Wipe the dust out of the box.|Put in the new filter the same way.|Close the lid and make sure the clips are tight.",
+"Cabin (pollen) filter":"Find the filter, usually behind the glovebox or under the windscreen panel.|For behind the glovebox: empty the glovebox and release its stops so it swings down.|Open the filter cover and slide the old filter out.|Note the airflow arrow on the new filter and slide it in the same way.|Close the cover and refit the glovebox.|Turn the fan on to check it blows freely.",
+"Coolant top-up":"Wait until the engine is completely cold.|Open the bonnet and find the coolant tank, a see-through tank with MIN and MAX lines.|Check the level.|If low, slowly open the cap and top up with the right coolant mixed as the bottle says.|Close the cap tightly.|If the level drops again quickly, have the car checked for leaks.",
+"Power steering fluid":"Check your handbook. Many newer cars have electric steering with no fluid.|Find the power steering reservoir, often with a steering wheel symbol.|Check the level on the dipstick or the side marks.|Top up with the exact fluid type the cap or handbook says.|Close the cap. If the steering makes whining noises or the level keeps dropping, get it checked.",
+"Manual gearbox oil":"Find the right oil and amount for your gearbox.|Raise the car level and safely on axle stands.|Undo the fill plug first. If it will not open, stop, because you could not refill it.|Undo the drain plug and let the old oil drain out.|Fit the drain plug with a new washer.|Fill through the fill hole with a pump until oil just starts to run out.|Fit the fill plug and check for leaks.",
+"Automatic gearbox oil":"This job is best done by a workshop.|Many automatic gearboxes have no dipstick and need to be filled at an exact temperature.|The workshop drains the old fluid, sometimes changes a filter, and refills with the exact fluid.|They check the level with the engine running and the gearbox at the right temperature.",
+"AdBlue top-up (diesel)":"Find the AdBlue filler. It has a blue cap, next to the diesel filler or under the bonnet.|Open the cap.|Fill with AdBlue from a bottle with a spout, or at a pump at the petrol station.|Close the cap tightly.|The warning on the dashboard should go out after a short drive.",
+"Spark plugs":"Let the engine cool completely.|Remove the engine cover if there is one.|Unplug and pull out the first ignition coil or plug lead.|Blow away dirt around the plug, then undo the plug with a spark plug socket.|Check the gap of the new plug matches your handbook.|Screw the new plug in by hand first, then tighten to the right torque.|Refit the coil or lead.|Do the next plug the same way, one at a time.",
+"Ignition coil":"Read the fault code to find which cylinder misfires.|Remove the engine cover.|Unplug the connector on the coil.|Undo the small bolt and pull the coil straight up.|Push the new coil down onto the spark plug and fit the bolt.|Plug it in and refit the cover.|Clear the fault code and test drive.",
+"Glow plugs (diesel)":"Let the engine cool completely and disconnect the battery.|Remove any parts covering the glow plugs.|Unplug or unscrew the wire on each glow plug.|Spray a little penetrating oil and undo each plug slowly with a deep socket. Stop if one feels stuck.|Screw in the new plugs by hand, then tighten to the exact torque.|Reconnect the wires and battery, and check the glow light goes out when starting.",
+"Drive belt":"Draw or photograph exactly how the belt runs around the pulleys.|Use the tensioner tool or a long spanner to turn the tensioner and release the belt.|Slide the belt off one pulley and remove it.|Check the pulleys turn freely and quietly.|Fit the new belt along the same route, release the tensioner last.|Check the belt sits in every groove.|Start the engine and watch it run for a minute.",
+"Timing belt":"This job is best left to a workshop. A small mistake can destroy the engine.|The workshop locks the engine in the right position with special tools.|They remove the old belt, tensioner and usually the water pump.|New parts are fitted and the engine turned by hand to check timing.|Change it at the age or distance in your service book, even if it looks fine.",
+"Timing chain":"This job is best left to a workshop.|A rattle when the engine starts cold can be a worn chain or tensioner.|The workshop locks the engine, removes the front cover and fits a new chain, guides and tensioner.|Oil changes on time help the chain last longer.",
+"Throttle body cleaning":"With the engine off, remove the air hose from the throttle body.|Look inside for black dirt around the flap.|Spray throttle body cleaner on a cloth and wipe the dirt away. Do not push an electronic flap by hand.|Let it dry, then refit the hose.|Start the engine. It may idle oddly for a few minutes while it relearns.",
+"Air flow sensor (MAF)":"Find the sensor in the air pipe after the air filter.|Unplug it and undo the two screws holding it.|Pull it out carefully and never touch the thin wires.|Spray it with MAF cleaner only and let it dry completely.|Refit it, or fit a new one if cleaning does not help.|Plug it in and clear any fault codes.",
+"Oxygen (lambda) sensor":"Read the fault code to see which sensor (before or after the catalytic converter).|Let the exhaust cool, then raise the car safely if needed.|Unplug the sensor's wire.|Spray penetrating oil and undo the sensor with an oxygen sensor socket.|Screw in the new sensor by hand, then tighten. Many come with anti-seize already on the thread.|Plug it in, clear the codes and test drive.",
+"Crankshaft and camshaft sensors":"Read the fault code to know which sensor is faulty.|Disconnect the battery.|Find the sensor using a video for your exact engine.|Unplug it, undo its bolt and pull it out.|Fit the new sensor with a little oil on its O-ring.|Reconnect, clear the codes and test.",
+"EGR valve":"Let the engine cool and disconnect the battery.|Find the EGR valve using a video for your exact engine.|Unplug it, undo the pipes and bolts, and remove it.|Clean the carbon off with cleaner and a soft brush, or fit a new valve.|Refit with new gaskets.|Reconnect, clear the codes and test drive.",
+"Valve cover gasket":"Let the engine cool and remove the engine cover.|Remove the coils or leads and any hoses on the valve cover.|Undo the valve cover bolts and lift it off.|Remove the old gasket and clean both surfaces.|Fit the new gasket, adding a small dab of sealant at the corners if your video shows it.|Refit the cover and tighten the bolts in the right order and torque.|Refit everything and check for leaks after a drive.",
+"Engine mount":"Support the engine from below with a jack and a block of wood under the sump.|Undo the bolts on the mount that you are changing.|Lift the engine slightly with the jack to remove the old mount.|Fit the new mount and tighten all bolts to the right torque.|Lower the jack and check the engine sits straight.",
+"Fuel injectors":"This job is best left to a workshop.|Fuel is under very high pressure, especially in diesel engines.|The workshop releases the pressure, removes the injectors and fits new seals.|Some injectors need to be coded to the engine computer afterwards.",
+"Turbo":"This job is best left to a workshop.|Many turbo failures are caused by oil problems, which must be fixed first.|The workshop removes the old turbo, cleans the oil lines and fits the new turbo.|The new turbo must be filled with oil before the first start.",
+"Head gasket":"This job is best left to a workshop.|Signs include white smoke, losing coolant without a leak, and oil that looks milky.|The workshop removes the cylinder head, checks it is flat and fits a new gasket and bolts.|Stop driving if the engine overheats, as this can cause more damage."
+};
+Object.assign(STEPS,{
+"Coolant change":"Wait until the engine is completely cold.|Put a drain pan under the radiator and open the drain tap or remove the bottom hose.|Open the expansion tank cap to let the coolant drain faster.|Close the drain tap or refit the hose.|Fill slowly with the right coolant, mixed as the bottle says.|Open any bleed screws your video shows until coolant comes out with no air.|Run the engine with the heater on full until it is warm, then let it cool and top up again.|Take the old coolant to recycling. Never pour it down a drain.",
+"Radiator cap and expansion tank cap":"Wait until the engine is completely cold.|Turn the old cap slowly to release any pressure, then remove it.|Check the new cap has the same pressure rating.|Screw the new cap on tightly.|Check for leaks after a drive.",
+"Expansion tank":"Wait until the engine is cold.|Drain some coolant so the level is below the tank.|Unplug the level sensor wire if there is one.|Undo the hose clips and pull off the hoses.|Undo the tank's bolts or clips and lift it out.|Fit the new tank, hoses and wire.|Fill with coolant and bleed out the air.",
+"Radiator hoses":"Wait until the engine is cold and drain coolant below the hose.|Squeeze and slide the hose clips away with hose clamp pliers.|Twist the old hose to break it loose and pull it off.|Clean the pipe ends.|Push the new hose on fully and refit the clips.|Refill with coolant, bleed the air out and check for leaks.",
+"Thermostat":"Wait until the engine is cold and drain some coolant.|Find the thermostat housing, where the top radiator hose meets the engine.|Remove the hose and undo the housing bolts.|Take out the old thermostat and note which way it sat.|Clean the surfaces and fit the new thermostat with a new seal.|Refit the housing and hose.|Refill, bleed the air out and check that the temperature gauge reaches normal.",
+"Radiator":"Wait until the engine is cold and disconnect the battery.|Drain the coolant.|Remove the hoses, fan connector and any parts in the way.|Undo the radiator brackets and lift it out carefully. The fins are delicate.|Fit the new radiator and reconnect everything.|Refill, bleed the air out and check for leaks.",
+"Radiator fan":"Disconnect the battery. The fan can start on its own.|Unplug the fan's connector.|Undo the bolts holding the fan frame to the radiator.|Lift the fan out, sometimes from below.|Fit the new fan and plug it in.|Reconnect the battery, warm the engine up and check the fan switches on.",
+"Coolant temperature sensor":"Wait until the engine is cold.|Find the sensor using a video for your exact engine. It is usually near the thermostat.|Have the new sensor ready, because coolant will leak out.|Unplug it, unscrew or unclip it and fit the new one quickly.|Plug it in, top up the coolant and check the temperature gauge works.",
+"Water pump":"This job is best left to a workshop on most cars.|On many engines the pump is driven by the timing belt, so the belt must come off.|The workshop drains the coolant, fits a new pump with new seals and refills.|Signs of a failing pump are coolant leaks at the front of the engine, whining noise or overheating.",
+"Heater blower motor":"Disconnect the battery.|Remove the panel under the glovebox on the passenger side.|Unplug the blower motor.|Undo the screws or twist the motor to release it and lower it out.|Fit the new motor and plug it in.|Reconnect the battery and test every fan speed.",
+"Blower speed resistor":"Find the resistor near the blower motor, usually under the glovebox.|Unplug it.|Undo its two screws and pull it out. Careful, it may be hot if just used.|Fit the new resistor and plug it in.|Test every fan speed.",
+"Bad smell from vents":"Change the cabin filter first.|Turn the air con off and set the fan to recirculate.|Use an AC cleaner spray or foam as the can says, usually through the filter opening or the drain tube.|Let it work for the time stated, then run the fan on full with doors open.|Fit the new cabin filter.",
+"Air con recharge":"This job must be done by a workshop with an AC machine.|They empty the system, check for leaks and refill the exact amount of refrigerant.|If the system keeps losing gas, the leak must be found and fixed.",
+"Air con compressor":"This job is best left to a workshop.|The refrigerant must be removed with a special machine first.|The workshop fits the new compressor, new oil and often a new drier, then refills the system.",
+"Air con condenser":"This job is best left to a workshop.|The condenser sits in front of the radiator and is easily damaged by stones.|The workshop removes the gas, swaps the condenser, and refills and leak-tests the system.",
+"Heater core":"This job is best left to a workshop.|Signs: sweet smell, foggy windows, or a wet passenger floor.|On many cars the whole dashboard must come out to reach it.",
+"Anti-roll bar links":"Raise the car safely and take off the wheel.|Find the thin link between the anti-roll bar and the suspension leg.|Undo the nuts at each end. Hold the ball joint with a hex key if it spins.|Remove the old link and fit the new one.|Tighten the nuts to the right torque with the car's weight on the wheels if your video says so.|Refit the wheel and test drive over bumps.",
+"Shock absorbers":"For rear shocks, raise the car safely and support the axle with a jack.|Undo the top bolt (sometimes inside the boot) and the bottom bolt.|Remove the old shock absorber.|Fit the new one and tighten the bolts to the right torque.|Do both sides on the same axle.|For front struts with springs, see the coil spring and top mount jobs. Those need spring compressors.",
+"Coil springs":"Raise the car safely and take off the wheel.|For front struts: remove the whole strut from the car first.|Fit proper spring compressors on opposite sides of the spring and tighten them evenly.|Only when the spring is loose, undo the top nut and take it apart.|Fit the new spring and seat, tighten the top nut and release the compressors slowly and evenly.|Refit the strut, tighten all bolts and get a wheel alignment.",
+"Strut top mount":"Remove the strut from the car with the car safely on stands.|Compress the spring with proper spring compressors.|Undo the top nut and remove the old top mount.|Fit the new top mount and tighten the nut.|Release the compressors slowly and evenly.|Refit the strut and get a wheel alignment.",
+"Control arm":"Raise the car safely and take off the wheel.|Undo the ball joint nut and split the joint with a ball joint splitter.|Undo the bolts holding the arm to the car body.|Remove the old arm and fit the new one.|Tighten the body bolts with the car's weight on the wheels if your video says so.|Get a wheel alignment.",
+"Ball joint":"Raise the car safely and take off the wheel.|Undo the ball joint nut and split the joint with the splitter.|Undo the bolts or press out the old joint.|Fit the new joint and tighten all nuts to the right torque, with a new split pin if used.|Get a wheel alignment.",
+"Track rod end":"Raise the car safely and take off the wheel.|Loosen the lock nut on the track rod.|Undo the nut on the ball joint and split it with a splitter.|Count the turns as you unscrew the old track rod end.|Screw the new one on the same number of turns.|Fit it to the hub, tighten the nuts and lock nut.|Get a wheel alignment straight away.",
+"Suspension bushes":"Raise the car safely and remove the arm that holds the bush.|Press the old bush out with a bush tool or press.|Press the new bush in the right way round.|Refit the arm and tighten bolts with the car's weight on the wheels.|Get a wheel alignment.",
+"CV boot and driveshaft":"Loosen the big hub nut with the car on the ground and the handbrake on.|Raise the car safely and take off the wheel.|Undo the hub nut, ball joint and anything holding the hub.|Pull the hub out and slide the driveshaft out of the hub.|Pull the inner end out of the gearbox and catch the oil.|Fit the new driveshaft, refit everything and tighten the hub nut to the right torque.|Top up the gearbox oil.",
+"Wheel bearing":"This job is best done by a workshop on most cars.|Many bearings must be pressed in and out with a press.|Some cars have a bolt-on hub that a skilled DIYer can change.|A humming noise that changes when you turn is the usual sign.",
+"Wheel alignment":"This must be done at a tyre or alignment shop with a machine.|Book it after changing any steering or suspension part.|They adjust the track rods so the wheels point straight.",
+"Power steering pump":"Disconnect the battery and release the drive belt.|Put a drain pan below and remove the fluid hoses.|Undo the bolts and remove the pump.|Fit the new pump and reconnect the hoses.|Refit the belt and fill with fluid.|Turn the steering lock to lock slowly with the engine running to bleed out air.",
+"Clutch fluid bleeding":"Find the clutch bleed nipple, usually on top of the gearbox.|Fit a clear tube into a bottle.|Have a helper press and hold the clutch pedal while you open the nipple, then close it.|Repeat until no air bubbles come out.|Keep the brake fluid reservoir topped up the whole time.|Check the clutch pedal feels firm.",
+"Clutch slave and master cylinder":"Clamp the fluid hose or empty the reservoir.|Undo the fluid pipe and the bolts holding the cylinder.|Remove the old cylinder and fit the new one.|Reconnect the pipe.|Bleed the clutch until the pedal is firm.",
+"Gear linkage and cables":"Remove the gear knob and the trim around the gear lever.|Find the worn bush or cable at the lever and at the gearbox.|Unclip and replace the worn bushes or cables.|Adjust the cables as your video shows.|Test every gear with the engine off before driving.",
+"Gearbox mount":"Support the gearbox from below with a jack and a block of wood.|Undo the bolts on the old mount.|Remove it and fit the new mount.|Tighten all bolts and lower the jack.",
+"Clutch kit":"This job is best left to a workshop.|The gearbox must come out of the car, and it is very heavy.|The workshop fits a new clutch plate, pressure plate and release bearing.|Signs of wear are a clutch that slips or bites very high.",
+"Flywheel":"This job is best left to a workshop.|It is usually done together with the clutch.|Signs of a worn dual mass flywheel are rattles at idle and vibration when you pull away.",
+"Fuel cap":"Unscrew the old cap.|Check the rubber seal on the new cap.|Screw on the new cap until it clicks.|Clear the engine warning light with a scanner or wait a few drives.",
+"Fuel flap":"Open the boot and remove the side trim panel near the fuel flap.|Find the actuator, a small motor with a pin that locks the flap.|Unplug it and unclip it.|Fit the new actuator and test lock and unlock.|Refit the trim.",
+"Fuel filter":"Work outdoors with no sparks or smoking, and have rags ready.|For petrol cars: release the fuel pressure as your video shows.|Find the filter under the car or in the engine bay.|Note the flow arrow, then undo the clips or unions and remove the filter.|Fit the new filter with the arrow pointing the same way.|For diesel: prime the system as your video shows.|Start the engine and check for leaks.",
+"Fuel pump":"This job is best left to a workshop.|The pump is usually inside the fuel tank, under the back seat.|Fuel vapour can catch fire very easily.|The workshop fits the new pump with a new seal and checks for leaks.",
+"Fuel level sender":"This job is best left to a workshop.|The sender sits in the fuel tank together with the pump.|Signs: the fuel gauge is wrong or jumps around.",
+"Exhaust rubber hangers":"Let the exhaust cool fully.|Raise the car safely.|Find the broken or stretched rubber.|Spray the metal hooks with lubricant and lever the old rubber off with a pry bar.|Push the new rubber on, one hook at a time.|Check the exhaust does not touch the body.",
+"Heat shield rattle":"Let the exhaust cool fully and raise the car safely.|Tap along the heat shields to find which one rattles.|Tighten the bolts, or put a large stainless hose clamp around the shield and pipe.|Check that nothing touches the exhaust pipe itself.",
+"Rear silencer":"Let the exhaust cool fully and raise the car safely.|Soak the clamp nuts with penetrating oil.|Undo the clamp or cut the pipe where your new part fits.|Unhook the silencer from its rubbers and remove it.|Fit the new silencer with the new clamp, hang it on the rubbers and tighten the clamp.|Start the engine and listen for leaks.",
+"Exhaust gasket":"Let the engine and exhaust cool fully.|Soak the nuts with penetrating oil, ideally the day before.|Undo the nuts carefully. Old studs can snap.|Remove the old gasket and clean the surfaces.|Fit the new gasket and nuts, and tighten evenly.|Start the engine and listen for ticking.",
+"Catalytic converter":"This job is best left to a workshop.|The new converter must meet the emission rules for your car.|A failing converter often shows a fault code and a rattle from inside.",
+"Diesel particulate filter (DPF)":"First try a long drive at steady motorway speed for about 20 minutes. This can clean the filter.|If the warning stays on, see a workshop.|The workshop can force a cleaning with a scanner, or remove and clean the filter.|Removing the filter for good is illegal in most countries."
+});
+Object.assign(STEPS,{
+"Change a flat tyre":"Stop somewhere safe and flat, turn on hazard lights and put out the warning triangle.|Get everyone out of the car and away from traffic.|Take out the spare wheel, jack and wheel brace.|Remove the wheel trim and loosen each nut half a turn while the wheel is still on the ground.|Put the jack under the jacking point marked in your handbook and lift until the tyre is off the ground.|Remove the nuts and the flat wheel.|Fit the spare, put the nuts on by hand, then tighten a little in a star pattern.|Lower the car and tighten the nuts fully. Check the spare's pressure and speed limit, and get the flat fixed soon.",
+"Puncture repair kit":"Stop somewhere safe and turn on hazard lights.|Do not pull out the object if it is still in the tyre.|Connect the sealant bottle and the compressor to the tyre valve as the kit shows.|Plug the compressor into the car's 12V socket and pump the tyre to the right pressure.|Drive slowly for a few kilometres to spread the sealant, then check the pressure again.|Drive gently to a tyre shop. Tell them sealant has been used.",
+"Tyre pressure":"Check the pressures when the tyres are cold.|Find the right pressure on the sticker in the door frame or fuel flap.|Remove the valve cap and press the gauge firmly on the valve.|Add air if too low, or press the pin in the valve to let some out if too high.|Check all four tyres and the spare.|Refit the valve caps.",
+"Tyre pressure warning reset":"Pump all tyres to the right pressure first.|Find the reset button or menu. It may be on the dashboard, in the car's screen menu or under the steering wheel.|Hold the button or confirm in the menu until the light flashes.|Drive normally for a while. The system learns the new pressures.",
+"Check tyre tread":"Look for the small raised bars inside the grooves (wear indicators).|Use a tread depth gauge in several grooves across the tyre.|Check the legal minimum in your country. In Sweden it is 1.6 mm in summer and 3 mm for winter tyres in winter conditions.|Check for cuts, bulges or uneven wear too.|Replace tyres in pairs on the same axle.",
+"Swap summer and winter wheels":"Loosen each wheel's nuts a little while the car is on the ground.|Lift one corner with the jack at the marked jacking point.|Remove the nuts and the wheel.|Fit the other wheel and tighten the nuts by hand in a star pattern.|Lower the car and tighten with a torque wrench to the value in your handbook.|Do all four wheels, check pressures, and tighten the nuts again after about 50 km.",
+"Rotate tyres":"Check your handbook for the right pattern. Often front wheels go straight to the back.|Loosen the nuts, then lift the car safely on axle stands.|Swap the wheels as the pattern shows.|Tighten the nuts, lower the car and torque them.|Adjust the tyre pressures front and rear.",
+"Wheel trims and hubcaps":"Line up the cut-out in the trim with the tyre valve.|Press the trim onto the wheel evenly, starting at the top.|Tap around the edge with the palm of your hand until it clicks into place.|Check that it sits firmly.",
+"Wheel balancing":"This is done at a tyre shop with a balancing machine.|They spin each wheel and add small weights to stop shaking.|Book it if the steering wheel shakes at certain speeds or after new tyres.",
+"Wing mirror glass":"Tilt the mirror glass as far inward as it goes.|Put a gloved hand behind the outer edge and gently pull or prise it off the clips.|Unplug the heating wires on the back if there are any.|Plug the wires into the new glass.|Line it up and press firmly in the middle until it clicks.",
+"Whole wing mirror":"Remove the inner door panel (see Door card).|Unplug the mirror's wiring plug.|Support the mirror and undo the three nuts or bolts.|Lift the old mirror away and feed the wiring through.|Fit the new mirror, tighten the bolts and plug it in.|Test the adjustment and heating, then refit the door panel.",
+"Door card (inner door panel)":"Find all screws, often in the armrest, the door handle and along the edges. A video for your exact model helps.|Remove the screws and any small covers.|Work a plastic trim tool around the edge to pop the clips.|Lift the panel up and off the window ledge.|Unplug the switches and unhook the handle cable.|To refit, reconnect everything, hook the panel over the ledge and press the clips in.",
+"Window regulator and motor":"Disconnect the battery and remove the door card.|Peel back the plastic sheet carefully.|Tape the window to the door frame so it cannot fall.|Undo the bolts holding the glass to the regulator.|Unplug the motor and undo the regulator's bolts, then take it out through the hole.|Fit the new regulator, bolt the glass back on and remove the tape.|Test the window before refitting the plastic sheet and door card.",
+"Door handle":"Remove the door card and the plastic sheet.|Find the rods or cables from the handle to the lock and unclip them.|Undo the handle's bolts or nuts from inside.|Remove the old handle and fit the new one.|Reconnect the rods or cables and test from outside and inside before refitting the panel.",
+"Door lock actuator":"Disconnect the battery and remove the door card.|Unclip the handle cables and unplug the lock.|Undo the screws on the door edge that hold the lock.|Take the lock out through the door.|Fit the new lock, refit the screws and cables.|Test locking with the key fob and handles before refitting the panel.",
+"Door and window seals":"Pull the old seal off by hand.|Clean the frame with a little soapy water and let it dry.|Start at the top or the marked point and press the new seal on.|Work around the frame, pressing firmly. Do not stretch it.|Close the door gently and check it seals all round.",
+"Tailgate gas struts":"Open the tailgate and have someone hold it, or prop it with a strong pole.|Change one strut at a time.|Lift the small clip at the end of the strut with a screwdriver and pull the end off its ball.|Do the same at the other end.|Push the new strut onto both balls until they click. Note which end goes up.|Change the other strut the same way and test.",
+"Bonnet release cable":"Remove the trim around the bonnet release handle in the footwell.|Find how the cable runs to the bonnet catch, often near the front.|If the bonnet is shut, you may need to reach the catch from below to open it.|Unhook the old cable at both ends and feed the new one through the same route.|Hook both ends on and test before closing the bonnet.",
+"Bumper removal":"Find all fixings: screws in the wheel arches, bolts under the car and clips under the grille or bonnet.|Remove them all and keep them together.|Unplug any fog lights, sensors or washer pipes behind the bumper.|Pull the corners out from the wheel arches gently, then pull the bumper forward.|To refit, line it up, reconnect everything and refit the fixings.",
+"Small scratches and chips":"Find your paint code on a sticker in the door frame or boot and buy matching touch-up paint.|Wash and dry the area.|If there is rust, remove it gently with fine sandpaper.|Dab thin layers of paint into the chip with a fine brush or toothpick. Let each layer dry.|Add clear coat if your kit has it.|Polish lightly after a week.",
+"Small dents":"Clean the dent area.|Glue a puller tab from the kit in the middle of the dent with the hot glue.|Let it set, then pull gently with the puller tool.|Release the glue with alcohol spray and repeat if needed.|Tap down any high spots gently with the kit's tool.|Deep or sharp dents, or ones with cracked paint, need a body shop.",
+"Rust spots":"Wash and dry the area and mask it off with tape.|Sand away the rust until you reach clean metal.|Apply rust converter to any left-over rust.|Apply primer and let it dry.|Spray or brush thin layers of colour, then clear coat.|If you find holes, the area needs a body shop.",
+"Mud flaps":"Clean the wheel arch.|Hold the flap in place and mark the holes.|Use existing holes where possible. Drill only if the kit says so.|Screw the flap on firmly.|Check the wheel does not touch it when you turn the steering fully.",
+"Number plate":"Remove the old plate screws or pads.|Clean the area.|Line up the new plate straight and in the same position.|Screw it on, or use strong double-sided pads.|Check it is straight and easy to read.",
+"Sunroof drains":"Open the sunroof and find the small drain holes in the front corners.|Gently push a thin, flexible wire or trimmer line down each hole.|Pour a little water in the corner to check it drains under the car.|Repeat until the water runs freely.",
+"Interior light bulb":"Turn the light switch off.|Prise off the lens gently with a plastic trim tool.|Pull out the old bulb.|Fit a new bulb of the same type.|Test it, then clip the lens back on.",
+"Seats and seat belts":"This job is best left to a workshop.|Seat belts and many seats contain airbag and pretensioner parts that can go off.|Never touch airbags or seat belt pretensioners yourself.|A workshop fits the new belt and checks the airbag system has no faults."
+});
+
+PARTS.forEach(p=>p.steps=(STEPS[p.n]||"").split("|").filter(Boolean));
+
+const LV=["","Easy","Medium","Hard","Workshop"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MODELS={
+"Toyota":"Aygo,Yaris,Yaris Cross,Corolla,Auris,Avensis,C-HR,RAV4,Prius,Camry,Land Cruiser,Hilux,Proace",
+"Volkswagen":"Up,Polo,Golf,T-Cross,T-Roc,Tiguan,Passat,Touran,Sharan,Arteon,Beetle,Caddy,Transporter,ID.3,ID.4",
+"Volvo":"C30,S40,V40,V50,S60,V60,S80,V70,V90,XC40,XC60,XC70,XC90,EX30",
+"Ford":"Ka,Fiesta,Focus,Mondeo,Puma,EcoSport,Kuga,C-Max,S-Max,Galaxy,Transit,Ranger,Mustang",
+"Honda":"Jazz,Civic,Accord,HR-V,CR-V,ZR-V",
+"BMW":"1 Series,2 Series,3 Series,4 Series,5 Series,7 Series,X1,X2,X3,X5,i3,iX",
+"Mercedes-Benz":"A-Class,B-Class,C-Class,E-Class,S-Class,CLA,GLA,GLB,GLC,GLE,Vito,Sprinter",
+"Audi":"A1,A3,A4,A5,A6,Q2,Q3,Q5,Q7,TT,e-tron",
+"Kia":"Picanto,Rio,Ceed,Stonic,Niro,Sportage,Sorento,EV6",
+"Hyundai":"i10,i20,i30,Kona,Tucson,Santa Fe,Ioniq,Ioniq 5",
+"Nissan":"Micra,Note,Juke,Qashqai,X-Trail,Leaf,Navara",
+"Skoda":"Citigo,Fabia,Scala,Octavia,Superb,Kamiq,Karoq,Kodiaq,Yeti,Enyaq",
+"Peugeot":"107,108,206,207,208,307,308,407,508,2008,3008,5008,Partner",
+"Renault":"Twingo,Clio,Captur,Megane,Scenic,Kadjar,Arkana,Zoe,Kangoo,Trafic",
+"Mazda":"Mazda2,Mazda3,Mazda6,CX-3,CX-30,CX-5,CX-60,MX-5",
+"Opel":"Corsa,Astra,Insignia,Zafira,Meriva,Mokka,Crossland,Grandland,Vivaro"};
+const YEARS=Array.from({length:37},(_,i)=>String(2026-i));
+let st={brand:"Toyota",cat:"brakes",model:"",mod:"",year:"",paint:""};
+try{const s=JSON.parse(localStorage.getItem("fixcar")||"{}");if(BRANDS.includes(s.brand))st.brand=s.brand;if(CATS.some(c=>c.id===s.cat))st.cat=s.cat;if(typeof s.model==="string")st.model=s.model;if(typeof s.mod==="string")st.mod=s.mod;if(YEARS.includes(s.year))st.year=s.year;if(typeof s.paint==="string"&&/^(#[0-9a-f]{6})?$/.test(s.paint))st.paint=s.paint}catch(e){}
+const save=()=>{try{localStorage.setItem("fixcar",JSON.stringify(st))}catch(e){}};
+$("model").value=st.model;
+const lvl=l=>`<span class="lvl" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=l?"f":""}"></i>`).join("")}</span>`;
+const carName=()=>[st.brand,st.mod,st.year,st.model.trim()].filter(Boolean).join(" ");
+const yt=p=>"https://www.youtube.com/results?search_query="+encodeURIComponent(carName()+" "+p.q);
+const fillModels=()=>{const list=MODELS[st.brand].split(",");if(st.mod&&!list.includes(st.mod))st.mod="";
+ $("mod").innerHTML=`<option value="">Choose model</option>`+list.map(m=>`<option${m===st.mod?" selected":""}>${esc(m)}</option>`).join("");
+ $("year").innerHTML=`<option value="">Choose year</option>`+YEARS.map(y=>`<option${y===st.year?" selected":""}>${y}</option>`).join("")+`<option value="" disabled>Older: type it under details</option>`};
+fillModels();
+
+const BODY={
+h:{t:"M40 300 Q28 252 48 236 Q66 222 104 216 L252 196 Q300 132 352 118 L560 114 Q636 120 708 172 Q744 184 756 204 Q768 244 764 300",g:"M266 193 Q308 140 356 128 L548 126 Q608 132 670 178 L670 192 Z",p:[452],d:[262,452,640],hy:224,ty:206,n:"Hatchback"},
+d:{t:"M40 300 Q28 252 48 236 Q66 222 104 214 L262 196 Q318 132 368 120 L520 118 Q574 124 634 180 L748 188 Q766 200 764 300",g:"M276 193 Q326 140 370 130 L512 128 Q558 134 608 188 L276 193 Z",p:[445],d:[272,445,600],hy:222,ty:196,n:"Saloon"},
+e:{t:"M40 300 Q28 252 48 236 Q66 222 104 214 L258 196 Q310 132 360 118 L688 118 Q718 124 738 160 Q760 182 762 206 Q768 244 764 300",g:"M272 193 Q316 140 362 128 L680 128 Q700 134 716 176 L716 192 Z",p:[450,610],d:[268,450,620],hy:222,ty:208,n:"Estate"},
+s:{t:"M40 300 Q26 244 44 222 Q62 204 104 198 L262 180 Q306 112 352 98 L690 96 Q724 104 742 150 Q762 170 764 200 Q770 250 764 300",g:"M276 178 Q314 120 356 108 L684 106 Q706 114 720 170 L720 178 Z",p:[460,615],d:[272,460,625],hy:206,ty:188,n:"SUV"},
+v:{t:"M40 300 Q26 246 42 226 Q60 208 98 202 L170 182 Q220 92 268 72 L748 70 Q764 74 766 96 L766 300",g:"M182 180 Q226 102 270 84 L400 82 L400 176 Z",p:[330],d:[196,400,560],hy:210,ty:110,n:"Van"},
+p:{t:"M40 300 Q26 244 44 222 Q62 204 104 198 L268 180 Q312 112 352 98 L478 96 Q486 98 488 120 L490 184 L758 184 Q766 186 766 196 L766 300",g:"M282 178 Q318 120 356 108 L470 106 L474 178 Z",p:[400],d:[278,400,488],hy:206,ty:194,n:"Pickup"},
+c:{t:"M40 300 Q30 258 50 242 Q70 228 110 222 L286 202 Q344 140 396 128 L498 126 Q566 136 700 186 Q742 194 756 210 Q768 248 764 300",g:"M300 199 Q348 148 398 138 L494 136 Q550 146 630 192 Z",p:[],d:[296,520],hy:230,ty:212,n:"Coupé"},
+m:{t:"M40 300 Q26 246 44 226 Q62 210 100 206 L222 186 Q264 108 306 94 L690 94 Q726 102 742 150 Q762 172 764 204 Q770 250 764 300",g:"M236 184 Q268 118 308 104 L684 104 Q706 112 720 168 L720 180 Z",p:[440,600],d:[234,440,610],hy:214,ty:198,n:"People carrier"}};
+const TYPE={"Yaris Cross":"s","Avensis":"d","C-HR":"s","RAV4":"s","Camry":"d","Land Cruiser":"s","Hilux":"p","Proace":"v","T-Cross":"s","T-Roc":"s","Tiguan":"s","Passat":"e","Touran":"m","Sharan":"m","Arteon":"c","Beetle":"c","Caddy":"v","Transporter":"v","ID.4":"s","S40":"d","V50":"e","S60":"d","V60":"e","S80":"d","V70":"e","V90":"e","XC40":"s","XC60":"s","XC70":"e","XC90":"s","EX30":"s","Mondeo":"d","Puma":"s","EcoSport":"s","Kuga":"s","C-Max":"m","S-Max":"m","Galaxy":"m","Transit":"v","Ranger":"p","Mustang":"c","Accord":"d","HR-V":"s","CR-V":"s","ZR-V":"s","2 Series":"c","3 Series":"d","4 Series":"c","5 Series":"d","7 Series":"d","X1":"s","X2":"s","X3":"s","X5":"s","iX":"s","B-Class":"m","C-Class":"d","E-Class":"d","S-Class":"d","CLA":"c","GLA":"s","GLB":"s","GLC":"s","GLE":"s","Vito":"v","Sprinter":"v","A4":"d","A5":"c","A6":"d","Q2":"s","Q3":"s","Q5":"s","Q7":"s","TT":"c","e-tron":"s","Stonic":"s","Niro":"s","Sportage":"s","Sorento":"s","EV6":"s","Kona":"s","Tucson":"s","Santa Fe":"s","Ioniq 5":"s","Juke":"s","Qashqai":"s","X-Trail":"s","Navara":"p","Octavia":"e","Superb":"e","Kamiq":"s","Karoq":"s","Kodiaq":"s","Yeti":"s","Enyaq":"s","407":"d","508":"d","2008":"s","3008":"s","5008":"s","Partner":"v","Captur":"s","Scenic":"m","Kadjar":"s","Arkana":"s","Kangoo":"v","Trafic":"v","Mazda6":"d","CX-3":"s","CX-30":"s","CX-5":"s","CX-60":"s","MX-5":"c","Insignia":"d","Zafira":"m","Meriva":"m","Mokka":"s","Crossland":"s","Grandland":"s","Vivaro":"v"};
+const PAINT={"Toyota":"#b3202a","Volkswagen":"#1f4e8c","Volvo":"#7d8fa1","Ford":"#1b3f8f","Honda":"#6d7480","BMW":"#1d2c4d","Mercedes-Benz":"#a7adb4","Audi":"#5d6670","Kia":"#9e1b22","Hyundai":"#2b6f86","Nissan":"#c4581e","Skoda":"#2f6b45","Peugeot":"#2a5aa8","Renault":"#d9a52c","Mazda":"#a3161c","Opel":"#3b4148"};
+const SWATCH=[["Brand colour",""],["White","#e8ebee"],["Black","#1c1e21"],["Silver","#a9b0b7"],["Red","#b3202a"],["Blue","#1f4e8c"],["Green","#2f6b45"]];
+const shade=(h,a)=>{const n=parseInt(h.slice(1),16);const f=v=>Math.max(0,Math.min(255,Math.round(a<0?v*(1+a):v+(255-v)*a)));return "#"+[n>>16,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,"0")).join("")};
+const bodyType=()=>TYPE[st.mod]||"h";
+function drawCar(){
+ const s=$("car"),B=BODY[bodyType()],col=st.paint||PAINT[st.brand]||"#7d8fa1";
+ const [gx,gy]=B.g.slice(1).split(" ").map(Number);
+ const bottom=" L766 312 L668 312 L668 300 A68 68 0 0 0 532 300 L532 312 L268 312 L268 300 A68 68 0 0 0 132 300 L132 312 L48 312 Q40 310 40 300 Z";
+ const path=B.t+bottom;
+ const wheel=x=>`<circle cx="${x}" cy="300" r="57" fill="#16181b"/><circle cx="${x}" cy="300" r="48" fill="none" stroke="#2a2d32" stroke-width="5"/><circle cx="${x}" cy="300" r="37" fill="url(#rim)"/>`+[0,72,144,216,288].map(a=>`<rect x="${x-4}" y="266" width="8" height="30" rx="3" fill="#7b838c" transform="rotate(${a} ${x} 300)"/>`).join("")+`<circle cx="${x}" cy="300" r="10" fill="#4b5158"/><circle cx="${x}" cy="300" r="37" fill="none" stroke="#5b636b" stroke-width="2"/>`;
+ const handles=B.d.slice(0,-1).map((d,i)=>`<rect x="${B.d[i+1]-46}" y="${gy+16}" width="26" height="6" rx="3" fill="${shade(col,-.45)}"/>`).join("");
+ s.innerHTML=`<defs>
+ <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(col,.35)}"/><stop offset=".45" stop-color="${col}"/><stop offset="1" stop-color="${shade(col,-.45)}"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0ea"/><stop offset=".5" stop-color="#7f97a6"/><stop offset="1" stop-color="#2f3e48"/></linearGradient>
+ <radialGradient id="rim" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#eef1f3"/><stop offset="1" stop-color="#8d959d"/></radialGradient>
+ <clipPath id="bc"><path d="${path}"/></clipPath><clipPath id="gc"><path d="${B.g}"/></clipPath></defs>
+ <ellipse cx="400" cy="352" rx="370" ry="16" fill="#000" opacity=".18"/>
+ ${wheel(200)}${wheel(600)}
+ <path d="${path}" fill="url(#paint)" stroke="${shade(col,-.5)}" stroke-width="1.5"/>
+ <g clip-path="url(#bc)">
+  ${B.d.map(x=>`<line x1="${x}" y1="${gy-4}" x2="${x+(x>500?6:-6)}" y2="312" stroke="${shade(col,-.55)}" stroke-width="2"/>`).join("")}
+  <rect x="0" y="292" width="800" height="22" fill="${shade(col,-.6)}" opacity=".55"/>
+  <path d="M40 ${gy+8} L770 ${gy+4}" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+  <path d="M40 258 L770 254" stroke="#000" stroke-opacity=".12" stroke-width="2"/>
+ </g>
+ <path d="${B.g}" fill="url(#glass)"/>
+ <g clip-path="url(#gc)">${B.p.map(x=>`<rect x="${x-6}" y="40" width="12" height="200" fill="${shade(col,-.55)}"/>`).join("")}<path d="M${gx+40} ${gy} L${gx+120} 60" stroke="#fff" stroke-opacity=".35" stroke-width="16"/></g>
+ <path d="M${gx+10} ${gy-2} l20 -16 l16 2 l0 14 Z" fill="${shade(col,-.3)}"/>
+ ${handles}
+ <path d="M44 ${B.hy+10} Q50 ${B.hy-2} 102 ${B.hy-6} L106 ${B.hy+6} Q72 ${B.hy+16} 46 ${B.hy+18} Z" fill="#fff4cf" stroke="#8a8f96"/>
+ <rect x="34" y="${B.hy+26}" width="26" height="30" rx="6" fill="#26292d"/>
+ <rect x="746" y="${B.ty}" width="18" height="${bodyType()==="v"?70:26}" rx="5" fill="#d3312a"/>`;
+ s.insertAdjacentHTML("beforeend",CATS.map((c,i)=>`<g class="hot${c.id===st.cat?" on":""}" data-c="${c.id}" tabindex="0" role="button" aria-label="${esc(c.n)}"><circle class="ring" cx="${c.x}" cy="${c.y}" r="16"/><circle class="d" cx="${c.x}" cy="${c.y}" r="16"/><text x="${c.x}" y="${c.y}">${i+1}</text></g>`).join(""));
+ $("carcap").textContent=`${[st.brand,st.mod,st.year].filter(Boolean).join(" ")} · ${BODY[bodyType()].n}`;
+ $("paints").innerHTML=SWATCH.map(([n,v])=>`<button class="sw" data-paint="${v}" aria-label="${n}" title="${n}" aria-pressed="${(st.paint||"")===v}" style="background:${v||PAINT[st.brand]}"></button>`).join("");
+}
+function render(){
+ $("brands").innerHTML=BRANDS.map(b=>`<button class="chip" aria-pressed="${b===st.brand}" data-b="${esc(b)}">${esc(b)}</button>`).join("");
+ $("key").innerHTML=CATS.map((c,i)=>`<li><button aria-pressed="${c.id===st.cat}" data-c="${c.id}"><b>${i+1}</b>${esc(c.n)}<small>${PARTS.filter(p=>p.c===c.id).length} jobs</small></button></li>`).join("");
+ $("tabs").innerHTML=CATS.map(c=>`<button class="tab" role="tab" aria-selected="${c.id===st.cat}" data-c="${c.id}">${esc(c.n)}</button>`).join("");
+ drawCar();
+ const q=$("q").value.trim().toLowerCase();
+ const list=q?PARTS.filter(p=>(p.n+" "+p.q).toLowerCase().includes(q)):PARTS.filter(p=>p.c===st.cat);
+ $("ctitle").textContent=q?`Results for “${$("q").value.trim()}”`:`${[st.brand,st.mod,st.year].filter(Boolean).join(" ")}: ${CATS.find(c=>c.id===st.cat).n}`;
+ $("parts").innerHTML=list.length?list.map(p=>`<button class="part" data-p="${PARTS.indexOf(p)}"><h3>${esc(p.n)}</h3><div class="meta"><span>${lvl(p.l)} ${LV[p.l]}</span><span>${esc(p.t)}</span>${q?`<span>${esc(CATS.find(c=>c.id===p.c).n)}</span>`:""}</div><span class="w">Steps and video</span></button>`).join(""):`<p class="empty">No parts match that search. Try “bulb”, “filter” or “battery”.</p>`;
+}
+function open(i){
+ const p=PARTS[i];
+ $("panel").innerHTML=`<div class="ph"><div><p class="lab">${esc(carName())}</p><h2 id="stitle">${esc(p.n)}</h2></div><button class="x" id="close" aria-label="Close">×</button></div>
+ <div class="facts"><div><small>Difficulty</small><b>${LV[p.l]}</b></div><div><small>Time</small><b>${esc(p.t)}</b></div><div><small>Area</small><b>${esc(CATS.find(c=>c.id===p.c).n.split(" ")[0])}</b></div></div>
+ <p><strong>You will need:</strong> ${esc(p.tools)}</p>
+ ${p.s?`<div class="warn"><strong>Safety:</strong> ${esc(p.s)}</div>`:""}
+ <h3 class="sh">Step by step</h3><ol class="steps">${p.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+ ${p.tip?`<p><strong>Tip:</strong> ${esc(p.tip)}</p>`:""}
+ ${p.l===4?`<div class="warn"><strong>Workshop recommended.</strong> This job needs special tools or experience. Watch the video to understand it, but let a workshop do it unless you are experienced.</div>`:""}
+ <a class="btn" href="${yt(p)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Also watch it on YouTube</a>
+ ${st.mod&&st.year?"":`<div class="warn">Choose your model and year at the top to get videos for your exact car.</div>`}
+ <span class="alt">Opens YouTube with videos for ${esc(carName())}. Pick one that shows your exact car.</span>
+ <p class="disc">Before you start, make sure the video shows the same model, year and engine as your car. Videos are made by other people and may contain mistakes. You do this work at your own risk, and if you are unsure or new to cars, take your car to a workshop.</p>`;
+ $("sheet").classList.add("open");
+ $("close").focus();
+}
+const shut=()=>$("sheet").classList.remove("open");
+const pickCat=c=>{st.cat=c;$("q").value="";save();render()};
+document.addEventListener("click",e=>{
+ const w=e.target.closest("[data-paint]");if(w){st.paint=w.dataset.paint;save();drawCar();return}
+ const b=e.target.closest("[data-b]");if(b){st.brand=b.dataset.b;st.mod="";fillModels();save();render();return}
+ const c=e.target.closest("[data-c]");if(c){pickCat(c.dataset.c);if(c.closest("svg,#key"))$("tabs").scrollIntoView({behavior:"smooth",block:"start"});return}
+ const p=e.target.closest("[data-p]");if(p){open(+p.dataset.p);return}
+ if(e.target.id==="close"||e.target.id==="sheet")shut();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")shut();
+ const h=e.target.closest&&e.target.closest(".hot");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pickCat(h.dataset.c)}
+});
+$("model").addEventListener("input",e=>{st.model=e.target.value;save()});
+$("mod").addEventListener("change",e=>{st.mod=e.target.value;save();render()});
+$("year").addEventListener("change",e=>{st.year=e.target.value;save();render()});
+$("q").addEventListener("input",render);
+render();
+}
+</script>
+<script>
+if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
+</script>
+</body>
+</html>
