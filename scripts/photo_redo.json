@@ -38,7 +38,7 @@
 "Renault|Symbioz": "Renault Symbioz 2024 front||symbioz",
 "Renault|Wind": "Renault Wind 2010||renault[ _]wind",
 "Tesla|Model X": "Tesla Model X front||model[ _]x",
-"Chevrolet|Bolt": "Chevrolet Bolt EV front||bolt",
+"Chevrolet|Bolt": "2017 Chevrolet Bolt EV LT||(chevrolet|chevy)[ _]bolt(?!.*(brake|rotor|wheel|interior|dash))",
 "Jeep|Cherokee": "Jeep Cherokee KL front||cherokee(?!.*grand)",
 "Jeep|Patriot": "Jeep Patriot front||patriot",
 "Dodge|Journey": "Dodge Journey front||journey",
