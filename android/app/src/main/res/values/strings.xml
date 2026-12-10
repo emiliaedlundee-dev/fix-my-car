@@ -4,6 +4,6 @@
     <string name="title_activity_main">Fix My Car</string>
     <string name="package_name">se.fixmycar.app</string>
     <string name="custom_url_scheme">se.fixmycar.app</string>
-    <!-- Google's TEST AdMob app ID. Replace with your own from AdMob (ca-app-pub-...~...) before release. -->
-    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+    <!-- AdMob app ID (Fix My Car) -->
+    <string name="admob_app_id">ca-app-pub-6157165052179019~5310324855</string>
 </resources>
