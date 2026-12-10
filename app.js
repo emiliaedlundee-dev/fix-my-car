@@ -122,7 +122,7 @@ const photoBlock=(b,m,big)=>{const p=m&&photo(b,m);
 function vHome(){
  const cont=st.brand&&st.mod?`<button class="cont" data-go="car"><span class="cimg">${photoBlock(st.brand,st.mod,false)}</span><span><small>${T("continueH")}</small><b>${esc(carName())}</b></span>${ic("chev","chev")}</button>`:"";
  return `<section class="hero"><div class="langs"><button class="lg" data-lang="sv">Svenska</button><button class="lg" data-lang="en">English</button></div><div class="hin">
- <div class="hrow"><img class="logo" src="icon-192.png?v=11" alt="" width="64" height="64"><div><h1>Fix My Car</h1><p class="tag">${T("tagline")}</p></div></div>
+ <div class="hrow"><img class="logo" src="icon-192.png?v=12" alt="" width="64" height="64"><div><h1>Fix My Car</h1><p class="tag">${T("tagline")}</p></div></div>
  <p class="sub">${T("sub")}</p>
  <form class="sbox" id="sform" role="search">${ic("search")}<input id="q" type="search" placeholder="${esc(T("search"))}" aria-label="${esc(T("search"))}" value="${esc(st.q)}" autocomplete="off"></form>
  </div></section>
