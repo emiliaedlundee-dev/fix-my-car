@@ -1,5 +1,5 @@
 // Keeps the app working offline: app files are cached on first visit.
-const CACHE = "fix-my-car-v19";
+const CACHE = "fix-my-car-v20";
 const FILES = ["./", "index.html", "app.js", "data.js", "where.js", "detail.js", "sketch.js", "about.html", "privacy.html", "terms.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -9,10 +9,14 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
+  // Only our own files are cached; anything from other sites is left alone.
+  if (new URL(e.request.url).origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request).then(r => {
-      const copy = r.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy));
+      if (r.ok && r.type === "basic") {
+        const copy = r.clone();
+        caches.open(CACHE).then(c => c.put(e.request, copy));
+      }
       return r;
     }).catch(() => caches.match(e.request))
   );
