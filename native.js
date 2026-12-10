@@ -7,11 +7,11 @@
   if (!Cap || !Cap.isNativePlatform || !Cap.isNativePlatform()) return;
 
   // ---- Settings -----------------------------------------------------------
-  // Google's own TEST banner. Replace with your real banner ID from AdMob
-  // (looks like ca-app-pub-1234567890123456/1234567890) before release, and
-  // set TESTING to false. The app ID goes in android/app/src/main/res/values/strings.xml.
-  const BANNER_ID = "ca-app-pub-3940256099942544/6300978111";
-  const TESTING = true;
+  // Banner ad unit ID from AdMob. The AdMob app ID is in
+  // android/app/src/main/res/values/strings.xml.
+  // Google's test banner, for trying things out: ca-app-pub-3940256099942544/6300978111 (with TESTING = true).
+  const BANNER_ID = "ca-app-pub-6157165052179019/8324722190";
+  const TESTING = false;
   // The product ID you create in Play Console (Monetize > In-app products).
   const PRODUCT_ID = "remove_ads";
   const FALLBACK_PRICE = "19 kr";
