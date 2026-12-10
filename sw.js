@@ -1,6 +1,6 @@
 // Keeps the app working offline: app files are cached on first visit.
 const CACHE = "fix-my-car-v15";
-const FILES = ["./", "index.html", "app.js", "data.js", "where.js", "about.html", "privacy.html", "terms.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const FILES = ["./", "index.html", "app.js", "data.js", "where.js", "detail.js", "about.html", "privacy.html", "terms.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });

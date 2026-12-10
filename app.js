@@ -181,6 +181,7 @@ function toolsBlock(p){
  const hit=TOOLS.filter(t=>txt.includes(t[0])||txt.includes(t[1]));
  return hit.length?`<details class="card tools"><summary>${T("toolsH")}</summary><ul>${hit.map(t=>`<li>${esc(sv?t[3]:t[2])}</li>`).join("")}</ul></details>`:"";
 }
+function stepsOf(p){const d=typeof DET!=="undefined"&&DET[p.en.n];return d?d[LANG==="sv"?"sv":"en"].split("|"):p.steps}
 function vJob(){
  const p=PARTS[st.job];if(!p)return vHome();
  return `<div class="wrap jobv"><p class="lead">${esc(carName()||"")}</p><h1 class="h1">${esc(p.n)}</h1>
@@ -189,7 +190,7 @@ function vJob(){
  ${p.s?`<div class="warn"><strong>${T("safety")}:</strong> ${esc(p.s)}</div>`:""}
  ${whereBlock(p)}
  <div class="card"><h3>${T("need")}</h3><p>${esc(p.tools)}</p></div>${toolsBlock(p)}
- <h2 class="h2">${T("steps")}</h2><ol class="steps">${p.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+ <h2 class="h2">${T("steps")}</h2><ol class="steps">${stepsOf(p).map(x=>{const[m,h]=x.split("~");return `<li><span class="sm">${esc(m)}</span>${h?`<span class="hint">${esc(h)}</span>`:""}</li>`}).join("")}</ol>
  ${p.tip?`<div class="tipb"><strong>${T("tip")}:</strong> ${esc(p.tip)}</div>`:""}
  ${st.mod&&st.year?"":`<div class="note">${T("pickModel")}</div>`}
  <a class="btn yt" href="${yt(p)}" target="_blank" rel="noopener">${ic("play")} ${T("yt")}</a>

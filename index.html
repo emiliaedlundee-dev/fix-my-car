@@ -119,6 +119,8 @@ h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margi
 @media (prefers-reduced-motion:no-preference){.spot .ring{animation:sp 1.8s ease-out infinite}.spot .r2{animation-delay:.9s}@keyframes sp{from{r:24;opacity:.9}to{r:60;opacity:0}}}
 .pill{display:inline-flex;gap:6px;align-items:center;background:var(--yel);color:#1a1d22;font-weight:700;border-radius:99px;padding:6px 14px;margin:4px 0}
 .pill svg{width:18px;height:18px}
+.steps .hint{display:block;margin-top:6px;font-size:.92em;color:var(--mut);line-height:1.5}
+.steps .sm{font-weight:600}
 .tools summary{font-weight:700;cursor:pointer;font-size:1.05rem}.tools ul{margin:10px 0 0;padding-left:20px}.tools li{margin:6px 0}
 
 .hot{cursor:pointer}
@@ -173,6 +175,7 @@ h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margi
 <main id="view" class="view"><noscript>Fix My Car needs JavaScript to run.</noscript></main>
 <script src="data.js?v=14"></script>
 <script src="where.js?v=14"></script>
+<script src="detail.js?v=14"></script>
 <script src="app.js?v=14"></script>
 <script>
 if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
