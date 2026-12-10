@@ -483,10 +483,11 @@
 "u": "https://commons.wikimedia.org/wiki/File:Cadillac_De_Ville_DTS_(8266019252).jpg"
 },
 "Cadillac|DeVille": {
-"a": "Berthold Werner",
+"a": "MercurySable99",
 "f": "photos/cadillac-deville.jpg",
-"l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:Cadillac_DeVille_BW_2016-09-03_14-19-49.jpg"
+"l": "CC BY-SA 4.0",
+"q": "Cadillac DeVille sedan||de[ _]?ville",
+"u": "https://commons.wikimedia.org/wiki/File:1976_Cadillac_Sedan_deVille,_front_left,_09-24-2022.jpg"
 },
 "Cadillac|Eldorado": {
 "a": "Ermell",
@@ -501,10 +502,11 @@
 "u": "https://commons.wikimedia.org/wiki/File:2023_Cadillac_Escalade_GMTT1XX_ESV_Premium_in_Black_Raven,_front_right,_06-27-2024.jpg"
 },
 "Cadillac|Lyriq": {
-"a": "Asdaiang14453",
+"a": "MercurySable99",
 "f": "photos/cadillac-lyriq.jpg",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:2024_Cadillac_Lyriq.jpg"
+"q": "Cadillac Lyriq front||lyriq",
+"u": "https://commons.wikimedia.org/wiki/File:2023_Cadillac_Lyriq_Luxury_1,_front_right,_08-22-2024.jpg"
 },
 "Cadillac|Optiq": {
 "a": "Kevauto",
@@ -582,7 +584,8 @@
 "a": "4300streetcar",
 "f": "photos/chevrolet-bolt.jpg",
 "l": "CC BY 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:2020_Chevrolet_Bolt_EV_front_disc_brake_2.jpg"
+"q": "Chevrolet Bolt EV front||bolt",
+"u": "https://commons.wikimedia.org/wiki/File:2020_Chevrolet_Bolt_EV_front_disc_brake_1.jpg"
 },
 "Chevrolet|Camaro": {
 "a": "Kevauto",
@@ -840,7 +843,8 @@
 "a": "BigNigFries",
 "f": "photos/dodge-charger.jpg",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Dodge_Charger_Front.jpg"
+"q": "Dodge Charger front||charger",
+"u": "https://commons.wikimedia.org/wiki/File:2013_Dodge_Charger_front_end.jpg"
 },
 "Dodge|Dakota": {
 "a": "MercurySable99",
@@ -873,10 +877,11 @@
 "u": "https://commons.wikimedia.org/wiki/File:2024_Dodge_Hornet_RT_-_01.jpg"
 },
 "Dodge|Journey": {
-"a": "Noah Wulf",
+"a": "SsmIntrigue",
 "f": "photos/dodge-journey.jpg",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:2014_Dodge_Journey_Hub_Rim.jpg"
+"q": "Dodge Journey front||journey",
+"u": "https://commons.wikimedia.org/wiki/File:2015_Dodge_Journey_SE,_Front_Right,_10-02-2020.jpg"
 },
 "Dodge|Magnum": {
 "a": "Mr.choppers",
@@ -1472,10 +1477,11 @@
 "u": "https://commons.wikimedia.org/wiki/File:2021_Arlington_Independence_Day_Parade_087_(Jeep_CJ-7).jpg"
 },
 "Jeep|Cherokee": {
-"a": "Ethan Llamas",
+"a": "MercurySable99",
 "f": "photos/jeep-cherokee.jpg",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:2023_Jeep_Grand_Cherokee_Limited_in_Dark_Garnet_Red_Pearl,_front_right.jpg"
+"q": "Jeep Cherokee KL front||cherokee(?!.*grand)",
+"u": "https://commons.wikimedia.org/wiki/File:2016_Jeep_Cherokee_Sport,_front_left,_05-24-2024.jpg"
 },
 "Jeep|Commander": {
 "a": "User3204",
@@ -1514,10 +1520,11 @@
 "u": "https://commons.wikimedia.org/wiki/File:Jeep_Liberty_-_twin_second_generation_KK_models_in_Palm_Beach_FL.jpg"
 },
 "Jeep|Patriot": {
-"a": "Noah Wulf",
+"a": "MercurySable99",
 "f": "photos/jeep-patriot.jpg",
-"l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:White_2011-17_Jeep_Patriot_on_E_Vegas_Valley_Dr.jpg"
+"l": "CC BY-SA 4.0",
+"q": "Jeep Patriot front||patriot",
+"u": "https://commons.wikimedia.org/wiki/File:2013_Jeep_Patriot_Sport,_front_left,_09-11-2022.jpg"
 },
 "Jeep|Renegade": {
 "a": "Harvey Bold",
@@ -1673,10 +1680,11 @@
 "u": "https://commons.wikimedia.org/wiki/File:2022_KIA_XCeed_2_T-GDi_-_998cc_1.0_(118PS)_Petrol_-_Silver_-_05-2024,_Front.jpg"
 },
 "Lancia|Beta": {
-"a": "AlfvanBeem",
+"a": "MrWalkr",
 "f": "photos/lancia-beta.jpg",
-"l": "CC0",
-"u": "https://commons.wikimedia.org/wiki/File:Lancia_Beta_Coupe_1600_(1982)_,_Dutch_licence_registration_NZ-NF-35_pic6.JPG"
+"l": "CC BY-SA 4.0",
+"q": "Lancia Beta Berlina||lancia[ _]beta",
+"u": "https://commons.wikimedia.org/wiki/File:1983_Lancia_Beta_Berlina_SP25.jpg"
 },
 "Lancia|Dedra": {
 "a": "Rudolf Stricker",
@@ -2835,10 +2843,11 @@
 "u": "https://commons.wikimedia.org/wiki/File:2025_RAM_2500_Regular_Cab_8%27_Box_4x4_Tradesman_in_Bright_White,_front_right,_2025-09-07.jpg"
 },
 "RAM|3500": {
-"a": "Gary Todd from Xinzheng, China",
+"a": "MercurySable99",
 "f": "photos/ram-3500.jpg",
-"l": "CC0",
-"u": "https://commons.wikimedia.org/wiki/File:Stone_Ram_Figurine,_Azor,_4500-3500_BC_(42311754885).jpg"
+"l": "CC BY-SA 4.0",
+"q": "Ram 3500 pickup front||ram[ _]3500",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Ram_3500_Laramie_Crew_Cab_4x4_with_8%27_Box,_front_left,_12-08-2022.jpg"
 },
 "RAM|ProMaster": {
 "a": "Mr.choppers",
@@ -3177,10 +3186,11 @@
 "u": "https://commons.wikimedia.org/wiki/File:20180630_Tesla_Model_S_70D_2015_midnight_blue_left_front.jpg"
 },
 "Tesla|Model X": {
-"a": "Mpelas199",
+"a": "Vauxford",
 "f": "photos/tesla-model-x.jpg",
-"l": "CC0",
-"u": "https://commons.wikimedia.org/wiki/File:Tesla_Model_X_Plaid_Front.jpg"
+"l": "CC BY-SA 4.0",
+"q": "Tesla Model X front||model[ _]x",
+"u": "https://commons.wikimedia.org/wiki/File:2017_Tesla_Model_X_100D_Front.jpg"
 },
 "Tesla|Model Y": {
 "a": "Saucy",
