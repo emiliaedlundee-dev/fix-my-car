@@ -1,0 +1,1898 @@
+{
+"Audi|A1": {
+"a": "Vauxford",
+"f": "photos/audi-a1.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2019_Audi_A1_Sport_30_TFSi_1.0_Front.jpg"
+},
+"Audi|A2": {
+"a": "Tunktep",
+"f": "photos/audi-a2.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Audi_A2-2004_mod.jpg"
+},
+"Audi|A3": {
+"a": "Harvey Bold",
+"f": "photos/audi-a3.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2022_Audi_A3_S_Line_35TFSI_-_1498cc_1.5_(150PS)_Petrol_-_Grey_-_04-2024,_Front.jpg"
+},
+"Audi|A4": {
+"a": "Retired electrician",
+"f": "photos/audi-a4.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Moscow,_Audi_A4_red,_Aug_2025_01.jpg"
+},
+"Audi|A4 Allroad": {
+"a": "Alexander Migl",
+"f": "photos/audi-a4-allroad.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Audi_A4_Allroad_Quattro_B9_FL_1X7A6218.jpg"
+},
+"Audi|A5": {
+"a": "Throwawayacc222",
+"f": "photos/audi-a5.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2017_Audi_A5_ABT_silver_front.jpg"
+},
+"Audi|A6": {
+"a": "User3204",
+"f": "photos/audi-a6.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2019_FAW-Audi_A6_L_(front).jpg"
+},
+"Audi|A6 Allroad": {
+"a": "Vauxford",
+"f": "photos/audi-a6-allroad.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2014_Audi_A6_Allroad_TDi_Quattro_Automatic_3.0_Front.jpg"
+},
+"Audi|A7": {
+"a": "Ethan Llamas",
+"f": "photos/audi-a7.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Audi_A7_4G_FL_TFSI_quattro_S-line_Ibis_White_01.jpg"
+},
+"Audi|A8": {
+"a": "Ethan Llamas",
+"f": "photos/audi-a8.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Audi_A8_L_D5_FL_quattro_Mythos_Black_Metallic_02.jpg"
+},
+"Audi|Q2": {
+"a": "Harvey Bold",
+"f": "photos/audi-q2.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2022_Audi_Q2_S_Line_35TFSI_-_1498cc_1.5_(150PS)_Petrol_-_Grey_-_07-2024,_Front.jpg"
+},
+"Audi|Q3": {
+"a": "Alexander-93",
+"f": "photos/audi-q3.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Audi_Q3_FJ_IAA_2025_DSC_2505.jpg"
+},
+"Audi|Q4 e-tron": {
+"a": "Alexander Migl",
+"f": "photos/audi-q4-e-tron.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Audi_Q4_e-tron_IAA_2021_1X7A0227.jpg"
+},
+"Audi|Q5": {
+"a": "Retired electrician",
+"f": "photos/audi-q5.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Moscow,_Audi_Q5_white,_Mar_2026_01.jpg"
+},
+"Audi|Q7": {
+"a": "Motores502",
+"f": "photos/audi-q7.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Front_driver_side_Q7_2019.jpg"
+},
+"Audi|Q8": {
+"a": "Vauxford",
+"f": "photos/audi-q8.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Audi_Q8_Front_End.jpg"
+},
+"Audi|R8": {
+"a": "1994McLarenF1",
+"f": "photos/audi-r8.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Audi-R8-V10-Front.jpg"
+},
+"Audi|TT": {
+"a": "Robert Basic from Germany",
+"f": "photos/audi-tt.jpg",
+"l": "CC BY-SA 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Audi_TT_2014_(13558480085).jpg"
+},
+"Audi|e-tron": {
+"a": "Alexander Migl",
+"f": "photos/audi-e-tron.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Audi_e-tron_Sportback_Genf_2019_1Y7A5437.jpg"
+},
+"Audi|e-tron GT": {
+"a": "Nimda01",
+"f": "photos/audi-e-tron-gt.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Audi_RS_e-tron_GT_quattro_(front_view).jpg"
+},
+"BMW|1 Series": {
+"a": "Martin1515rr",
+"f": "photos/bmw-1-series.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:BMW_1-Series_(F20N-LCI).jpg"
+},
+"BMW|2 Series": {
+"a": "Navigator84",
+"f": "photos/bmw-2-series.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:BMW_2-Series_F22_Avignon_Motor_Festival_2014-03-23.jpg"
+},
+"BMW|2 Series Active Tourer": {
+"a": "Dinkun Chen",
+"f": "photos/bmw-2-series-active-tourer.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:BMW_2_SERIES_ACTIVE_TOURER_(F45)_China.jpg"
+},
+"BMW|3 Series": {
+"a": "Navigator84",
+"f": "photos/bmw-3-series.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:BMW_3-Series_E30_02_China_2016-04-14.jpg"
+},
+"BMW|4 Series": {
+"a": "Dinkun Chen",
+"f": "photos/bmw-4-series.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:BMW_4_SERIES_GRAN_COUPE_(F36)_China_(9).jpg"
+},
+"BMW|5 Series": {
+"a": "Dinkun Chen",
+"f": "photos/bmw-5-series.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:BMW_5_SERIES_LWB_SEDAN_(F10)_China_(27).jpg"
+},
+"BMW|6 Series": {
+"a": "Dinkun Chen",
+"f": "photos/bmw-6-series.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:BMW_6_SERIES_CONVERTIBLE_(F12)_China_(2).jpg"
+},
+"BMW|7 Series": {
+"a": "Dinkun Chen",
+"f": "photos/bmw-7-series.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:BMW_7_SERIES_(G70)_China_(7).jpg"
+},
+"BMW|8 Series": {
+"a": "Navigator84",
+"f": "photos/bmw-8-series.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:BMW_8-Series_E31_01_China_2018-04-04.jpg"
+},
+"BMW|X1": {
+"a": "Vauxford",
+"f": "photos/bmw-x1.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_BMW_X1_sDrive18i_xLine_1.5_Front.jpg"
+},
+"BMW|X2": {
+"a": "Aos.1905",
+"f": "photos/bmw-x2.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:BMW_X2_(U10)_(front_three-quarter_view)_in_Osaka,_Japan.jpg"
+},
+"BMW|X3": {
+"a": "OSX",
+"f": "photos/bmw-x3.jpg",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:2008-2009_BMW_X3_(E83)_xDrive30d_Lifestyle_01.jpg"
+},
+"BMW|X4": {
+"a": "Alexander Migl",
+"f": "photos/bmw-x4.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:BMW_X4_Genf_2018.jpg"
+},
+"BMW|X5": {
+"a": "JamesYoung8167",
+"f": "photos/bmw-x5.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:BMW_X5_E53_facelift_Sanming_02_2024-01-13.jpg"
+},
+"BMW|X6": {
+"a": "Vauxford",
+"f": "photos/bmw-x6.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_BMW_X6_xDrive30d_M_Sport_Automatic_3.0_Front.jpg"
+},
+"BMW|X7": {
+"a": "Aos.1905",
+"f": "photos/bmw-x7.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:BMW_X7_M_Sport_(G07,_facelift)_(front_three-quarter_view)_in_Osaka,_Japan.jpg"
+},
+"BMW|Z4": {
+"a": "Calreyn88",
+"f": "photos/bmw-z4.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2011_BMW_Z4_23i_sDrive_M_Sport_17.jpg"
+},
+"BMW|i3": {
+"a": "Frank Schulenburg",
+"f": "photos/bmw-i3.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:BMW_i3_front.jpg"
+},
+"BMW|i4": {
+"a": "Mariordo (Mario Roberto Durán Ortiz)",
+"f": "photos/bmw-i4.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Mini_Electric_%26_BMW_i4_CRI_12_2022_0569.jpg"
+},
+"BMW|i5": {
+"a": "Ethan Llamas",
+"f": "photos/bmw-i5.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:PIMS_2024_-_BMW_i5_M60_Touring_(front).jpg"
+},
+"BMW|i7": {
+"a": "Wikisympathisant",
+"f": "photos/bmw-i7.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2023-04_BMW_i7_xDrive60_front.jpg"
+},
+"BMW|iX": {
+"a": "Aos.1905",
+"f": "photos/bmw-ix.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:BMW_iX_(I20,_pre-facelift)_(front_three-quarter_view)_in_Osaka,_Japan.jpg"
+},
+"BMW|iX1": {
+"a": "Wikisympathisant",
+"f": "photos/bmw-ix1.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2023-12_BMW_iX1_charging_front.jpg"
+},
+"BMW|iX3": {
+"a": "Alexander Migl",
+"f": "photos/bmw-ix3.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:BMW_iX3_G08_FL_IAA_2021_1X7A0264.jpg"
+},
+"Ford|B-Max": {
+"a": "M 93",
+"f": "photos/ford-b-max.jpg",
+"l": "CC BY-SA 3.0 de",
+"u": "https://commons.wikimedia.org/wiki/File:Ford_B-Max_Titanium_%E2%80%93_Frontansicht,_22._Februar_2014,_Ratingen.jpg"
+},
+"Ford|C-Max": {
+"a": "M 93",
+"f": "photos/ford-c-max.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Ford_Focus_C-Max_Facelift_front%2Bside.jpg"
+},
+"Ford|EcoSport": {
+"a": "Ethan Llamas",
+"f": "photos/ford-ecosport.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Ford_EcoSport_B515_FL_1.0_EcoBoost_Titanium_Canyon_Ridge_01.jpg"
+},
+"Ford|Edge": {
+"a": "Navigator84",
+"f": "photos/ford-edge.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Ford_Edge_facelift_3_China_2015-04-14.jpg"
+},
+"Ford|Explorer": {
+"a": "Pamsimhaho",
+"f": "photos/ford-explorer.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2025_Ford_Explorer_EV_Front_View.jpg"
+},
+"Ford|Fiesta": {
+"a": "Harvey Bold",
+"f": "photos/ford-fiesta.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2009_Ford_Fiesta_Titanium_-_1388cc_1.4_(96PS)_Petrol_-_Moondust_Silver_-_03-2024,_Front.jpg"
+},
+"Ford|Focus": {
+"a": "Navigator84",
+"f": "photos/ford-focus.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Ford_Focus_IV_hatch_05_China_2019-03-25.jpg"
+},
+"Ford|Fusion": {
+"a": "Elise240SX",
+"f": "photos/ford-fusion.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2015_Ford_Fusion_SE,_Front_Right,_09-26-2021.jpg"
+},
+"Ford|Galaxy": {
+"a": "Rudolf Stricker",
+"f": "photos/ford-galaxy.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Ford_Galaxy_front_20080331.jpg"
+},
+"Ford|Ka": {
+"a": "Mr Yukio",
+"f": "photos/ford-ka.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Ford_Ka_Sport_%2712-_Front.jpg"
+},
+"Ford|Kuga": {
+"a": "Pamsimhaho",
+"f": "photos/ford-kuga.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2025_Ford_Kuga_Front_View.jpg"
+},
+"Ford|Mondeo": {
+"a": "DieselFordMondeo",
+"f": "photos/ford-mondeo.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2008_Ford_Mondeo_Edge_-_2.0_(145PS)_petrol_manual_-_2025-31-07,_front_right.jpg"
+},
+"Ford|Mustang": {
+"a": "IFCAR",
+"f": "photos/ford-mustang.jpg",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:2012_Ford_Mustang_Laguna_Seca_--_2011_DC.jpg"
+},
+"Ford|Mustang Mach-E": {
+"a": "Corqe",
+"f": "photos/ford-mustang-mach-e.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2023_Denver_Auto_Show_Ford_Mustang_Mach-E_front_left_quarter.jpg"
+},
+"Ford|Puma": {
+"a": "Pamsimhaho",
+"f": "photos/ford-puma.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2025_Ford_Puma_Gen-E_Front_View.jpg"
+},
+"Ford|Ranger": {
+"a": "Elise240SX",
+"f": "photos/ford-ranger.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:1979_Ford_F-150_Ranger_Regular_Cab_8%27_Styleside_in_Raven_Black,_Front_Left,_05-27-2023.jpg"
+},
+"Ford|S-Max": {
+"a": "M 93",
+"f": "photos/ford-s-max.jpg",
+"l": "CC BY-SA 3.0 de",
+"u": "https://commons.wikimedia.org/wiki/File:Ford_S-Max_Titanium_(II)_%E2%80%93_Frontansicht,_8._November_2015,_D%C3%BCsseldorf.jpg"
+},
+"Ford|Tourneo Connect": {
+"a": "Vauxford",
+"f": "photos/ford-tourneo-connect.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2015_Ford_Grand_Tourneo_Connect_Zetec_1.5_Front.jpg"
+},
+"Ford|Tourneo Custom": {
+"a": "Alexander-93",
+"f": "photos/ford-tourneo-custom.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Ford_Tourneo_Custom_(2023)_Autofr%C3%BChling_Ulm_IMG_9354.jpg"
+},
+"Ford|Transit": {
+"a": "Harvey Bold",
+"f": "photos/ford-transit.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2024_Ford_Transit_Custom_Limited_TDCi_-_1996cc_2.0_(136PS)_Diesel_-_Grey_Matter_-_05-2024,_Front.jpg"
+},
+"Ford|Transit Connect": {
+"a": "Harvey Bold",
+"f": "photos/ford-transit-connect.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2025_Ford_Transit_Connect_Limited_PHEV_-_1498cc_1.5_(150PS)_Plug-in_Hybrid_-_Frozen_White_-_03-2025,_Front.jpg"
+},
+"Ford|Transit Custom": {
+"a": "Harvey Bold",
+"f": "photos/ford-transit-custom.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2024_Ford_Transit_Custom_Limited_TDCi_-_1996cc_2.0_(136PS)_Diesel_-_Grey_Matter_-_05-2024,_Front.jpg"
+},
+"Honda|Accord": {
+"a": "HondasflagshipLEGENDsaloon",
+"f": "photos/honda-accord.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Honda_ACCORD_Euro_R_2008_Alabaster_silver_metallic.jpg"
+},
+"Honda|CR-V": {
+"a": "Ethan Llamas",
+"f": "photos/honda-cr-v.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Honda_CR-V_RE4_FL_2.4_LX_4WD_Glacier_Blue_Metallic_diplomatic_02.jpg"
+},
+"Honda|CR-Z": {
+"a": "Vauxford",
+"f": "photos/honda-cr-z.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2014_Honda_CR-Z_Sport-T_i-VTEC_1.5_Front.jpg"
+},
+"Honda|Civic": {
+"a": "ITakePhotosOfCars",
+"f": "photos/honda-civic.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Honda_Civic_3-door_1980_left_front_view.jpg"
+},
+"Honda|FR-V": {
+"a": "M 93",
+"f": "photos/honda-fr-v.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Honda_FR-V_front.jpg"
+},
+"Honda|HR-V": {
+"a": "DieselFordMondeo",
+"f": "photos/honda-hr-v.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2003_Honda_HR-V_4WD_Manual_-_1590cc_1.6_SOHC_VTEC_(124PS)_Petrol_-_Satin_Silver_Metallic_-_29-06-2024,_Front_Right.jpg"
+},
+"Honda|Insight": {
+"a": "Elise240SX",
+"f": "photos/honda-insight.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2010_Honda_Insight_LX_in_Tango_Red_Pearl,_Front_Right,_05-07-2023.jpg"
+},
+"Honda|Jazz": {
+"a": "Harvey Bold",
+"f": "photos/honda-jazz.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2007_Honda_Jazz_SE_i-DSi_-_1339cc_1.3_(84PS)_Petrol_-_Rallye_Red_-_02-2024,_Front.jpg"
+},
+"Honda|ZR-V": {
+"a": "Dinkun Chen",
+"f": "photos/honda-zr-v.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:HONDA_ZR-V_China_(4).jpg"
+},
+"Honda|e": {
+"a": "Matti Blume",
+"f": "photos/honda-e.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Honda,_Paris_Motor_Show_2018,_Paris_(1Y7A1802).jpg"
+},
+"Hyundai|Bayon": {
+"a": "Vauxford",
+"f": "photos/hyundai-bayon.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2021_Hyundai_Bayon_Premium_T-GDi_MHEV_1.0.jpg"
+},
+"Hyundai|Getz": {
+"a": "Ethan Llamas",
+"f": "photos/hyundai-getz.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2007_Hyundai_Getz_1.4_SOHC_in_Sky_Blue,_front_right.jpg"
+},
+"Hyundai|Inster": {
+"a": "Matti Blume",
+"f": "photos/hyundai-inster.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Hyundai_Inster,_Auto_2024,_Zurich_(PANA0454).jpg"
+},
+"Hyundai|Ioniq": {
+"a": "Alexander Migl",
+"f": "photos/hyundai-ioniq.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Hyundai_Ioniq_5_IAA_2021_1X7A0189.jpg"
+},
+"Hyundai|Ioniq 5": {
+"a": "Alexander Migl",
+"f": "photos/hyundai-ioniq-5.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Hyundai_Ioniq_5_IAA_2021_1X7A0189.jpg"
+},
+"Hyundai|Ioniq 6": {
+"a": "Kalmarle",
+"f": "photos/hyundai-ioniq-6.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Hyundai_IONIQ_6_Test_drive_car_at_an_event_in_Japan_Front.jpg"
+},
+"Hyundai|Kona": {
+"a": "Harvey Bold",
+"f": "photos/hyundai-kona.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2019_Hyundai_Kona_Premium_SE_T-GDi_-_998cc_1.0_(120PS)_Petrol_-_Acid_Yellow_-_02-2025,_Front.jpg"
+},
+"Hyundai|Santa Fe": {
+"a": "Ethan Llamas",
+"f": "photos/hyundai-santa-fe.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2024_Hyundai_Santa_Fe_2.5_GLS_2WD_in_Abyss_Black_Pearl,_front_right.jpg"
+},
+"Hyundai|Tucson": {
+"a": "Dinkun Chen",
+"f": "photos/hyundai-tucson.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:HYUNDAI_TUCSON,_iX35_(LM)_China_(31).jpg"
+},
+"Hyundai|i10": {
+"a": "Vauxford",
+"f": "photos/hyundai-i10.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2022_Hyundai_i10_SE_Connect_MPi_1.0_Front.jpg"
+},
+"Hyundai|i20": {
+"a": "Vauxford",
+"f": "photos/hyundai-i20.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Hyundai_i20_SE_MPi_1.2_Front.jpg"
+},
+"Hyundai|i30": {
+"a": "Harvey Bold",
+"f": "photos/hyundai-i30.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2021_Hyundai_i30_N_Line_T-GDi_-_1482cc_1.5_(159PS)_Petrol_-_Shadow_Grey_-_02-2025,_Front.jpg"
+},
+"Hyundai|i40": {
+"a": "M 93",
+"f": "photos/hyundai-i40.jpg",
+"l": "CC BY-SA 3.0 de",
+"u": "https://commons.wikimedia.org/wiki/File:Hyundai_i40cw_2.0_GDI_Premium_%E2%80%93_Frontansicht,_25._Februar_2012,_D%C3%BCsseldorf.jpg"
+},
+"Hyundai|ix20": {
+"a": "Harvey Bold",
+"f": "photos/hyundai-ix20.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2014_Hyundai_ix20_Active_-_1396cc_1.4_(90PS)_Petrol_-_White_-_07-2024,_Front.jpg"
+},
+"Hyundai|ix35": {
+"a": "Dinkun Chen",
+"f": "photos/hyundai-ix35.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:HYUNDAI_iX35_(NU)_China_(18).jpg"
+},
+"Kia|Carens": {
+"a": "Kannada DriveSpark",
+"f": "photos/kia-carens.jpg",
+"l": "CC BY 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:2022_Kia_Carens_1.4_Luxury_Plus_(India)_front_view_01.jpg"
+},
+"Kia|Ceed": {
+"a": "MoCars",
+"f": "photos/kia-ceed.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2023_Kia_Ceed_Hatchback_1.5_T-GDi_GT_Line_S_(Front).jpg"
+},
+"Kia|EV3": {
+"a": "Avante2025",
+"f": "photos/kia-ev3.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2024_Kia_EV3_SV_(2).jpg"
+},
+"Kia|EV6": {
+"a": "Ethan Llamas",
+"f": "photos/kia-ev6.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2024_Kia_EV6_GT-Line_in_Aurora_Black_Pearl,_front_right,_07-19-2024.jpg"
+},
+"Kia|EV9": {
+"a": "Alexander-93",
+"f": "photos/kia-ev9.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Kia_EV9_GT-Line_Auto_Zuerich_2023_1X7A1472.jpg"
+},
+"Kia|Niro": {
+"a": "Harvey Bold",
+"f": "photos/kia-niro.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2023_KIA_Niro_3_EV_-_68kWh_(201PS)_Electric_-_Infra_Red_-_04-2024,_Front.jpg"
+},
+"Kia|Optima": {
+"a": "Kevauto",
+"f": "photos/kia-optima.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Kia_Optima_EX_front_5.23.18.jpg"
+},
+"Kia|Picanto": {
+"a": "Vauxford",
+"f": "photos/kia-picanto.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2004_Kia_Picanto_LX_1.1_Front.jpg"
+},
+"Kia|ProCeed": {
+"a": "Vauxford",
+"f": "photos/kia-proceed.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2019_Kia_Proceed_GT_ISG_S-A_1.6_Front.jpg"
+},
+"Kia|Rio": {
+"a": "Aboutdamnavantime.wiki",
+"f": "photos/kia-rio.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2005_(05)_Kia_Rio.jpg"
+},
+"Kia|Sorento": {
+"a": "Captainmorlypogi1959",
+"f": "photos/kia-sorento.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Kia_Sorento_4x4_SX_2024.jpg"
+},
+"Kia|Soul": {
+"a": "DieselFordMondeo",
+"f": "photos/kia-soul.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2012_Kia_Soul_1_1.6_(Front).jpg"
+},
+"Kia|Sportage": {
+"a": "Vauxford",
+"f": "photos/kia-sportage.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Kia_Sportage_GT-Line_ISG_1.6.jpg"
+},
+"Kia|Stinger": {
+"a": "DieselFordMondeo",
+"f": "photos/kia-stinger.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2020_Kia_Stinger_GT-Line_-_2.2_CRDi_(200PS)_ISG_automatic_-_2025-05-05,_front_left.jpg"
+},
+"Kia|Stonic": {
+"a": "Vauxford",
+"f": "photos/kia-stonic.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2021_Kia_Stonic_Connect_MHEV_1.0_Front.jpg"
+},
+"Kia|Venga": {
+"a": "Vauxford",
+"f": "photos/kia-venga.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Kia_Venga_3_ISG_1.6_Front.jpg"
+},
+"Kia|XCeed": {
+"a": "Harvey Bold",
+"f": "photos/kia-xceed.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2022_KIA_XCeed_2_T-GDi_-_998cc_1.0_(118PS)_Petrol_-_Silver_-_05-2024,_Front.jpg"
+},
+"Mazda|CX-3": {
+"a": "Tokumeigakarinoaoshima",
+"f": "photos/mazda-cx-3.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Mazda_CX-3_XD_Touring_L_Package_(DK5)_front.JPG"
+},
+"Mazda|CX-30": {
+"a": "EurovisionNim",
+"f": "photos/mazda-cx-30.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Mazda_CX-30_Touring,_2020_front.jpg"
+},
+"Mazda|CX-5": {
+"a": "Aos.1905",
+"f": "photos/mazda-cx-5.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Mazda_CX-5_(KM)_(front_three-quarter_view)_at_Mazda_Museum(2).jpg"
+},
+"Mazda|CX-60": {
+"a": "Ethan Llamas",
+"f": "photos/mazda-cx-60.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2025_Mazda_CX-60_3.3_e-Skyactiv-G_AWD_HEV_Turbo_in_Soul_Red_Crystal,_front_left.jpg"
+},
+"Mazda|CX-7": {
+"a": "Vauxford",
+"f": "photos/mazda-cx-7.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2011_Mazda_CX-7_Sport_Tech_Diesel_2.2_Front.jpg"
+},
+"Mazda|CX-80": {
+"a": "Aos.1905",
+"f": "photos/mazda-cx-80.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Mazda_CX-80_(front_three-quarter_view)_at_Mazda_Museum.jpg"
+},
+"Mazda|MX-30": {
+"a": "Tokumeigakarinoaoshima",
+"f": "photos/mazda-mx-30.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Mazda_MX-30_Advanced_Set_2WD_(5AA-DREJ3P)_front.jpg"
+},
+"Mazda|MX-5": {
+"a": "Ethan Llamas",
+"f": "photos/mazda-mx-5.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2023_Mazda_MX-5_2.0_Soft_Top_in_Zircon_Sand_with_Black_Top,_front_right,_07-06-2024.jpg"
+},
+"Mazda|Mazda2": {
+"a": "Ethan Llamas",
+"f": "photos/mazda-mazda2.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2024_Mazda2_1.5_Sport_hatchback_in_Platinum_Quartz,_front_left,_05-11-2024.jpg"
+},
+"Mazda|Mazda3": {
+"a": "Aos.1905",
+"f": "photos/mazda-mazda3.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Mazda3_Fastback_e-SKYACTIV_X_AWD_(front_three-quarter_view)_at_Mazda_Museum.jpg"
+},
+"Mazda|Mazda5": {
+"a": "Rudolf Stricker",
+"f": "photos/mazda-mazda5.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Mazda_5_front_20080222.jpg"
+},
+"Mazda|Mazda6": {
+"a": "Vauxford",
+"f": "photos/mazda-mazda6.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Mazda6_Sport_NAV%2B_Diesel_2.2_Front.jpg"
+},
+"Mazda|RX-8": {
+"a": "Rudolf Stricker",
+"f": "photos/mazda-rx-8.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Mazda_RX-8_front_20080313.jpg"
+},
+"Mercedes-Benz|A-Class": {
+"a": "DieselFordMondeo",
+"f": "photos/mercedes-benz-a-class.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2006_Mercedes-Benz_A-Class_A150_Classic_SE_-_1.5_(95PS)_petrol_manual_-_04-05-2026,_front_right.jpg"
+},
+"Mercedes-Benz|B-Class": {
+"a": "Overlaet",
+"f": "photos/mercedes-benz-b-class.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_B-Class_Electric_Drive_(front_quarter).JPG"
+},
+"Mercedes-Benz|C-Class": {
+"a": "Martin1515rr",
+"f": "photos/mercedes-benz-c-class.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_C-Class_(W203)_(Pre-Facelift).jpg"
+},
+"Mercedes-Benz|CLA": {
+"a": "MercurySable99",
+"f": "photos/mercedes-benz-cla.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Mercedes-Benz_CLA_250_4MATIC,_front_left,_07-09-2023.jpg"
+},
+"Mercedes-Benz|CLS": {
+"a": "Dinkun Chen",
+"f": "photos/mercedes-benz-cls.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_CLS-CLASS_SHOOTING_BRAKE_(X218)_China_(3).jpg"
+},
+"Mercedes-Benz|Citan": {
+"a": "M 93",
+"f": "photos/mercedes-benz-citan.jpg",
+"l": "CC BY-SA 3.0 de",
+"u": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Citan_Kastenwagen_Lang_108_CDI_(W_415)_%E2%80%93_Frontansicht,_23._M%C3%A4rz_2014,_D%C3%BCsseldorf.jpg"
+},
+"Mercedes-Benz|E-Class": {
+"a": "nakhon100",
+"f": "photos/mercedes-benz-e-class.jpg",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_E_Class_W212_(6352293306).jpg"
+},
+"Mercedes-Benz|EQA": {
+"a": "Harvey Bold",
+"f": "photos/mercedes-benz-eqa.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2025_Mercedes-Benz_EQA_250%2B_AMG_Line_Executive_EV_-_70.5kWh_(190PS)_Electric_-_Polar_White_-_03-2025,_Front.jpg"
+},
+"Mercedes-Benz|EQB": {
+"a": "Tokumeigakarinoaoshima",
+"f": "photos/mercedes-benz-eqb.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_EQB_250%2B_(X243)_front.jpg"
+},
+"Mercedes-Benz|EQC": {
+"a": "Tokumeigakarinoaoshima",
+"f": "photos/mercedes-benz-eqc.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Osaka_Motor_Show_2019_(267)_-_Mercedes-Benz_EQC_400_4MATIC_(N293).jpg"
+},
+"Mercedes-Benz|EQE": {
+"a": "Ethan Llamas",
+"f": "photos/mercedes-benz-eqe.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2023_Mercedes-Benz_EQE_350%2B_AMG-Line_in_Graphite_Grey_Metallic,_front_right.jpg"
+},
+"Mercedes-Benz|EQS": {
+"a": "Randolph1981",
+"f": "photos/mercedes-benz-eqs.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_EQS_front_quarter_view_in_China.jpg"
+},
+"Mercedes-Benz|G-Class": {
+"a": "Dinkun Chen",
+"f": "photos/mercedes-benz-g-class.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_G-CLASS_(W463)_China_(3).jpg"
+},
+"Mercedes-Benz|GLA": {
+"a": "Dinkun Chen",
+"f": "photos/mercedes-benz-gla.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_GLA_(H247)_China_(4).jpg"
+},
+"Mercedes-Benz|GLB": {
+"a": "Harvey Bold",
+"f": "photos/mercedes-benz-glb.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2022_Mercedes-Benz_GLB200d_AMG_Line_Premium_-_1950cc_2.0_(150PS)_Diesel_-_Polar_White_-_03-2025,_Front.jpg"
+},
+"Mercedes-Benz|GLC": {
+"a": "Vauxford",
+"f": "photos/mercedes-benz-glc.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Mercedes-Benz_GLC_250_Urban_Edition_4MATIC_2.0_Front.jpg"
+},
+"Mercedes-Benz|GLE": {
+"a": "Dinkun Chen",
+"f": "photos/mercedes-benz-gle.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:MERCEDES-BENZ_GLE_(W167)_China_(31).jpg"
+},
+"Mercedes-Benz|GLS": {
+"a": "Ethan Llamas",
+"f": "photos/mercedes-benz-gls.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_X167_FL_GLS_450_4MATIC_Polar_White.jpg"
+},
+"Mercedes-Benz|ML": {
+"a": "M 93",
+"f": "photos/mercedes-benz-ml.jpg",
+"l": "CC BY-SA 3.0 de",
+"u": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_ML_270_CDI_(W_163,_Facelift)_%E2%80%93_Frontansicht,_25._August_2013,_D%C3%BCsseldorf.jpg"
+},
+"Mercedes-Benz|S-Class": {
+"a": "Microrao",
+"f": "photos/mercedes-benz-s-class.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_S-Class.jpg"
+},
+"Mercedes-Benz|SLK": {
+"a": "Peżot",
+"f": "photos/mercedes-benz-slk.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_SLK_200_(R172)_front_Poznan_2011.jpg"
+},
+"Mercedes-Benz|Sprinter": {
+"a": "Retired electrician",
+"f": "photos/mercedes-benz-sprinter.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Moscow,_Mercedes-Benz_Sprinter_Tourer_319cdi_black_Mar_2026_01.jpg"
+},
+"Mercedes-Benz|V-Class": {
+"a": "Tokumeigakarinoaoshima",
+"f": "photos/mercedes-benz-v-class.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Osaka_Auto_Messe_2019_(652)_-_Mercedes-Benz_V-Class_(W447)_tuned_by_fairy_design.jpg"
+},
+"Mercedes-Benz|Vito": {
+"a": "M 93",
+"f": "photos/mercedes-benz-vito.jpg",
+"l": "CC BY-SA 3.0 de",
+"u": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Vito_Kastenwagen_Lang_122_CDI_Effect_(V_639,_Facelift)_%E2%80%93_Frontansicht,_8._September_2013,_B%C3%B6sensell.jpg"
+},
+"Nissan|350Z": {
+"a": "Ethan Llamas",
+"f": "photos/nissan-350z.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2007_Nissan_350Z_in_Twilight_Blue_Pearl,_front_right.jpg"
+},
+"Nissan|370Z": {
+"a": "Ethan Llamas",
+"f": "photos/nissan-370z.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Nissan_370Z_Z34_2021_(2).jpg"
+},
+"Nissan|Almera": {
+"a": "Vauxford",
+"f": "photos/nissan-almera.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2003_Nissan_Almera_E_1.5_Front.jpg"
+},
+"Nissan|Ariya": {
+"a": "Raum 7597",
+"f": "photos/nissan-ariya.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Nissan_Ariya_ZAA-SNFE0,_front_perspective_view.jpg"
+},
+"Nissan|Juke": {
+"a": "Harvey Bold",
+"f": "photos/nissan-juke.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2019_Nissan_Juke_Tekna_-_1598cc_1.6_(110PS)_Petrol_-_Black_-_02-2024,_Front.jpg"
+},
+"Nissan|Leaf": {
+"a": "Aos.1905",
+"f": "photos/nissan-leaf.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Nissan_Leaf_B7_G_(front_three-quarter_view)_at_LaLaport_Kadoma.jpg"
+},
+"Nissan|Micra": {
+"a": "Daniel Milner",
+"f": "photos/nissan-micra.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:1996_Nissan_Micra_LX_in_Metallic_Red_-_Front.jpg"
+},
+"Nissan|Murano": {
+"a": "Syntaxlord",
+"f": "photos/nissan-murano.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2019_Nissan_Murano_front,_7.23.19.jpg"
+},
+"Nissan|NV200": {
+"a": "Dinkun Chen",
+"f": "photos/nissan-nv200.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:NISSAN_NV200_China_(10).jpg"
+},
+"Nissan|Navara": {
+"a": "Ethan Llamas",
+"f": "photos/nissan-navara.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Nissan_Navara_D23_FL_2.5_VL_Calibre_4x2_Lunar_Metallic_Gray_diplomatic.jpg"
+},
+"Nissan|Note": {
+"a": "Tokumeigakarinoaoshima",
+"f": "photos/nissan-note.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:The_frontview_of_Nissan_NOTE_6AA-FE13_AURA_G.jpg"
+},
+"Nissan|Pathfinder": {
+"a": "SWVA Railfan Productions",
+"f": "photos/nissan-pathfinder.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2008_Volkswagen_Rabbit,_2019_Nissan_Pathfinder,_And_the_fronts_of_a_2000_Dodge_Neon_and_1995_Ford_Thunderbird.jpg"
+},
+"Nissan|Pixo": {
+"a": "Corvettec6r",
+"f": "photos/nissan-pixo.jpg",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Nissan_Pixo_1.0_68_HP_white_2010.JPG"
+},
+"Nissan|Primastar": {
+"a": "Vauxford",
+"f": "photos/nissan-primastar.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2012_Nissan_Primastar_SE_LWB_DCi_2.0_Front.jpg"
+},
+"Nissan|Pulsar": {
+"a": "PlotagonNoah",
+"f": "photos/nissan-pulsar.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:1994_Nissan_Pulsar_GTI-R_(USA,_JDM_Import;_front).jpg"
+},
+"Nissan|Qashqai": {
+"a": "Harvey Bold",
+"f": "photos/nissan-qashqai.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2021_Nissan_Qashqai_Premiere_Edition_DIG-T_-_1332cc_1.3_(140PS)_Petrol_-_Arctic_White_-_04-2024,_Front.jpg"
+},
+"Nissan|X-Trail": {
+"a": "Rudolf Stricker",
+"f": "photos/nissan-x-trail.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Nissan_X-Trail_front_20080131.jpg"
+},
+"Opel|Adam": {
+"a": "Thesupermat",
+"f": "photos/opel-adam.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Opel_-_Adam_-_Mondial_de_l%27Automobile_de_Paris_2012_-_007.jpg"
+},
+"Opel|Agila": {
+"a": "M 93",
+"f": "photos/opel-agila.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Opel_Agila_B_front-1.jpg"
+},
+"Opel|Ampera": {
+"a": "Dogs.barking.duster.rolling",
+"f": "photos/opel-ampera.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Opel_Ampera_(1).jpg"
+},
+"Opel|Antara": {
+"a": "M 93",
+"f": "photos/opel-antara.jpg",
+"l": "CC BY-SA 3.0 de",
+"u": "https://commons.wikimedia.org/wiki/File:Opel_Antara_2.4_4x4_Design_Edition_(Facelift)_%E2%80%93_Frontansicht,_29._Oktober_2011,_D%C3%BCsseldorf.jpg"
+},
+"Opel|Astra": {
+"a": "Rudolf Stricker",
+"f": "photos/opel-astra.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Opel_Astra_G_Cabrio_front_20080228.jpg"
+},
+"Opel|Combo": {
+"a": "Overlaet",
+"f": "photos/opel-combo.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Opel_Combo_Tour_(front_quarter).jpg"
+},
+"Opel|Corsa": {
+"a": "Rutger van der Maar",
+"f": "photos/opel-corsa.jpg",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:1993_Opel_Corsa_1.4i_front.jpg"
+},
+"Opel|Crossland": {
+"a": "Vauxford",
+"f": "photos/opel-crossland.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2019_Opel_Crossland_X_Front.jpg"
+},
+"Opel|Grandland": {
+"a": "JoachimKohler-HB",
+"f": "photos/opel-grandland.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Opel_Grandland_A_parkiert_am_Strassenrand_(2026).jpg"
+},
+"Opel|Insignia": {
+"a": "Alexander Migl",
+"f": "photos/opel-insignia.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Opel_Insignia_B_FL_IMG_4456.jpg"
+},
+"Opel|Meriva": {
+"a": "M 93",
+"f": "photos/opel-meriva.jpg",
+"l": "CC BY-SA 3.0 de",
+"u": "https://commons.wikimedia.org/wiki/File:Opel_Meriva_1.4_Design_Edition_(B)_%E2%80%93_Frontansicht,_11._M%C3%A4rz_2012,_Heiligenhaus.jpg"
+},
+"Opel|Mokka": {
+"a": "M 93",
+"f": "photos/opel-mokka.jpg",
+"l": "CC BY-SA 3.0 de",
+"u": "https://commons.wikimedia.org/wiki/File:Opel_Mokka_1.4_Turbo_ecoFLEX_Innovation_%E2%80%93_Frontansicht,_20._Oktober_2012,_Heiligenhaus.jpg"
+},
+"Opel|Movano": {
+"a": "Rudolf Stricker",
+"f": "photos/opel-movano.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Opel_Movano_front_20080102.jpg"
+},
+"Opel|Vectra": {
+"a": "Rudolf Stricker",
+"f": "photos/opel-vectra.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Opel_Vectra_front_20080222.jpg"
+},
+"Opel|Vivaro": {
+"a": "BarnCas",
+"f": "photos/opel-vivaro.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2006-2014_Refrigerated_Opel_Vivaro_(fl).jpg"
+},
+"Opel|Zafira": {
+"a": "M 93",
+"f": "photos/opel-zafira.jpg",
+"l": "CC BY-SA 3.0 de",
+"u": "https://commons.wikimedia.org/wiki/File:Opel_Zafira_Tourer_2.0_CDTI_Innovation_(C)_%E2%80%93_Frontansicht,_23._Mai_2013,_Heiligenhaus.jpg"
+},
+"Peugeot|1007": {
+"a": "Rudolf Stricker",
+"f": "photos/peugeot-1007.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Peugeot_1007_front_20070920.jpg"
+},
+"Peugeot|106": {
+"a": "Rudolf Stricker",
+"f": "photos/peugeot-106.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Peugeot_106_front_20071012.jpg"
+},
+"Peugeot|107": {
+"a": "M 93",
+"f": "photos/peugeot-107.jpg",
+"l": "CC BY-SA 3.0 de",
+"u": "https://commons.wikimedia.org/wiki/File:Peugeot_107_68_Active_(2._Facelift)_%E2%80%93_Frontansicht,_1._Mai_2012,_D%C3%BCsseldorf.jpg"
+},
+"Peugeot|108": {
+"a": "Vauxford",
+"f": "photos/peugeot-108.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Peugeot_108_Collection_1.0_Front_(1).jpg"
+},
+"Peugeot|2008": {
+"a": "Rudolf Stricker",
+"f": "photos/peugeot-2008.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Peugeot_307_front_20080320.jpg"
+},
+"Peugeot|206": {
+"a": "Rudolf Stricker",
+"f": "photos/peugeot-206.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Peugeot_206_front_20071007.jpg"
+},
+"Peugeot|207": {
+"a": "DieselFordMondeo",
+"f": "photos/peugeot-207.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2006_Peugeot_207_GT_-_1.6_HDi_(110PS)_diesel_manual_-_2025-29-07,_front_left.jpg"
+},
+"Peugeot|208": {
+"a": "Harvey Bold",
+"f": "photos/peugeot-208.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2015_Peugeot_208_Allure_e-HDi_-_1560cc_1.6_(92PS)_Diesel_-_Virtual_Blue_-_03-2024,_Front.jpg"
+},
+"Peugeot|3008": {
+"a": "Harvey Bold",
+"f": "photos/peugeot-3008.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2024_Peugeot_e-3008_Allure_EV_-_73kWh_(210PS)_Electric_-_Obsession_Blue_-_06-2024,_Front.jpg"
+},
+"Peugeot|306": {
+"a": "Aos.1905",
+"f": "photos/peugeot-306.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Peugeot_306_XSi_(front_three-quarter_view)_at_14th_Ibaraki_Vintage_Car_Show.jpg"
+},
+"Peugeot|307": {
+"a": "Rudolf Stricker",
+"f": "photos/peugeot-307.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Peugeot_307_front_20080320.jpg"
+},
+"Peugeot|308": {
+"a": "User3204",
+"f": "photos/peugeot-308.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2011_Dongfeng-Peugeot_308_(front).jpg"
+},
+"Peugeot|4007": {
+"a": "M 93",
+"f": "photos/peugeot-4007.jpg",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Peugeot_4007_20090603_front.JPG"
+},
+"Peugeot|406": {
+"a": "Aboutdamnavantime.wiki",
+"f": "photos/peugeot-406.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2001_(51)_Peugeot_406_Rapier_HDI_90.jpg"
+},
+"Peugeot|407": {
+"a": "Bidgee",
+"f": "photos/peugeot-407.jpg",
+"l": "CC BY 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Peugeot_407_HDi_(front_view).jpg"
+},
+"Peugeot|5008": {
+"a": "Vauxford",
+"f": "photos/peugeot-5008.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2015_Peugeot_5008_Active_Blue_HDi_1.6_Front.jpg"
+},
+"Peugeot|508": {
+"a": "Thesupermat",
+"f": "photos/peugeot-508.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Festival_automobile_international_2012_-_Peugeot_508_RHX_-_003.jpg"
+},
+"Peugeot|607": {
+"a": "Rarespecial",
+"f": "photos/peugeot-607.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2007_Peugeot_607_2.7_HDi_Titane_2.jpg"
+},
+"Peugeot|Boxer": {
+"a": "Cutlass",
+"f": "photos/peugeot-boxer.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2023_Peugeot_Boxer,_front_left,_06-05-2025.jpg"
+},
+"Peugeot|Expert": {
+"a": "Vauxford",
+"f": "photos/peugeot-expert.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2005_Peugeot_Expert_900_HDi_facelift_2.0_Front.jpg"
+},
+"Peugeot|Partner": {
+"a": "Detectandpreserve",
+"f": "photos/peugeot-partner.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Peugeot_205_XAD_Partner_Gen2_1990-1998_frontleft_2009-04-25_U.jpg"
+},
+"Peugeot|RCZ": {
+"a": "Malsa",
+"f": "photos/peugeot-rcz.jpg",
+"l": "CC BY-SA 1.0",
+"u": "https://commons.wikimedia.org/wiki/File:Peugeot_RCZ_gris_sidobre_avant.jpg"
+},
+"Peugeot|Rifter": {
+"a": "Tokumeigakarinoaoshima",
+"f": "photos/peugeot-rifter.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:The_frontview_of_Peugeot_RIFTER_GT_(3DA-K9PYH01).jpg"
+},
+"Peugeot|e-2008": {
+"a": "Tokumeigakarinoaoshima",
+"f": "photos/peugeot-e-2008.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:The_frontview_of_Peugeot_e-2008_GT_(ZAA-P24ZK01).jpg"
+},
+"Peugeot|e-208": {
+"a": "Vauxford",
+"f": "photos/peugeot-e-208.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2020_Peugeot_e-208_GT_Front.jpg"
+},
+"Peugeot|iOn": {
+"a": "M 93",
+"f": "photos/peugeot-ion.jpg",
+"l": "CC BY-SA 3.0 de",
+"u": "https://commons.wikimedia.org/wiki/File:Peugeot_iOn_%E2%80%93_Frontansicht,_17._Juli_2011,_D%C3%BCsseldorf.jpg"
+},
+"Renault|Arkana": {
+"a": "(G)jabz",
+"f": "photos/renault-arkana.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Renault_Arkana_(UA)_-_Front_View.jpg"
+},
+"Renault|Austral": {
+"a": "Charles from Port Chester, New York",
+"f": "photos/renault-austral.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Renault_Austral_E-Tech_Full_Hybrid_200_(2025)_(54719856005).jpg"
+},
+"Renault|Captur": {
+"a": "RL GNZLZ from Chile",
+"f": "photos/renault-captur.jpg",
+"l": "CC BY-SA 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Renault_Captur_1.5_dCi_Expression_2016_(34908977743).jpg"
+},
+"Renault|Clio": {
+"a": "Harvey Bold",
+"f": "photos/renault-clio.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2024_Renault_Clio_esprit_Alpine_HEV_-_1598cc_1.6_(140PS)_Petrol_Hybrid_-_Ceramic_Grey_-_07-2024,_Front.jpg"
+},
+"Renault|Espace": {
+"a": "Rudolf Stricker",
+"f": "photos/renault-espace.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Renault_Espace_front_20080222.jpg"
+},
+"Renault|Grand Scenic": {
+"a": "Vauxford",
+"f": "photos/renault-grand-scenic.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2017_Renault_Grand_Scenic_SIG_NAV_DCi_1.5_Front.jpg"
+},
+"Renault|Kadjar": {
+"a": "Vauxford",
+"f": "photos/renault-kadjar.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2016_Renault_Kadjar_Dynamique_NAV_DCi_1.5_Front.jpg"
+},
+"Renault|Kangoo": {
+"a": "Rutger van der Maar",
+"f": "photos/renault-kangoo.jpg",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Renault_Kangoo_Be_Bop_front.jpg"
+},
+"Renault|Koleos": {
+"a": "Vauxford",
+"f": "photos/renault-koleos.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2019_Renault_Koleos_GT_Line_Front.jpg"
+},
+"Renault|Laguna": {
+"a": "Vauxford",
+"f": "photos/renault-laguna.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2000_Renault_Laguna_Sport_1.8_Front.jpg"
+},
+"Renault|Master": {
+"a": "Photographs by Radosław Drożdżewski (User:Zwiadowca21)",
+"f": "photos/renault-master.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Borne_Sulinowo_-_Renault_Master_II_-_2015-11-05_13-20-43.jpg"
+},
+"Renault|Megane": {
+"a": "Rudolf Stricker",
+"f": "photos/renault-megane.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Renault_Megane_front_20071101.jpg"
+},
+"Renault|Megane E-Tech": {
+"a": "Vauxford",
+"f": "photos/renault-megane-e-tech.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2022_Renault_Megane_E-Tech_Techno_EV_Front.jpg"
+},
+"Renault|Scenic": {
+"a": "Dinkun Chen",
+"f": "photos/renault-scenic.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:RENAULT_SCENIC_II_China.jpg"
+},
+"Renault|Talisman": {
+"a": "© M 93",
+"f": "photos/renault-talisman.jpg",
+"l": "CC BY-SA 3.0 de",
+"u": "https://commons.wikimedia.org/wiki/File:Renault_Talisman_Grandtour_Intens_ENERGY_dCi_160_EDC_%E2%80%93_Frontansicht,_24._Juni_2017,_D%C3%BCsseldorf.jpg"
+},
+"Renault|Trafic": {
+"a": "Harvey Bold",
+"f": "photos/renault-trafic.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2009_Renault_Trafic_LL29_dCi_-_1995cc_2.0_(115PS)_Diesel_-_Bleu_Myosotis_-_06-2024,_Front.jpg"
+},
+"Renault|Twingo": {
+"a": "M 93",
+"f": "photos/renault-twingo.jpg",
+"l": "CC BY-SA 3.0 de",
+"u": "https://commons.wikimedia.org/wiki/File:Renault_Twingo_Dynamique_(III)_%E2%80%93_Frontansicht,_24._Oktober_2015,_M%C3%BCnster.jpg"
+},
+"Renault|Zoe": {
+"a": "Fiver, der Hellseher",
+"f": "photos/renault-zoe.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:White_Renault_Zoe_(front).jpg"
+},
+"Skoda|Citigo": {
+"a": "M 93",
+"f": "photos/skoda-citigo.jpg",
+"l": "CC BY-SA 3.0 de",
+"u": "https://commons.wikimedia.org/wiki/File:Skoda_Citigo_1.0_Ambition_%E2%80%93_Frontansicht_(1),_17._M%C3%A4rz_2012,_D%C3%BCsseldorf.jpg"
+},
+"Skoda|Elroq": {
+"a": "© M 93",
+"f": "photos/skoda-elroq.jpg",
+"l": "CC BY-SA 3.0 de",
+"u": "https://commons.wikimedia.org/wiki/File:Skoda_Elroq_85_%E2%80%93_f_09022025.jpg"
+},
+"Skoda|Enyaq": {
+"a": "Ssu",
+"f": "photos/skoda-enyaq.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:%C5%A0koda_Enyaq_-_closeup_front_02.jpg"
+},
+"Skoda|Fabia": {
+"a": "Throwawayacc222",
+"f": "photos/skoda-fabia.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2012_Skoda_Fabia_Monte_Carlo_front.jpg"
+},
+"Skoda|Kamiq": {
+"a": "Alexander Migl",
+"f": "photos/skoda-kamiq.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Skoda_Kamiq_(2019)_Monte_Carlo_1X7A6165.jpg"
+},
+"Skoda|Karoq": {
+"a": "Vauxford",
+"f": "photos/skoda-karoq.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Skoda_Karoq_SE_L_TDi_S-A_1.6_Front.jpg"
+},
+"Skoda|Kodiaq": {
+"a": "Vauxford",
+"f": "photos/skoda-kodiaq.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Skoda_Kodiaq_Scout_TDi_SCR_4X4_2.0_Front.jpg"
+},
+"Skoda|Octavia": {
+"a": "Harvey Bold",
+"f": "photos/skoda-octavia.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2005_Skoda_Octavia_Elegance_TDI_-_1968cc_2.0_(140PS)_Diesel_-_Gold_-_06-2024,_Front.jpg"
+},
+"Skoda|Rapid": {
+"a": "Throwawayacc222",
+"f": "photos/skoda-rapid.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2017_Skoda_Rapid_Monte_Carlo_white_front.jpg"
+},
+"Skoda|Roomster": {
+"a": "Vauxford",
+"f": "photos/skoda-roomster.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2014_Skoda_Roomster_SE_TDi_CR_1.6_Front.jpg"
+},
+"Skoda|Scala": {
+"a": "Vauxford",
+"f": "photos/skoda-scala.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2019_Skoda_Scala_SE_TDi_1.6_Front.jpg"
+},
+"Skoda|Superb": {
+"a": "Vauxford",
+"f": "photos/skoda-superb.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2019_Skoda_Superb_SE_L_Executive_TDi_2.0_Front.jpg"
+},
+"Skoda|Yeti": {
+"a": "Robert Basic from Germany",
+"f": "photos/skoda-yeti.jpg",
+"l": "CC BY-SA 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Skoda_Yeti_2012_13_(11399865473).jpg"
+},
+"Toyota|Auris": {
+"a": "Peżot",
+"f": "photos/toyota-auris.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Toyota_Auris_Hybrid_front_Poznan_2011.jpg"
+},
+"Toyota|Avensis": {
+"a": "Vauxford",
+"f": "photos/toyota-avensis.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2017_Toyota_Avensis_Business_Edition_facelift_2.0_Front.jpg"
+},
+"Toyota|Aygo": {
+"a": "DieselFordMondeo",
+"f": "photos/toyota-aygo.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Toyota_Aygo_x_-_998cc_1.0_VVT-i_(69PS)_Petrol_-_Electro_Grey_-_23-03-2024,_Front_Right.jpg"
+},
+"Toyota|Aygo X": {
+"a": "DieselFordMondeo",
+"f": "photos/toyota-aygo-x.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2022_Toyota_Aygo_X_Edge_1.0_VVT-i_(Front).jpg"
+},
+"Toyota|C-HR": {
+"a": "MoCars",
+"f": "photos/toyota-c-hr.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2024_Toyota_C-HR_2.0_HEV_Premiere_Edition_in_Sulfur_Bi-tone_color_(Front).jpg"
+},
+"Toyota|Camry": {
+"a": "Ethan Llamas",
+"f": "photos/toyota-camry.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Toyota_Camry_AXVH70_FL_2.5_V_Hybrid_Metal_Stream_Metallic_diplomatic_02.jpg"
+},
+"Toyota|Corolla": {
+"a": "Jirapat Chroenkeskij",
+"f": "photos/toyota-corolla.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:1992-1993_Toyota_Corolla_(AE101)_1.6_GLi_Sedan_(26-02-2018)_07.jpg"
+},
+"Toyota|Corolla Cross": {
+"a": "Elise240SX",
+"f": "photos/toyota-corolla-cross.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2022_Toyota_Corolla_Cross_L_FWD,_Front_Left,_11-21-2021.jpg"
+},
+"Toyota|Corolla Verso": {
+"a": "Harvey Bold",
+"f": "photos/toyota-corolla-verso.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2008_Toyota_Corolla_Verso_SR_VVTi_-_1794cc_1.8_(128PS)_Petrol_-_Silver_-_01-2024,_Front.jpg"
+},
+"Toyota|GR86": {
+"a": "Nathan Dimartino",
+"f": "photos/toyota-gr86.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2022_Toyota_GR86_ZN8_Track_Bred.jpg"
+},
+"Toyota|GT86": {
+"a": "Vauxford",
+"f": "photos/toyota-gt86.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2017_Toyota_GT86_PRO_D-4S_2.0_Front.jpg"
+},
+"Toyota|Highlander": {
+"a": "Ethan Llamas",
+"f": "photos/toyota-highlander.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Toyota_Highlander_GSU55_FL_3.5_LE_AWD_Midnight_Black_Metallic_diplomatic_01.jpg"
+},
+"Toyota|Hilux": {
+"a": "Vauxford",
+"f": "photos/toyota-hilux.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2016_Toyota_HiLux_Invincible_D-4D_4WD_2.4_Front.jpg"
+},
+"Toyota|Land Cruiser": {
+"a": "Ethan Llamas",
+"f": "photos/toyota-land-cruiser.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Toyota_Land_Cruiser_HDJ80_FL_4.2TD_24v_VX_Limited_Mountain_Mist_Toning_02.jpg"
+},
+"Toyota|Mirai": {
+"a": "Tokumeigakarinoaoshima",
+"f": "photos/toyota-mirai.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:The_frontview_of_Toyota_MIRAI_(ZBA-JPD10).jpg"
+},
+"Toyota|Prius": {
+"a": "Harvey Bold",
+"f": "photos/toyota-prius.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2009_Toyota_Prius_T-Spirit_VVT-i_HEV_-_1797cc_1.8_(134PS)_Hybrid_-_Silver_-_12-2023,_Front.jpg"
+},
+"Toyota|Proace": {
+"a": "Vauxford",
+"f": "photos/toyota-proace.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Toyota_Proace_Comfort_1.6_Front.jpg"
+},
+"Toyota|Proace City": {
+"a": "Cutlass",
+"f": "photos/toyota-proace-city.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2022_Toyota_ProAce_City,_front_left,_06-05-2025.jpg"
+},
+"Toyota|RAV4": {
+"a": "OSX",
+"f": "photos/toyota-rav4.jpg",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:1997-2000_Toyota_RAV4_(SXA11R)_wagon_(2009-01-01)_01.jpg"
+},
+"Toyota|Supra": {
+"a": "Aos.1905",
+"f": "photos/toyota-supra.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Au_TOM%27S_GR_Supra_2025_(front_three-quarter_view)_at_Osaka_Auto_Messe_2026.jpg"
+},
+"Toyota|Verso": {
+"a": "Vauxford",
+"f": "photos/toyota-verso.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2001_Toyota_Yaris_Verso_GLS_1.3_Front.jpg"
+},
+"Toyota|Yaris": {
+"a": "Aos.1905",
+"f": "photos/toyota-yaris.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Toyota_Yaris_Z_URBANO_(XP210,_2024_facelift)_(front_three-quarter_view)_in_Osaka,_Japan.jpg"
+},
+"Toyota|Yaris Cross": {
+"a": "Andra Febrian",
+"f": "photos/toyota-yaris-cross.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2023_Toyota_Yaris_Cross_S_Hybrid_GR_Parts_NYC200R_(Indonesia)_front_view.jpg"
+},
+"Toyota|bZ4X": {
+"a": "User3204",
+"f": "photos/toyota-bz4x.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2022_GAC-Toyota_bZ4X_(front).jpg"
+},
+"Toyota|iQ": {
+"a": "M 93",
+"f": "photos/toyota-iq.jpg",
+"l": "CC BY-SA 3.0 de",
+"u": "https://commons.wikimedia.org/wiki/File:Toyota_iQ_%E2%80%93_Frontansicht,_11._Juni_2011,_W%C3%BClfrath.jpg"
+},
+"Volkswagen|Amarok": {
+"a": "Kevin.B",
+"f": "photos/volkswagen-amarok.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Volkswagen_Amarok,_Koninklijke_marechaussee,_The_Hague_(2019).jpg"
+},
+"Volkswagen|Arteon": {
+"a": "Vauxford",
+"f": "photos/volkswagen-arteon.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2017_Volkswagen_Arteon_4MOTION_R-Line_2.0_Front.jpg"
+},
+"Volkswagen|Beetle": {
+"a": "Palauenc05",
+"f": "photos/volkswagen-beetle.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:1957_Volkswagen_Beetle,_export_model,_in_front_of_Porta_Nigra_in_Trier_2023-05-01.jpg"
+},
+"Volkswagen|Bora": {
+"a": "Vauxford",
+"f": "photos/volkswagen-bora.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2003_Volkswagen_Bora_S_TDi_1.9_Front.jpg"
+},
+"Volkswagen|Caddy": {
+"a": "Harvey Bold",
+"f": "photos/volkswagen-caddy.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2007_Volkswagen_Caddy_SDI_-_1968cc_2.0_(69PS)_Diesel_-_White_-_03-2024,_Front.jpg"
+},
+"Volkswagen|Crafter": {
+"a": "Vauxford",
+"f": "photos/volkswagen-crafter.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2017_Volkswagen_Crafter_CR35_Trendline_TD_2.0_Front.jpg"
+},
+"Volkswagen|Fox": {
+"a": "NaBUru38",
+"f": "photos/volkswagen-fox.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Volkswagen_Fox_2015_in_Punta_del_Este_01_(cropped).JPG"
+},
+"Volkswagen|Golf": {
+"a": "MjhdNfl",
+"f": "photos/volkswagen-golf.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Golf_(Front).jpg"
+},
+"Volkswagen|Golf Plus": {
+"a": "Vauxford",
+"f": "photos/volkswagen-golf-plus.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2009_Volkswagen_Golf_Plus_SE_TDi_1.6_Front.jpg"
+},
+"Volkswagen|Golf Sportsvan": {
+"a": "Vauxford",
+"f": "photos/volkswagen-golf-sportsvan.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Golf_Sportsvan_GT_TSi_BlueMotion_1.5_Front.jpg"
+},
+"Volkswagen|ID. Buzz": {
+"a": "Monettt",
+"f": "photos/volkswagen-id-buzz.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID._Buzz_VW_ID_2023.jpg"
+},
+"Volkswagen|ID.3": {
+"a": "Vauxford",
+"f": "photos/volkswagen-id-3.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2020_Volkswagen_ID.3_1st_Front.jpg"
+},
+"Volkswagen|ID.4": {
+"a": "Dennis Elzinga",
+"f": "photos/volkswagen-id-4.jpg",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:2020_Volkswagen_ID.4_Pro_(Netherlands)_front_view.jpg"
+},
+"Volkswagen|ID.5": {
+"a": "Alexander Migl",
+"f": "photos/volkswagen-id-5.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Volkswagen_ID.5_GTX_1X7A0318.jpg"
+},
+"Volkswagen|ID.7": {
+"a": "Harvey Bold",
+"f": "photos/volkswagen-id-7.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2024_Volkswagen_ID.7_Pro_Launch_Edition_1_-_77kWh_(285PS)_Electric_-_Aquamarine_Blue_-_01-2024,_Front.jpg"
+},
+"Volkswagen|Jetta": {
+"a": "Mr.choppers",
+"f": "photos/volkswagen-jetta.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:2015_Volkswagen_Jetta_Hybrid_in_Pure_White,_front_right.jpg"
+},
+"Volkswagen|Lupo": {
+"a": "DieselFordMondeo",
+"f": "photos/volkswagen-lupo.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2001_Volkswagen_Lupo_S_-_1390cc_1.4_16V_(75PS)_Petrol_-_Taffeta_Green_-_30-04-2024,_Front_Right.jpg"
+},
+"Volkswagen|Multivan": {
+"a": "Matti Blume",
+"f": "photos/volkswagen-multivan.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:VW_Multivan_eHybrid,_IAA_2021,_Munich_(IAA10413).jpg"
+},
+"Volkswagen|Passat": {
+"a": "Vauxford",
+"f": "photos/volkswagen-passat.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2020_Volkswagen_Passat_GTE_facelift_1.4_Front.jpg"
+},
+"Volkswagen|Passat CC": {
+"a": "Dinkun Chen",
+"f": "photos/volkswagen-passat-cc.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:VOLKSWAGEN_CC_(PASSAT_CC)_China_(9).jpg"
+},
+"Volkswagen|Polo": {
+"a": "Harvey Bold",
+"f": "photos/volkswagen-polo.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:1992_Volkswagen_Polo_CL_-_1043cc_1.0_(45PS)_Petrol_-_Tornado_Red_-_05-2024,_Front.jpg"
+},
+"Volkswagen|Scirocco": {
+"a": "Rutger van der Maar",
+"f": "photos/volkswagen-scirocco.jpg",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:1976_Volkswagen_Scirocco_1.5_LS_front.jpg"
+},
+"Volkswagen|Sharan": {
+"a": "DieselFordMondeo",
+"f": "photos/volkswagen-sharan.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2008_Volkswagen_Sharan_SE_-_1.9_TDI_(115PS)_diesel_automatic_-_2025-29-07,_front_right.jpg"
+},
+"Volkswagen|T-Cross": {
+"a": "Vauxford",
+"f": "photos/volkswagen-t-cross.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2019_Volkswagen_T-Cross_R-Line_TSi_1.0_Front.jpg"
+},
+"Volkswagen|T-Roc": {
+"a": "Vauxford",
+"f": "photos/volkswagen-t-roc.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Volkswagen_T-Roc_Front_(2).jpg"
+},
+"Volkswagen|Taigo": {
+"a": "Harvey Bold",
+"f": "photos/volkswagen-taigo.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2023_Volkswagen_Taigo_Life_TSI_-_999cc_1.0_(110PS)_Petrol_-_Ascot_Grey_-_05-2024,_Front.jpg"
+},
+"Volkswagen|Tiguan": {
+"a": "M 93",
+"f": "photos/volkswagen-tiguan.jpg",
+"l": "CC BY-SA 3.0 de",
+"u": "https://commons.wikimedia.org/wiki/File:VW_Tiguan_Sport_%26_Style_2.0_TDI_4MOTION_BlueMotion_Technology_(Facelift)_%E2%80%93_Frontansicht,_24._Juni_2011,_Velbert.jpg"
+},
+"Volkswagen|Tiguan Allspace": {
+"a": "Harvey Bold",
+"f": "photos/volkswagen-tiguan-allspace.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2022_Volkswagen_Tiguan_Allspace_Life_TSI_-_1498cc_1.5_(150PS)_Petrol_-_Indium_Grey_-_03-2024,_Front.jpg"
+},
+"Volkswagen|Touareg": {
+"a": "Handelsgeselschaft",
+"f": "photos/volkswagen-touareg.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Volkswagen_Touareg_W12_Front.jpg"
+},
+"Volkswagen|Touran": {
+"a": "Vauxford",
+"f": "photos/volkswagen-touran.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Volkswagen_Touran_1.6.jpg"
+},
+"Volkswagen|Transporter": {
+"a": "Rutger van der Maar",
+"f": "photos/volkswagen-transporter.jpg",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:1989_Volkswagen_Transporter_1.9_D_Syncro_(T3)_Joker_Westfalia_front.jpg"
+},
+"Volkswagen|Up": {
+"a": "Harvey Bold",
+"f": "photos/volkswagen-up.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2023_Volkswagen_e-Up_-_36kWh_(82PS)_Electric_-_Deep_Black_-_03-2024,_Front.jpg"
+},
+"Volvo|240": {
+"a": "Rudolf Stricker",
+"f": "photos/volvo-240.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Volvo_240GL_front_20080102.jpg"
+},
+"Volvo|740": {
+"a": "Rutger van der Maar",
+"f": "photos/volvo-740.jpg",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:1985_Volvo_740_GLE_2.3_front.jpg"
+},
+"Volvo|850": {
+"a": "Toquehusk",
+"f": "photos/volvo-850.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:1993_Volvo_850_GLT.jpg"
+},
+"Volvo|940": {
+"a": "Aboutdamnavantime.wiki",
+"f": "photos/volvo-940.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:1996_(N)_Volvo_940_SE_Turbo.jpg"
+},
+"Volvo|C30": {
+"a": "V-Hantarex",
+"f": "photos/volvo-c30.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2008_Volvo_C30_Boston_Red_Sox_Edition.jpg"
+},
+"Volvo|C40": {
+"a": "Ethan Llamas",
+"f": "photos/volvo-c40.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2024_Volvo_C40_P8_Recharge_Twin_AWD_in_Crystal_White,_front_left,_06-21-2024.jpg"
+},
+"Volvo|C70": {
+"a": "Volvoc70",
+"f": "photos/volvo-c70.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Volvo_C70_I_Cabrio_MY2004.jpg"
+},
+"Volvo|EX30": {
+"a": "Aos.1905",
+"f": "photos/volvo-ex30.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Volvo_EX30_(front_three-quarter_view)_at_Japan_Mobility_Show_Kansai_2025.jpg"
+},
+"Volvo|EX40": {
+"a": "Tokumeigakarinoaoshima",
+"f": "photos/volvo-ex40.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Volvo_EX40_Ultra_Twin_Motor_(ZAA-XE400AXCE2)_front.jpg"
+},
+"Volvo|EX90": {
+"a": "Alexander-93",
+"f": "photos/volvo-ex90.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Volvo_EX90_Auto_Zuerich_2024_DSC_6147.jpg"
+},
+"Volvo|S40": {
+"a": "Damian B Oh",
+"f": "photos/volvo-s40.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Volvo_S40_2.4l_P1_FL_Ice_White_(12).jpg"
+},
+"Volvo|S60": {
+"a": "MoCars",
+"f": "photos/volvo-s60.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2021_Volvo_S60_2.0_T8_R_Design_Plus_AWD_(Front).jpg"
+},
+"Volvo|S70": {
+"a": "Rudolf Stricker",
+"f": "photos/volvo-s70.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Volvo_S70_front_20070823.jpg"
+},
+"Volvo|S80": {
+"a": "Rudolf Stricker",
+"f": "photos/volvo-s80.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Volvo_S80_front_20070902.jpg"
+},
+"Volvo|S90": {
+"a": "Makizox",
+"f": "photos/volvo-s90.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2017_Volvo_S90_Momentum_D4_Automatic_2.0_Front.jpg"
+},
+"Volvo|V40": {
+"a": "Makizox",
+"f": "photos/volvo-v40.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2017_Volvo_V40_Cross_Country_2.0_Front.jpg"
+},
+"Volvo|V50": {
+"a": "Vauxford",
+"f": "photos/volvo-v50.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2005_Volvo_V50_SE_1.8_Front.jpg"
+},
+"Volvo|V60": {
+"a": "ITakePhotosOfCars",
+"f": "photos/volvo-v60.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Volvo_V60_Polestar_2016_left_front_view.jpg"
+},
+"Volvo|V70": {
+"a": "IFCAR",
+"f": "photos/volvo-v70.jpg",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:2008_Volvo_V70_front.jpg"
+},
+"Volvo|V90": {
+"a": "Charles from Port Chester, New York",
+"f": "photos/volvo-v90.jpg",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Volvo_V90_D5_AWD_(2016_-_2022)_(52053214779).jpg"
+},
+"Volvo|XC40": {
+"a": "Vauxford",
+"f": "photos/volvo-xc40.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Volvo_XC40_First_Edition_T5_AWD_Automatic_2.0_Front.jpg"
+},
+"Volvo|XC60": {
+"a": "Vauxford",
+"f": "photos/volvo-xc60.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Volvo_XC60_R-Design_D5_P-Pulse_2.0_Front.jpg"
+},
+"Volvo|XC70": {
+"a": "Ethan Llamas",
+"f": "photos/volvo-xc70.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2006_Volvo_XC70_Cross_Country_2.5T_AWD_in_Lunar_Gold_Metallic,_front_right,_07-13-2024.jpg"
+},
+"Volvo|XC90": {
+"a": "Ethan Llamas",
+"f": "photos/volvo-xc90.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Volvo_XC90_P28_FL_D8_AWD_Silver_Metallic_02.jpg"
+}
+}
