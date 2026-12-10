@@ -7,7 +7,7 @@ UA = "FixMyCarBot/1.0 (https://github.com/emiliaedlundee-dev/fix-my-car)"
 src = open("data.js", encoding="utf8").read()
 M = re.search(r"const MODELS=\{(.*?)\};", src, re.S).group(1)
 BR = [(b, v.split(",")) for b, v in re.findall(r'"([^"]+)":"([^"]+)"', M)]
-BADW = "interior innen engine motorraum rear heck back badge dash logo emblem wheel wheels felge detail cockpit inside seat seats trunk boot light lights lamp grille crash wreck damage damaged race racing rally police polizei taxi toy lego diecast miniature concept prototype limo limousine tuning rust interieur steering ambulance fire camper advert brochure drawing sketch map hinten heckansicht rückansicht tail engine bay dashboard key".split()
+BADW = "buttons button console switches interior innen engine motorraum rear heck back badge dash logo emblem wheel wheels felge detail cockpit inside seat seats trunk boot light lights lamp grille crash wreck damage damaged race racing rally police polizei taxi toy lego diecast miniature concept prototype limo limousine tuning rust interieur steering ambulance fire camper advert brochure drawing sketch map hinten heckansicht rückansicht tail engine bay dashboard key".split()
 BAD = re.compile(r"\b(" + "|".join(BADW) + r")\b|model car|\.svg|\.tif|\.png", re.I)
 OK = re.compile(r"^(CC BY(-SA)? [0-9.]+|CC0|Public domain)", re.I)
 os.makedirs("photos", exist_ok=True)
@@ -52,7 +52,8 @@ for b, ms in BR:
         old = idx.get(k)
         if k in REDO and idx.get(k + "#tried") == REDO[k]: continue
         if k in REDO and (not old or old.get("q") != REDO[k]):
-            L = [x for x in search(REDO[k], mt, bn) if not old or x[3] != old.get("u")]
+            q, _, rx = REDO[k].partition("||")
+            L = [x for x in search(q, mt, bn) if (not old or x[3] != old.get("u")) and (not rx or re.search(rx, x[1].lower()))]
             L = [x for x in L if re.search(r"front|vorne|3/4|\bfl\b|avant", x[1].lower())] or L
         elif old: continue
         else: L = search(f'"{b}" "{m}"', mt, bn) or search(f"{b} {m}", mt, bn)
