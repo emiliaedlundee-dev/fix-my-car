@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Fix My Car</string>
+    <string name="title_activity_main">Fix My Car</string>
+    <string name="package_name">se.fixmycar.app</string>
+    <string name="custom_url_scheme">se.fixmycar.app</string>
+</resources>
