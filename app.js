@@ -58,8 +58,10 @@ const yt=p=>"https://www.youtube.com/results?search_query="+encodeURIComponent(c
 
 /* ---------- photos (free-licensed, from Wikimedia Commons) ---------- */
 let PHOTOS={};
-fetch("photos/index.json").then(r=>r.ok?r.json():{}).then(d=>{PHOTOS=d||{};show()}).catch(()=>{});
+fetch("photos/index.json").then(r=>r.ok?r.json():{}).then(d=>{PHOTOS={};for(const k in d||{})if(d[k]&&d[k].f)PHOTOS[k]=d[k];show()}).catch(()=>{});
 const photo=(b,m)=>PHOTOS[b+"|"+m];
+const BPIC={Toyota:"Corolla",Volkswagen:"Golf",Volvo:"XC60",Ford:"Focus",Honda:"Civic",BMW:"3 Series","Mercedes-Benz":"C-Class",Audi:"A4",Kia:"Sportage",Hyundai:"Tucson",Nissan:"Qashqai",Skoda:"Octavia",Peugeot:"208",Renault:"Clio",Mazda:"CX-5",Opel:"Astra"};
+const brandPic=b=>photo(b,BPIC[b])||MODELS[b].split(",").map(m=>photo(b,m)).find(Boolean);
 
 /* ---------- car drawing ---------- */
 const shade=(h,a)=>{const n=parseInt(h.slice(1),16);const f=v=>Math.max(0,Math.min(255,Math.round(a<0?v*(1+a):v+(255-v)*a)));return "#"+[n>>16,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,"0")).join("")};
@@ -126,10 +128,10 @@ function vHome(){
  </div></section>
  <div class="wrap">${cont}
  <h2 class="h2">${T("brandH")}</h2>
- <div class="brands">${BRANDS.map(b=>`<button class="brand" data-brand="${esc(b)}" style="--bc:${PAINT[b]}"><span class="bdot"></span><b>${esc(b)}</b><small>${MODELS[b].split(",").length} ${T("models")}</small></button>`).join("")}</div>
+ <div class="brands">${BRANDS.map(b=>`<button class="brand${brandPic(b)?" hasimg":""}" data-brand="${esc(b)}" style="--bc:${PAINT[b]}">${brandPic(b)?`<span class="bimg"><img src="${esc(brandPic(b).f)}" alt="" loading="lazy" decoding="async"></span>`:`<span class="bdot"></span>`}<b>${esc(b)}</b><small>${MODELS[b].split(",").length} ${T("models")}</small></button>`).join("")}</div>
  <div class="risk">${T("risk")}</div>
  <h2 class="h2">${T("beforeH")}</h2><ul class="before">${T("beforeL").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
- <p class="disc">${T("disc")}</p>${footLinks()}<p class="ver">Version 15</p></div>`;
+ <p class="disc">${T("disc")}</p>${footLinks()}<p class="ver">Version 16</p></div>`;
 }
 function vModels(){
  const list=MODELS[st.brand].split(",");

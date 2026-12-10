@@ -42,14 +42,20 @@ def search(q, mt, bn):
         art = html.unescape(re.sub("<[^>]+>", "", md.get("Artist", {}).get("value", ""))).strip()[:100]
         L.append((sc, t, ii.get("thumburl"), ii.get("descriptionurl"), lic, art))
     return sorted(L, reverse=True)
+REDO = json.load(open("scripts/photo_redo.json")) if os.path.exists("scripts/photo_redo.json") else {}
 found = 0
 for b, ms in BR:
     bn = re.sub(r"[-_ ]", "", b.lower())
     for m in ms:
         k = f"{b}|{m}"
-        if k in idx: continue
         mt = re.sub(r"[-_ ]", "", m.lower())
-        L = search(f'"{b}" "{m}"', mt, bn) or search(f"{b} {m}", mt, bn)
+        old = idx.get(k)
+        if k in REDO and idx.get(k + "#tried") == REDO[k]: continue
+        if k in REDO and (not old or old.get("q") != REDO[k]):
+            L = [x for x in search(REDO[k], mt, bn) if not old or x[3] != old.get("u")]
+            L = [x for x in L if re.search(r"front|vorne|3/4|\bfl\b|avant", x[1].lower())] or L
+        elif old: continue
+        else: L = search(f'"{b}" "{m}"', mt, bn) or search(f"{b} {m}", mt, bn)
         time.sleep(1)
         for sc, t, tu, page, lic, art in L[:3]:
             data = req(tu)
@@ -62,10 +68,15 @@ for b, ms in BR:
             fn = f"photos/{slug(b)}-{slug(m)}.jpg"
             im.save(fn, "JPEG", quality=74, optimize=True, progressive=True)
             idx[k] = {"f": fn, "a": art or "Wikimedia Commons", "l": lic, "u": page}
+            if k in REDO: idx[k]["q"] = REDO[k]
             found += 1; print("OK ", k, "<-", t, flush=True)
             break
         else:
             print("-- ", k, "no photo", flush=True)
+            if k in REDO and old:
+                idx.pop(k, None)
+                if os.path.exists(old["f"]): os.remove(old["f"])
+                idx[k + "#tried"] = REDO[k]
         json.dump(idx, open(IDX, "w", encoding="utf8"), ensure_ascii=False, indent=0, sort_keys=True)
         time.sleep(1)
 print("found", found, "total", len(idx))

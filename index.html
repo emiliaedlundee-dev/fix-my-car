@@ -71,6 +71,7 @@ h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margi
 .brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .brand{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:16px;min-height:96px;border:0;border-radius:18px;background:var(--card);box-shadow:var(--shadow);text-align:left;position:relative;overflow:hidden;transition:transform .15s}
 .brand::after{content:"";position:absolute;right:-26px;bottom:-26px;width:90px;height:90px;border-radius:50%;background:var(--bc);opacity:.16}
+.brand.hasimg{padding:0 0 12px}.brand.hasimg b,.brand.hasimg small{padding:0 14px}.bimg{display:block;width:100%;aspect-ratio:16/10;margin-bottom:8px;background:linear-gradient(#dfe8f7,#c7d5ee)}.bimg img{width:100%;height:100%;object-fit:cover;display:block}
 .brand .bdot{width:14px;height:14px;border-radius:50%;background:var(--bc);margin-bottom:8px}
 .brand b{font:700 22px/1.05 "Barlow Condensed",sans-serif}
 .brand small{color:var(--mut)}
@@ -201,7 +202,7 @@ h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margi
 <script src="where.js?v=15"></script>
 <script src="detail.js?v=15"></script>
 <script src="sketch.js?v=15"></script>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 <script>
 if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 </script>
