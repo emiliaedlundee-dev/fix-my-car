@@ -36,5 +36,15 @@
 "Mercedes-Benz|X-Class": "Mercedes-Benz X 250 d||x[ _]?(250|350|220)",
 "Renault|Safrane": "Renault Safrane front||safrane",
 "Renault|Symbioz": "Renault Symbioz 2024 front||symbioz",
-"Renault|Wind": "Renault Wind 2010||renault[ _]wind"
+"Renault|Wind": "Renault Wind 2010||renault[ _]wind",
+"Tesla|Model X": "Tesla Model X front||model[ _]x",
+"Chevrolet|Bolt": "Chevrolet Bolt EV front||bolt",
+"Jeep|Cherokee": "Jeep Cherokee KL front||cherokee(?!.*grand)",
+"Jeep|Patriot": "Jeep Patriot front||patriot",
+"Dodge|Journey": "Dodge Journey front||journey",
+"Dodge|Charger": "Dodge Charger front||charger",
+"Cadillac|DeVille": "Cadillac DeVille sedan||de[ _]?ville",
+"Cadillac|Lyriq": "Cadillac Lyriq front||lyriq",
+"Lancia|Beta": "Lancia Beta Berlina||lancia[ _]beta",
+"RAM|3500": "Ram 3500 pickup front||ram[ _]3500"
 }
