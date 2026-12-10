@@ -17,6 +17,13 @@
 "l": "CC BY 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2022_Audi_A3_S_Line_35TFSI_-_1498cc_1.5_(150PS)_Petrol_-_Grey_-_04-2024,_Front.jpg"
 },
+"Audi|A4": {
+"a": "Acgskup",
+"f": "photos/audi-a4.jpg",
+"l": "CC BY 4.0",
+"q": "Audi A4 front||a4.*front",
+"u": "https://commons.wikimedia.org/wiki/File:2023_Audi_A4_B9_Avant_Allroad_-_front_view.jpg"
+},
 "Audi|A4 Allroad": {
 "a": "Alexander Migl",
 "f": "photos/audi-a4-allroad.jpg",
