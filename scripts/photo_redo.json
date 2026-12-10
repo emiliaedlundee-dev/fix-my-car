@@ -33,8 +33,8 @@
 "Honda|Stream": "Honda Stream front||stream",
 "Hyundai|Accent": "Hyundai Accent front||accent",
 "Kia|Cerato": "Kia Cerato sedan front||cerato",
-"Mercedes-Benz|X-Class": "Mercedes-Benz X-Class pickup front||x[ _-]?(class|klasse)",
+"Mercedes-Benz|X-Class": "Mercedes-Benz X 250 d||x[ _]?(250|350|220)",
 "Renault|Safrane": "Renault Safrane front||safrane",
 "Renault|Symbioz": "Renault Symbioz 2024 front||symbioz",
-"Renault|Wind": "Renault Wind roadster||wind"
+"Renault|Wind": "Renault Wind 2010||renault[ _]wind"
 }
