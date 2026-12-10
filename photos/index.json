@@ -6,10 +6,11 @@
 "u": "https://commons.wikimedia.org/wiki/File:Audi_100_5311527.jpg"
 },
 "Audi|80": {
-"a": "Lothar Spurzem",
+"a": "Rudolf Stricker",
 "f": "photos/audi-80.jpg",
-"l": "CC BY-SA 2.0 de",
-"u": "https://commons.wikimedia.org/wiki/File:Audi_80_LS,_Bj._1973,_Schriftzug_(2016-05-01).JPG"
+"l": "CC BY-SA 3.0",
+"q": "Audi 80 B4 sedan front||audi[ _]80",
+"u": "https://commons.wikimedia.org/wiki/File:Audi_80_B4_front_20071015.jpg"
 },
 "Audi|A1": {
 "a": "Vauxford",
@@ -128,10 +129,11 @@
 "u": "https://commons.wikimedia.org/wiki/File:2018_Audi_Q8_Front_End.jpg"
 },
 "Audi|Q8 e-tron": {
-"a": "Corqe",
+"a": "Alexander-93",
 "f": "photos/audi-q8-e-tron.jpg",
-"l": "CC0",
-"u": "https://commons.wikimedia.org/wiki/File:2023_Denver_Auto_Show_Audi_Q8_e-tron_Front_Quarter_View.jpg"
+"l": "CC BY-SA 4.0",
+"q": "Audi Q8 e-tron front||q8[ _]e-tron",
+"u": "https://commons.wikimedia.org/wiki/File:Audi_Q8_e-tron_IAA_2023_1X7A0616.jpg"
 },
 "Audi|R8": {
 "a": "1994McLarenF1",
@@ -669,10 +671,11 @@
 "u": "https://commons.wikimedia.org/wiki/File:1986_Honda_Civic_Shuttle_1.5_front.jpg"
 },
 "Honda|Stream": {
-"a": "Pakawut kenta",
+"a": "Throwawayacc222",
 "f": "photos/honda-stream.jpg",
-"l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:%E0%B9%87Honda_Stream_Bronze_gold.jpg"
+"l": "CC0",
+"q": "Honda Stream front||stream",
+"u": "https://commons.wikimedia.org/wiki/File:2012_Honda_Stream_RSZ_white_front.jpg"
 },
 "Honda|ZR-V": {
 "a": "Dinkun Chen",
@@ -688,10 +691,11 @@
 "u": "https://commons.wikimedia.org/wiki/File:Honda_e_Advance_(ZAA-ZC7)_front.jpg"
 },
 "Hyundai|Accent": {
-"a": "Michael from Calgary, AB, Canada",
+"a": "Kevauto",
 "f": "photos/hyundai-accent.jpg",
-"l": "CC BY 2.0",
-"u": "https://commons.wikimedia.org/wiki/File:2007_Hyundai_Accent_SR_Limited_Edition_(2433366825).jpg"
+"l": "CC BY-SA 4.0",
+"q": "Hyundai Accent front||accent",
+"u": "https://commons.wikimedia.org/wiki/File:2019_Hyundai_Accent_1.6L,_front_10.8.19.jpg"
 },
 "Hyundai|Atos": {
 "a": "Corvettec6r",
@@ -868,10 +872,11 @@
 "u": "https://commons.wikimedia.org/wiki/File:2023_Kia_Ceed_Hatchback_1.5_T-GDi_GT_Line_S_(Front).jpg"
 },
 "Kia|Cerato": {
-"a": "Bindydad123",
+"a": "Throwawayacc222",
 "f": "photos/kia-cerato.jpg",
-"l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:2019_Kia_Cerato_1.6_SX_(70).jpg"
+"l": "CC0",
+"q": "Kia Cerato sedan front||cerato",
+"u": "https://commons.wikimedia.org/wiki/File:2021_Kia_Cerato_GT-Line_Limited_Edition_front_right.jpg"
 },
 "Kia|EV3": {
 "a": "Avante2025",
@@ -1332,12 +1337,7 @@
 "l": "CC BY-SA 3.0 de",
 "u": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Vito_Kastenwagen_Lang_122_CDI_Effect_(V_639,_Facelift)_%E2%80%93_Frontansicht,_8._September_2013,_B%C3%B6sensell.jpg"
 },
-"Mercedes-Benz|X-Class": {
-"a": "Matti Blume",
-"f": "photos/mercedes-benz-x-class.jpg",
-"l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_X-Class,_GIMS_2019,_Le_Grand-Saconnex_(GIMS1257).jpg"
-},
+"Mercedes-Benz|X-Class#tried": "Mercedes-Benz X-Class pickup front||x[ _-]?(class|klasse)",
 "Nissan|350Z": {
 "a": "Ethan Llamas",
 "f": "photos/nissan-350z.jpg",
@@ -2049,10 +2049,11 @@
 "u": "https://commons.wikimedia.org/wiki/File:2024_Renault_Rafale_Techno_esprit_Alpine_HEV_-_1199cc_1.2_(200PS)_Petrol_Hybrid_-_Flame_Red_-_07-2024,_Front.jpg"
 },
 "Renault|Safrane": {
-"a": "MARC912374",
+"a": "Rudolf Stricker",
 "f": "photos/renault-safrane.jpg",
 "l": "CC BY-SA 3.0",
-"u": "https://commons.wikimedia.org/wiki/File:RenaultSafranefrontal.JPG"
+"q": "Renault Safrane front||safrane",
+"u": "https://commons.wikimedia.org/wiki/File:Renault_Safrane_front_20080222.jpg"
 },
 "Renault|Scenic": {
 "a": "Dinkun Chen",
@@ -2070,7 +2071,8 @@
 "a": "Alexander-93",
 "f": "photos/renault-symbioz.jpg",
 "l": "CC BY-SA 4.0",
-"u": "https://commons.wikimedia.org/wiki/File:Renault_Symbioz_Automesse_Ludwigsburg_2024_IMG_1699.jpg"
+"q": "Renault Symbioz 2024 front||symbioz",
+"u": "https://commons.wikimedia.org/wiki/File:Renault_Symbioz_IMG_0676.jpg"
 },
 "Renault|Talisman": {
 "a": "© M 93",
@@ -2102,12 +2104,7 @@
 "l": "CC BY-SA 3.0 de",
 "u": "https://commons.wikimedia.org/wiki/File:Renault_Vel_Satis_3.0_dCi_V6_%E2%80%93_Frontansicht,_5._Mai_2012,_Ratingen.jpg"
 },
-"Renault|Wind": {
-"a": "Charles from Port Chester, New York",
-"f": "photos/renault-wind.jpg",
-"l": "CC0",
-"u": "https://commons.wikimedia.org/wiki/File:Renault_Wind_Gordini_Edition_(2013)_(54729232852).jpg"
-},
+"Renault|Wind#tried": "Renault Wind roadster||wind",
 "Renault|Zoe": {
 "a": "Fiver, der Hellseher",
 "f": "photos/renault-zoe.jpg",
