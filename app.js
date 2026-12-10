@@ -15,7 +15,7 @@ modelH:"Choose your model",yearH:"Which year and engine?",yearP:"This helps us f
 engine:"Engine or details (optional)",enginePh:"e.g. 1.6 diesel",cont:"Continue",skip:"Skip",change:"Change car",
 areasH:"What needs fixing?",tapCar:"Tap a part of the car",jobs:"jobs",jobsIn:"Repairs",results:"Results for",
 empty:"No repairs match that search. Try “bulb”, “filter” or “battery”.",
-diff:"Difficulty",time:"Time",need:"You will need",safety:"Safety",steps:"Step by step",tip:"Tip",
+diff:"Difficulty",time:"Time",need:"You will need",whereH:"Where is it?",looks:"What it looks like",toolsH:"The tools explained",safety:"Safety",steps:"Step by step",tip:"Tip",
 shop:"<strong>Workshop recommended.</strong> This job needs special tools or experience. Watch the video to understand it, but let a workshop do it unless you are experienced.",
 pickModel:"Choose your model and year to get videos for your exact car.",yt:"Watch it on YouTube",ytAlt:"Opens YouTube with videos for {car}. Pick one that shows your exact car.",
 sheetDisc:"Before you start, make sure the video shows the same model, year and engine as your car. Videos are made by other people and may contain mistakes. You do this work at your own risk, and if you are unsure or new to cars, take your car to a workshop.",
@@ -31,7 +31,7 @@ modelH:"Välj din modell",yearH:"Vilken årsmodell och motor?",yearP:"Det hjälp
 engine:"Motor eller detaljer (valfritt)",enginePh:"t.ex. 1.6 diesel",cont:"Fortsätt",skip:"Hoppa över",change:"Byt bil",
 areasH:"Vad behöver lagas?",tapCar:"Tryck på en del av bilen",jobs:"jobb",jobsIn:"Reparationer",results:"Resultat för",
 empty:"Inga reparationer matchar sökningen. Prova ”lampa”, ”filter” eller ”batteri”.",
-diff:"Svårighet",time:"Tid",need:"Du behöver",safety:"Säkerhet",steps:"Steg för steg",tip:"Tips",
+diff:"Svårighet",time:"Tid",need:"Du behöver",whereH:"Var sitter den?",looks:"Så här ser den ut",toolsH:"Verktygen förklarade",safety:"Säkerhet",steps:"Steg för steg",tip:"Tips",
 shop:"<strong>Verkstad rekommenderas.</strong> Det här jobbet kräver specialverktyg eller erfarenhet. Titta gärna på videon för att förstå det, men låt en verkstad göra jobbet om du inte är van.",
 pickModel:"Välj modell och årsmodell för att få videor för exakt din bil.",yt:"Titta på YouTube",ytAlt:"Öppnar YouTube med videor för {car}. Välj en som visar exakt din bil.",
 sheetDisc:"Innan du börjar, kontrollera att videon visar samma modell, årsmodell och motor som din bil. Videor är gjorda av andra och kan innehålla fel. Du gör arbetet på egen risk, och om du är osäker eller ovan vid bilar, lämna bilen till en verkstad.",
@@ -91,7 +91,7 @@ const paintOf=()=>st.paint||PAINT[st.brand]||"#7d8fa1";
 
 /* ---------- icons ---------- */
 const I={
-back:'<path d="M15 5l-7 7 7 7"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',chev:'<path d="M9 5l7 7-7 7"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',
+pin:'<path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',back:'<path d="M15 5l-7 7 7 7"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',chev:'<path d="M9 5l7 7-7 7"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',
 brakes:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M5 7a9 9 0 0 1 5-3"/>',elec:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',lights:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
 wipers:'<path d="M4 18a10 10 0 0 1 16 0"/><path d="M12 18L7 8"/>',fluids:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',engine:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
 cooling:'<path d="M12 3v12"/><circle cx="12" cy="17" r="3"/><path d="M9 14V5a3 3 0 0 1 6 0v9"/>',hvac:'<circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 1-7 4-7s3 4-2 6M14 12c4 0 7 1 7 4s-4 3-6-2M12 14c0 4-1 7-4 7s-3-4 2-6M10 12c-4 0-7-1-7-4s4-3 6 2"/>',
@@ -129,7 +129,7 @@ function vHome(){
  <div class="brands">${BRANDS.map(b=>`<button class="brand" data-brand="${esc(b)}" style="--bc:${PAINT[b]}"><span class="bdot"></span><b>${esc(b)}</b><small>${MODELS[b].split(",").length} ${T("models")}</small></button>`).join("")}</div>
  <div class="risk">${T("risk")}</div>
  <h2 class="h2">${T("beforeH")}</h2><ul class="before">${T("beforeL").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
- <p class="disc">${T("disc")}</p>${footLinks()}<p class="ver">Version 13</p></div>`;
+ <p class="disc">${T("disc")}</p>${footLinks()}<p class="ver">Version 14</p></div>`;
 }
 function vModels(){
  const list=MODELS[st.brand].split(",");
@@ -167,13 +167,28 @@ function vSearch(){
  <h1 class="h1 small">${T("results")} “${esc(st.q)}”</h1>
  <div class="jobs" id="sres">${list.length?list.map(p=>jobCard(p,true)).join(""):`<p class="muted">${T("empty")}</p>`}</div></div>`;
 }
+function whereSVG(k){
+ const s=SPOTS[k];if(!s)return "";
+ const svg=carSVG(typeOf(st.mod),paintOf(),false).replace("</svg>",`<g class="spot"><circle class="ring" cx="${s[0]}" cy="${s[1]}" r="26"/><circle class="ring r2" cx="${s[0]}" cy="${s[1]}" r="26"/><circle class="d" cx="${s[0]}" cy="${s[1]}" r="22"/><circle class="c" cx="${s[0]}" cy="${s[1]}" r="7"/></g></svg>`);
+ return svg;
+}
+function whereBlock(p){
+ const w=WHERE[p.en.n];if(!w)return "";const s=SPOTS[w[0]];const sv=LANG==="sv";
+ return `<div class="card where"><h3>${T("whereH")}</h3><div class="diagram">${whereSVG(w[0])}</div><p class="pill">${ic("pin")}${esc(sv?s[3]:s[2])}</p><h4>${T("looks")}</h4><p>${esc(sv?w[2]:w[1])}</p></div>`;
+}
+function toolsBlock(p){
+ const sv=LANG==="sv",txt=(p.en.tools+" "+p.sv.tools).toLowerCase();
+ const hit=TOOLS.filter(t=>txt.includes(t[0])||txt.includes(t[1]));
+ return hit.length?`<details class="card tools"><summary>${T("toolsH")}</summary><ul>${hit.map(t=>`<li>${esc(sv?t[3]:t[2])}</li>`).join("")}</ul></details>`:"";
+}
 function vJob(){
  const p=PARTS[st.job];if(!p)return vHome();
  return `<div class="wrap jobv"><p class="lead">${esc(carName()||"")}</p><h1 class="h1">${esc(p.n)}</h1>
  <div class="facts"><div><small>${T("diff")}</small><b>${lvl(p.l)} ${T("LV")[p.l]}</b></div><div><small>${T("time")}</small><b>${esc(p.t)}</b></div></div>
  ${p.l===4?`<div class="warn">${T("shop")}</div>`:""}
  ${p.s?`<div class="warn"><strong>${T("safety")}:</strong> ${esc(p.s)}</div>`:""}
- <div class="card"><h3>${T("need")}</h3><p>${esc(p.tools)}</p></div>
+ ${whereBlock(p)}
+ <div class="card"><h3>${T("need")}</h3><p>${esc(p.tools)}</p></div>${toolsBlock(p)}
  <h2 class="h2">${T("steps")}</h2><ol class="steps">${p.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
  ${p.tip?`<div class="tipb"><strong>${T("tip")}:</strong> ${esc(p.tip)}</div>`:""}
  ${st.mod&&st.year?"":`<div class="note">${T("pickModel")}</div>`}
