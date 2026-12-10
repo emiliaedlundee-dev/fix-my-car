@@ -1,0 +1,35 @@
+# Finds free photos of every car model on Wikimedia Commons and saves them in photos/.
+# Runs when scripts/fetch_photos.py changes, or by hand: Actions -> "Car photos" -> "Run workflow".
+name: Car photos
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/fetch_photos.py", ".github/workflows/photos.yml"]
+
+permissions:
+  contents: write
+
+concurrency: photos
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python scripts/fetch_photos.py
+      - name: Save the photos to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add photos
+          git diff --cached --quiet && exit 0
+          git commit -m "Add free car photos from Wikimedia Commons"
+          git pull --rebase origin main
+          git push origin HEAD:main
