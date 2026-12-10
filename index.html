@@ -82,6 +82,8 @@ header .chip:focus-visible{outline-color:#fff}
 .empty{color:var(--mut);padding:20px 0}
 .risk{background:var(--redbg);border-bottom:2px solid var(--red);padding-block:14px;font-size:16px}
 .disc{font-size:14px;color:var(--mut);margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;padding:20px 16px 28px;font-size:15px;background:var(--card)}
+.foot a{color:var(--red);min-height:44px;display:inline-flex;align-items:center}
 .safety{background:var(--card);border-top:2px solid var(--line)}
 .safety .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 .safety ul{margin:8px 0 0;padding-left:20px}
@@ -113,7 +115,7 @@ header .chip:focus-visible{outline-color:#fff}
 <header class="band"><div class="wrap">
   <h1 class="brand"><img src="icon-192.png?v=11" alt="" width="64" height="64">Fix my car</h1>
   <p>Choose your car brand, tap the part that needs fixing, and follow the step-by-step guide or watch a video.</p>
-  <p class="lab" style="margin-top:6px;opacity:.75">Version 10</p>
+  <p class="lab" style="margin-top:6px;opacity:.75">Version 11</p>
   <p class="lab">1. Your car brand</p>
   <div class="brands" id="brands" role="group" aria-label="Car brand"></div>
   <p class="lab">2. Your model and year</p>
@@ -150,6 +152,8 @@ header .chip:focus-visible{outline-color:#fff}
   </ul>
   <p class="disc" style="grid-column:1/-1"><strong>Disclaimer:</strong> All information in this app and in the linked videos is general guidance only, and all work you carry out on your car is done entirely at your own risk. The videos are made by other people, not by this app. We cannot guarantee that the information or videos are correct, complete or suitable for your car, and we accept no responsibility for errors, injury, damage or costs that may result. Before you start any work, it is your responsibility to make sure the video and the parts match your car&#39;s exact brand, model, year and engine. If you are unsure, inexperienced or new to cars, always take your car to a workshop or qualified mechanic.</p>
 </div></section>
+
+<footer class="foot"><a href="about.html">About</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and disclaimer</a></footer>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="panel" id="panel"></div></div>
 

@@ -16,7 +16,9 @@ A do-it-yourself car repair guide. Choose your car brand, model, year and engine
 | `manifest.webmanifest` | Lets phones install the app on the home screen |
 | `sw.js` | Keeps the app working without internet |
 | `icon-*.png` | App icons |
-| `PRIVACY.md` | Privacy policy (needed for the app stores) |
+| `about.html` | About page |
+| `privacy.html` | Privacy policy (needed for the app stores) |
+| `terms.html` | Terms of use and safety disclaimer |
 
 ## Try it on your computer
 
