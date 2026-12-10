@@ -1,6 +1,6 @@
 # Svar till formulären i Play Console
 
-Play Console ställer en massa frågor under **Policy → Appinnehåll** (App content). Här är svaren för Fix My Car. Frågorna visas på engelska i Play Console, därför står de engelska orden inom parentes.
+Play Console ställer en massa frågor under **Policy → Appinnehåll** (App content). Här är svaren för Fix My Car: **gratis app med reklam (Google AdMob) och ett engångsköp "Ta bort reklam" för 19 kr**. Frågorna visas på engelska i Play Console, därför står de engelska orden inom parentes.
 
 ## Integritetspolicy (Privacy policy)
 https://emiliaedlundee-dev.github.io/fix-my-car/privacy.html
@@ -9,7 +9,7 @@ https://emiliaedlundee-dev.github.io/fix-my-car/privacy.html
 **Alla funktioner är tillgängliga utan särskild åtkomst** (All functionality is available without special access). Appen har ingen inloggning.
 
 ## Annonser (Ads)
-**Nej, appen innehåller inga annonser** (No, my app does not contain ads).
+**Ja, appen innehåller annonser** (Yes, my app contains ads).
 
 ## Innehållsklassificering (Content rating)
 - E-post: edlund1@live.se
@@ -18,18 +18,39 @@ https://emiliaedlundee-dev.github.io/fix-my-car/privacy.html
 - Hasardspel / spel om pengar (Gambling): **Nej**
 - Kan användare prata med varandra eller dela innehåll (Users can interact or exchange content): **Nej**
 - Delar appen användarens plats (Shares location): **Nej**
-- Kan man köpa saker i appen (Digital purchases): **Nej**
+- Kan man köpa digitala saker i appen (Digital purchases): **Ja** (köpet "Ta bort reklam")
 - Är appen en webbläsare eller sökmotor (Web browser or search engine): **Nej**. YouTube-knappen öppnar YouTube i en egen app.
-- Förväntat resultat: **PEGI 3 / Alla åldrar**
+- Förväntat resultat: **PEGI 3 / Alla åldrar**, med märkningen "Köp i appen".
 
 ## Målgrupp (Target audience)
-Välj **18 år och äldre** (18 and over). Appen handlar om att laga bilar, och då slipper ni Googles extra regler för appar för barn.
+Välj **18 år och äldre** (18 and over). Appen handlar om att laga bilar, och då gäller inte Googles extra regler för reklam i appar för barn.
 Fråga "Kan appen locka barn?" (Appeal to children): **Nej**.
 
+## Annons-id (Advertising ID)
+Använder appen annons-id? **Ja**. Syfte: **Annonser eller marknadsföring** (Advertising or marketing).
+
 ## Datasäkerhet (Data safety)
-- Samlar appen in eller delar någon av de obligatoriska datatyperna? (Does your app collect or share any of the required user data types?) **Nej**
-- Det betyder att butikssidan visar "Ingen data samlas in" och "Ingen data delas".
-- Varför det stämmer: appen har inget konto, ingen reklam, ingen statistik och ingen spårning. Det enda den sparar är vilken bil man valt, och det ligger bara kvar på telefonen.
+Reklamen från Google AdMob samlar in viss data. Därför ska ni svara så här:
+
+1. Samlar appen in eller delar någon av de obligatoriska datatyperna? **Ja**
+2. Krypteras all data under överföring? **Ja**
+3. Kan användare be om att data raderas? **Nej** (vi har ingen egen data om användarna. Google hanterar reklamdatan.)
+4. Kryssa i de här datatyperna:
+
+| Datatyp i Play Console | Insamlad | Delad | Syfte (kryssa i alla tre) | Valfri? |
+| --- | --- | --- | --- | --- |
+| Plats → **Ungefärlig plats** (Approximate location) | Ja | Ja | Annonser, Analys, Bedrägeriförebyggande | Nej, krävs |
+| Appaktivitet → **Appinteraktioner** (App interactions) | Ja | Ja | Annonser, Analys, Bedrägeriförebyggande | Nej, krävs |
+| Appinfo och prestanda → **Kraschloggar** och **Diagnostik** | Ja | Ja | Annonser, Analys, Bedrägeriförebyggande | Nej, krävs |
+| Enhets-id eller andra id → **Enhets-id eller andra id** (Device or other IDs) | Ja | Ja | Annonser, Analys, Bedrägeriförebyggande | Nej, krävs |
+
+Syftena heter på engelska *Advertising or marketing*, *Analytics* och *Fraud prevention, security, and compliance*. Behandlas datan tillfälligt (Ephemeral)? **Nej**.
+
+Allt annat (namn, mejl, kontakter, bilder, hälsa och så vidare): **samlas inte in**.
+
+Köpet "Ta bort reklam" sköts helt av Google Play, så det behöver inte fyllas i som insamlad data.
+
+Källa: Googles egen lista för AdMob, https://developers.google.com/admob/android/privacy/play-data-disclosure
 
 ## Nyhetsapp (News app): **Nej**
 ## Covid-19-app: **Nej**
@@ -38,9 +59,16 @@ Fråga "Kan appen locka barn?" (Appeal to children): **Nej**.
 ## Hälsa (Health): **Appen har inga hälsofunktioner**
 
 ## Pris (Monetize → App pricing)
-- **Betald app, 12 kr** (SEK 12.00). Play Console räknar själv fram priser i andra länder, men ni kan ändra dem.
-- Sätt priset **innan** ni laddar upp första versionen till något test. En app som en gång varit gratis kan aldrig bli betald.
-- Kräver en betalningsprofil (Payments profile), se guiden.
+**Gratis** (Free).
+
+## Produkt i appen (Monetize → Products → In-app products)
+| Fält | Värde |
+| --- | --- |
+| Produkt-id (Product ID) | `remove_ads` (exakt så, kan inte ändras sen) |
+| Namn | Ta bort reklam |
+| Beskrivning | Tar bort reklamen i appen för alltid. |
+| Pris | 19 kr (SEK 19.00) |
+| Typ | Engångsköp (One-time product), inte prenumeration |
 
 ## Butiksinställningar (Store settings)
 - Apptyp: **App**

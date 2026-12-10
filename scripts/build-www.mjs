@@ -28,5 +28,9 @@ for (const f of readdirSync(OUT)) {
 }
 rmSync(`${OUT}/sw.js`, { force: true });
 
+// Ads and the "Remove ads" purchase (native.js) are only for the Android app.
+const idx = `${OUT}/index.html`;
+writeFileSync(idx, readFileSync(idx, "utf8").replace("</body>", '<script src="native.js"></script>\n</body>'));
+
 if (!existsSync(`${OUT}/index.html`)) throw new Error("index.html missing");
 console.log("www/ ready:", readdirSync(OUT).join(", "));
