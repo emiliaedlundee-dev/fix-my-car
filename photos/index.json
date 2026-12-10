@@ -17,19 +17,13 @@
 "l": "CC BY 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2022_Audi_A3_S_Line_35TFSI_-_1498cc_1.5_(150PS)_Petrol_-_Grey_-_04-2024,_Front.jpg"
 },
-"Audi|A4": {
-"a": "Acgskup",
-"f": "photos/audi-a4.jpg",
-"l": "CC BY 4.0",
-"q": "Audi A4 B9 Avant front",
-"u": "https://commons.wikimedia.org/wiki/File:2023_Audi_A4_B9_Avant_Allroad_-_front_buttons.jpg"
-},
 "Audi|A4 Allroad": {
 "a": "Alexander Migl",
 "f": "photos/audi-a4-allroad.jpg",
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Audi_A4_Allroad_Quattro_B9_FL_1X7A6218.jpg"
 },
+"Audi|A4#tried": "Audi A4 B9 limousine front||a4(?!.*(button|interior|console|cockpit))",
 "Audi|A5": {
 "a": "Throwawayacc222",
 "f": "photos/audi-a5.jpg",
@@ -330,6 +324,13 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Ford_Ka_Sport_%2712-_Front.jpg"
 },
+"Ford|Kuga": {
+"a": "Vauxford",
+"f": "photos/ford-kuga.jpg",
+"l": "CC BY-SA 4.0",
+"q": "Ford Kuga 2020 front||kuga",
+"u": "https://commons.wikimedia.org/wiki/File:2020_Ford_Kuga_Titanium_Plug-In_Hybrid_Front.jpg"
+},
 "Ford|Kuga#tried": "Ford Kuga III front",
 "Ford|Mondeo": {
 "a": "DieselFordMondeo",
@@ -383,11 +384,11 @@
 "u": "https://commons.wikimedia.org/wiki/File:Ford_Tourneo_Custom_(2023)_Autofr%C3%BChling_Ulm_IMG_9354.jpg"
 },
 "Ford|Transit": {
-"a": "MercurySable99",
+"a": "Elise240SX",
 "f": "photos/ford-transit.jpg",
 "l": "CC BY-SA 4.0",
-"q": "Ford Transit 2014 front",
-"u": "https://commons.wikimedia.org/wiki/File:2014_Ford_Transit_Connect_XLT_Wagon_long-wheelbase,_front_left,_08-30-2026.jpg"
+"q": "Ford Transit van 2020 front||transit(?![ _](connect|custom|courier))",
+"u": "https://commons.wikimedia.org/wiki/File:2020_Ford_Transit_350_XLT_Passenger_Van_in_Oxford_White,_Front_Right,_05-21-2022.jpg"
 },
 "Ford|Transit Connect": {
 "a": "Harvey Bold",
@@ -420,11 +421,11 @@
 "u": "https://commons.wikimedia.org/wiki/File:2014_Honda_CR-Z_Sport-T_i-VTEC_1.5_Front.jpg"
 },
 "Honda|Civic": {
-"a": "Cutlass",
+"a": "Anhuicarspotter",
 "f": "photos/honda-civic.jpg",
-"l": "CC0",
-"q": "Honda Civic 2022 front",
-"u": "https://commons.wikimedia.org/wiki/File:1991_Honda_Civic_STD_Hatchback_in_Frost_White,_front_right,_05-15-2022.jpg"
+"l": "CC BY-SA 4.0",
+"q": "Honda Civic 2022 hatchback front||civic",
+"u": "https://commons.wikimedia.org/wiki/File:Honda_Civic_FC_and_Honda_Integra_FE,_front_20221011.jpg"
 },
 "Honda|FR-V": {
 "a": "M 93",
@@ -457,11 +458,11 @@
 "u": "https://commons.wikimedia.org/wiki/File:HONDA_ZR-V_China_(4).jpg"
 },
 "Honda|e": {
-"a": "Cedric Ramirez from Gibraltar, Gibraltar",
+"a": "Tokumeigakarinoaoshima",
 "f": "photos/honda-e.jpg",
-"l": "CC BY-SA 2.0",
-"q": "Honda e electric car front",
-"u": "https://commons.wikimedia.org/wiki/File:Geneva_Motor_Show_2011_-_Honda_CRZ_%2B_Mugen_Front_(5547503342).jpg"
+"l": "CC BY-SA 4.0",
+"q": "Honda e 2020 front||honda[ _]e[ _(]",
+"u": "https://commons.wikimedia.org/wiki/File:Honda_e_Advance_(ZAA-ZC7)_front.jpg"
 },
 "Hyundai|Bayon": {
 "a": "Vauxford",
