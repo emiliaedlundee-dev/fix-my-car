@@ -6,10 +6,10 @@ Kopiera texterna rakt in i Play Console (Butiksnärvaro → Huvudbutiksinformati
 Fix My Car – Laga bilen själv
 
 ## Kort beskrivning (max 80 tecken)
-Laga bilen själv med enkla steg-för-steg-guider och videor för just din bil.
+Laga bilen själv med enkla steg-för-steg-guider och videor. Gratis att använda!
 
 ## Fullständig beskrivning (max 4000 tecken)
-Spara pengar och lär dig laga din egen bil – enkelt och smidigt!
+Spara pengar och lär dig laga din egen bil – enkelt, smidigt och gratis!
 
 Fix My Car guidar dig steg för steg genom vanliga reparationer, från att byta torkarblad och glödlampor till bromsbelägg, batteri och mycket mer. Du behöver inga förkunskaper: varje jobb är förklarat så att även nybörjare hänger med.
 
@@ -28,7 +28,11 @@ DET HÄR FÅR DU
 • En knapp som öppnar YouTube-videor för exakt din bilmodell
 • Svenska och engelska
 • Guiderna fungerar utan internet (videorna behöver internet)
-• Ingen reklam, inget konto och ingen spårning. Du betalar en gång och får alla framtida uppdateringar
+• Gratis att ladda ner och använda, inget konto behövs
+• Ta bort reklamen för alltid med ett engångsköp på 19 kr
+
+GRATIS MED REKLAM – ELLER REKLAMFRITT FÖR 19 KR
+Appen är gratis och visar en liten reklamruta längst ner. Gillar du appen kan du ta bort reklamen för alltid med ett engångsköp på 19 kr. Köpet följer med ditt Google-konto, även om du byter telefon.
 
 SAKNAR DU NÅGOT?
 Finns inte din bil, en del eller ett jobb i appen än? Mejla gärna dina idéer till edlund1@live.se så försöker vi lägga till det!

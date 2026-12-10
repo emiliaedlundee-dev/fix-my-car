@@ -6,10 +6,10 @@ Copy these straight into Play Console (Grow → Store presence → Main store li
 Fix My Car – DIY Car Repair
 
 ## Short description (max 80 characters)
-Fix your own car with easy step-by-step guides and videos for your exact model.
+Fix your own car with easy step-by-step guides and videos. Free to use!
 
 ## Full description (max 4000 characters)
-Save money and learn to fix your own car – quick and easy!
+Save money and learn to fix your own car – quick, easy and free!
 
 Fix My Car walks you through common repairs step by step, from changing wiper blades and bulbs to brake pads, the battery and much more. No experience needed: every job is explained so that even complete beginners can follow along.
 
@@ -28,7 +28,11 @@ WHAT YOU GET
 • One tap opens YouTube videos for your exact car model
 • English and Swedish
 • Guides work offline (videos need internet)
-• No ads, no account and no tracking. Pay once and get every future update
+• Free to download and use, no account needed
+• Remove the ads for good with a one-time purchase
+
+FREE WITH ADS – OR AD-FREE WITH ONE SMALL PURCHASE
+The app is free and shows a small ad at the bottom. If you like it, remove the ads for good with a one-time purchase (19 kr in Sweden). The purchase follows your Google account, even if you change phones.
 
 MISSING SOMETHING?
 Is your car, a part or a repair job not in the app yet? Email your ideas to edlund1@live.se and we will try to add it!
