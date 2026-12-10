@@ -1,0 +1,15 @@
+{
+  "name": "fix-my-car",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fix My Car - Android app (Capacitor) around the web app in this folder",
+  "scripts": {
+    "build:www": "node scripts/build-www.mjs",
+    "sync": "node scripts/build-www.mjs && npx cap sync android"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/core": "^9.1.1"
+  }
+}
