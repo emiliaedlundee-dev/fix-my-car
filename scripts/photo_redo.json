@@ -27,5 +27,14 @@
 "Volvo|V90": "Volvo V90 2016 front",
 "Opel|Astra": "Opel Astra K front",
 "Toyota|Prius+": "Toyota Prius+ front",
-"Honda|e:Ny1": "Honda e:Ny1"
+"Honda|e:Ny1": "Honda e:Ny1",
+"Audi|80": "Audi 80 B4 sedan front||audi[ _]80",
+"Audi|Q8 e-tron": "Audi Q8 e-tron front||q8[ _]e-tron",
+"Honda|Stream": "Honda Stream front||stream",
+"Hyundai|Accent": "Hyundai Accent front||accent",
+"Kia|Cerato": "Kia Cerato sedan front||cerato",
+"Mercedes-Benz|X-Class": "Mercedes-Benz X-Class pickup front||x[ _-]?(class|klasse)",
+"Renault|Safrane": "Renault Safrane front||safrane",
+"Renault|Symbioz": "Renault Symbioz 2024 front||symbioz",
+"Renault|Wind": "Renault Wind roadster||wind"
 }
