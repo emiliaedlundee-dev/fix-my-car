@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/fetch_photos.py", "scripts/photo_redo.json", ".github/workflows/photos.yml"]
+    paths: ["scripts/fetch_photos.py", "data.js", "scripts/photo_redo.json", ".github/workflows/photos.yml"]
 
 permissions:
   contents: write
