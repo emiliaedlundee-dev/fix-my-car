@@ -20,7 +20,7 @@ SÅ FUNKAR DET
 
 DET HÄR FÅR DU
 • 141 reparationer i 14 områden: bromsar, batteri och el, lampor, torkare, vätskor, motor, kylning, värme och AC, fjädring, koppling, bränsle, avgas, hjul och kaross
-• 16 bilmärken och över 300 modeller, bland annat Volvo, Volkswagen, Toyota, Ford, BMW, Audi, Kia och Skoda
+• 29 bilmärken och över 600 modeller, bland annat Volvo, Volkswagen, Toyota, Ford, BMW, Tesla, Chevrolet och Jeep
 • Tydliga steg-för-steg-guider med tips för nybörjare
 • Skisser som visar exakt var delen sitter och hur den ser ut
 • Svårighetsgrad, ungefärlig tid och vilka verktyg du behöver

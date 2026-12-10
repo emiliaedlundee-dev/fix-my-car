@@ -2,7 +2,7 @@
 
 A do-it-yourself car repair guide. Choose your car brand, model, year and engine, tap the part of the car that needs fixing, and follow a numbered step-by-step guide or open how-to videos on YouTube.
 
-- 16 car brands and 318 models
+- 29 car brands and 647 models
 - English and Swedish
 - 141 repair jobs in 14 areas, from wiper blades to clutches
 - Difficulty, time, tools, safety warnings and steps for every job

@@ -60,12 +60,12 @@ const yt=p=>"https://www.youtube.com/results?search_query="+encodeURIComponent(c
 let PHOTOS={};
 fetch("photos/index.json").then(r=>r.ok?r.json():{}).then(d=>{PHOTOS={};for(const k in d||{})if(d[k]&&d[k].f)PHOTOS[k]=d[k];show()}).catch(()=>{});
 const photo=(b,m)=>PHOTOS[b+"|"+m];
-const BPIC={Toyota:"Corolla",Volkswagen:"Golf",Volvo:"XC60",Ford:"Focus",Honda:"Civic",BMW:"3 Series","Mercedes-Benz":"C-Class",Audi:"A4",Kia:"Sportage",Hyundai:"Tucson",Nissan:"Qashqai",Skoda:"Octavia",Peugeot:"208",Renault:"Clio",Mazda:"CX-5",Opel:"Astra"};
+const BPIC={Toyota:"Corolla",Volkswagen:"Golf",Volvo:"XC60",Ford:"Focus",Honda:"Civic",BMW:"3 Series","Mercedes-Benz":"C-Class",Audi:"A4",Kia:"Sportage",Hyundai:"Tucson",Nissan:"Qashqai",Skoda:"Octavia",Peugeot:"208",Renault:"Clio",Mazda:"CX-5",Opel:"Astra",Tesla:"Model 3",Chevrolet:"Camaro",Jeep:"Wrangler",Dodge:"Challenger",Chrysler:"300C",Cadillac:"Escalade",Lancia:"Ypsilon",RAM:"1500",GMC:"Sierra",Lincoln:"Navigator",Buick:"Enclave",Pontiac:"Firebird",Hummer:"H2"};
 const brandPic=b=>photo(b,BPIC[b])||MODELS[b].split(",").map(m=>photo(b,m)).find(Boolean);
 
 /* ---------- car drawing ---------- */
 const shade=(h,a)=>{const n=parseInt(h.slice(1),16);const f=v=>Math.max(0,Math.min(255,Math.round(a<0?v*(1+a):v+(255-v)*a)));return "#"+[n>>16,n>>8&255,n&255].map(v=>f(v).toString(16).padStart(2,"0")).join("")};
-const typeOf=m=>TYPE[m]||"h";
+const typeOf=(m,b=st.brand)=>TYPE[b+"|"+m]||TYPE[m]||"h";
 let gid=0;
 function carSVG(type,col,hot){
  const B=BODY[type],id="g"+(++gid);
@@ -131,7 +131,7 @@ function vHome(){
  <div class="brands">${BRANDS.map(b=>`<button class="brand${brandPic(b)?" hasimg":""}" data-brand="${esc(b)}" style="--bc:${PAINT[b]}">${brandPic(b)?`<span class="bimg"><img src="${esc(brandPic(b).f)}" alt="" loading="lazy" decoding="async"></span>`:`<span class="bdot"></span>`}<b>${esc(b)}</b><small>${MODELS[b].split(",").length} ${T("models")}</small></button>`).join("")}</div>
  <div class="risk">${T("risk")}</div>
  <h2 class="h2">${T("beforeH")}</h2><ul class="before">${T("beforeL").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
- <p class="disc">${T("disc")}</p>${footLinks()}<p class="ver">Version 17</p></div>`;
+ <p class="disc">${T("disc")}</p>${footLinks()}<p class="ver">Version 18</p></div>`;
 }
 function vModels(){
  const list=MODELS[st.brand].split(",");

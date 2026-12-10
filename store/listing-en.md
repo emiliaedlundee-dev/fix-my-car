@@ -20,7 +20,7 @@ HOW IT WORKS
 
 WHAT YOU GET
 • 141 repair jobs in 14 areas: brakes, battery and electrics, lights, wipers, fluids, engine, cooling, heating and AC, suspension, clutch, fuel, exhaust, wheels and body
-• 16 car brands and over 300 models, including Volvo, Volkswagen, Toyota, Ford, BMW, Audi, Kia and Skoda
+• 29 car brands and over 600 models, including Volvo, Volkswagen, Toyota, Ford, BMW, Tesla, Chevrolet and Jeep
 • Clear step-by-step guides with beginner tips
 • Sketches that show exactly where the part is and what it looks like
 • Difficulty, estimated time and the tools you need
