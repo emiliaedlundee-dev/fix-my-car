@@ -113,6 +113,30 @@ h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margi
 .area small{color:var(--mut)}
 .diagram{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:8px}
 .diagram svg{width:100%;height:auto;display:block}
+.sk{width:100%;height:auto;display:block;background:#f7f9fc;border-radius:12px}
+.sk g{fill:#f4f6fa;stroke:#7a869c;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.sk .bg{fill:#e8edf5;stroke:#a7b1c3}
+.sk .bg2{fill:#dce3ee;stroke:#a7b1c3}
+.sk .glass{fill:#d4e5f6}
+.sk .thin{fill:none;stroke-width:1.3}
+.sk .hose{fill:none;stroke-width:5}
+.sk .pipe{fill:none;stroke-width:9}
+.sk .dash{fill:none;stroke-dasharray:7 6}
+.sk .dash2{fill:none;stroke-dasharray:5 4}
+.sk g.hl{fill:#ffc93c;stroke:#1a1d22;stroke-width:2.5;filter:drop-shadow(0 0 5px rgba(255,180,0,.9))}
+.sk g.hl .hose,.sk g.hl .pipe{stroke:#f0a800}
+.sk g.hl .thin{stroke:#1a1d22;fill:none}
+.sk g.hl .glass{fill:#ffe48f}
+.sk g.hl .dash,.sk g.hl .dash2{fill:rgba(255,201,60,.35);stroke:#1a1d22;stroke-width:2.5}
+.sk.pk g.hl{filter:none}
+.sk .hl2{fill:#fff6d6}
+.sk .tx{fill:#1a1d22;stroke:none;font:700 11px sans-serif;text-anchor:middle}
+.sk .tx.big{font-size:18px}
+.skw{margin:8px 0 4px}.skcap{font-size:.88em;color:var(--mut);margin:4px 0 0}
+.lk{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:center}.lk p{margin:0}
+@media(max-width:420px){.lk{grid-template-columns:1fr}.lkp{max-width:220px}}
+.muted.small{font-size:.82em;margin-top:12px}
+@media (prefers-reduced-motion:no-preference){.sk:not(.pk) g.hl{animation:hlp 1.6s ease-in-out infinite}@keyframes hlp{50%{filter:drop-shadow(0 0 10px rgba(255,170,0,1))}}}
 .where h4{margin:14px 0 4px;font-size:1rem}
 .where .diagram{box-shadow:none;background:color-mix(in srgb,var(--blue) 6%,transparent);margin:6px 0}
 .spot .d{fill:#ffc93c;stroke:#1a1d22;stroke-width:4}.spot .c{fill:#1a1d22}.spot .ring{fill:none;stroke:#ffc93c;stroke-width:5}
@@ -173,10 +197,11 @@ h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margi
  <button class="bbtn" id="bhome" aria-label="Home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
 </header>
 <main id="view" class="view"><noscript>Fix My Car needs JavaScript to run.</noscript></main>
-<script src="data.js?v=14"></script>
-<script src="where.js?v=14"></script>
-<script src="detail.js?v=14"></script>
-<script src="app.js?v=14"></script>
+<script src="data.js?v=15"></script>
+<script src="where.js?v=15"></script>
+<script src="detail.js?v=15"></script>
+<script src="sketch.js?v=15"></script>
+<script src="app.js?v=15"></script>
 <script>
 if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 </script>

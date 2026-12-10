@@ -129,7 +129,7 @@ function vHome(){
  <div class="brands">${BRANDS.map(b=>`<button class="brand" data-brand="${esc(b)}" style="--bc:${PAINT[b]}"><span class="bdot"></span><b>${esc(b)}</b><small>${MODELS[b].split(",").length} ${T("models")}</small></button>`).join("")}</div>
  <div class="risk">${T("risk")}</div>
  <h2 class="h2">${T("beforeH")}</h2><ul class="before">${T("beforeL").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
- <p class="disc">${T("disc")}</p>${footLinks()}<p class="ver">Version 14</p></div>`;
+ <p class="disc">${T("disc")}</p>${footLinks()}<p class="ver">Version 15</p></div>`;
 }
 function vModels(){
  const list=MODELS[st.brand].split(",");
@@ -174,7 +174,10 @@ function whereSVG(k){
 }
 function whereBlock(p){
  const w=WHERE[p.en.n];if(!w)return "";const s=SPOTS[w[0]];const sv=LANG==="sv";
- return `<div class="card where"><h3>${T("whereH")}</h3><div class="diagram">${whereSVG(w[0])}</div><p class="pill">${ic("pin")}${esc(sv?s[3]:s[2])}</p><h4>${T("looks")}</h4><p>${esc(sv?w[2]:w[1])}</p></div>`;
+ const k=typeof SKJ!=="undefined"&&SKJ[p.en.n];
+ const pic=k?`<div class="skw">${sceneSVG(k[0],k[1],p.n)}</div><p class="skcap">${esc(sv?SC[k[0]].lab[1]:SC[k[0]].lab[0])} ${sv?"Delen är markerad med gult.":"The part is marked in yellow."}</p>`:`<div class="diagram">${whereSVG(w[0])}</div>`;
+ const part=k&&PK[k[2]]?`<div class="lk"><div class="lkp">${partSVG(k[2],p.n)}</div><p>${esc(sv?w[2]:w[1])}</p></div>`:`<p>${esc(sv?w[2]:w[1])}</p>`;
+ return `<div class="card where"><h3>${T("whereH")}</h3><p class="pill">${ic("pin")}${esc(sv?s[3]:s[2])}</p>${pic}<h4>${T("looks")}</h4>${part}<p class="muted small">${sv?"Förenklade skisser. Din bil kan se annorlunda ut, så jämför alltid med videon för just din modell.":"Simplified sketches. Your car may look different, so always compare with a video for your exact model."}</p></div>`;
 }
 function toolsBlock(p){
  const sv=LANG==="sv",txt=(p.en.tools+" "+p.sv.tools).toLowerCase();
