@@ -580,13 +580,7 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2019_Chevrolet_Blazer_RS_3.6L,_front_8.18.19.jpg"
 },
-"Chevrolet|Bolt": {
-"a": "4300streetcar",
-"f": "photos/chevrolet-bolt.jpg",
-"l": "CC BY 4.0",
-"q": "Chevrolet Bolt EV front||bolt",
-"u": "https://commons.wikimedia.org/wiki/File:2020_Chevrolet_Bolt_EV_front_disc_brake_1.jpg"
-},
+"Chevrolet|Bolt#tried": "2017 Chevrolet Bolt EV LT||(chevrolet|chevy)[ _]bolt(?!.*(brake|rotor|wheel|interior|dash))",
 "Chevrolet|Camaro": {
 "a": "Kevauto",
 "f": "photos/chevrolet-camaro.jpg",
