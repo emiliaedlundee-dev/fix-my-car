@@ -15,6 +15,12 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif}
 header{background:#1f5fd1;color:#fff;padding:20px max(5vw,16px)}
+.langs{float:right;display:flex;gap:4px;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}
+.langs button{min-height:40px;padding:6px 14px;border:0;border-radius:999px;background:transparent;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
+.langs button[aria-pressed=true]{background:#fff;color:#133f91}
+[data-l]{display:none}
+html[lang=en] [data-l=en],html[lang=sv] [data-l=sv]{display:block}
+footer [data-l]{display:none}html[lang=en] footer [data-l=en],html[lang=sv] footer [data-l=sv]{display:inline}
 header a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:12px;font:700 26px/1 "Barlow Condensed",Barlow,sans-serif}
 header img{width:44px;height:44px;border-radius:22%}
 main{max-width:720px;margin:0 auto;padding:28px max(5vw,16px) 48px}
@@ -27,13 +33,14 @@ a{color:var(--blue)}
 ul{padding-left:22px} li{margin-bottom:6px}
 footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);text-align:center;font-size:15px;color:var(--mut)}
 footer a{margin:0 8px}
+.back [data-l]{display:none}html[lang=en] .back [data-l=en],html[lang=sv] .back [data-l=sv]{display:inline}
 .back{display:inline-block;margin-top:28px;padding:12px 20px;border-radius:10px;background:#1f5fd1;color:#fff;text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
-<header><a href="./"><img src="icon-192.png?v=11" alt="">Fix My Car</a></header>
+<header><a href="./"><img src="icon-192.png?v=11" alt="">Fix My Car</a><span class="langs"><button data-lang="sv">Svenska</button><button data-lang="en">English</button></span></header>
 <main>
-<h1>About Fix My Car</h1>
+<div data-l="en"><h1>About Fix My Car</h1>
 <p class="upd">Free step-by-step help for fixing your own car.</p>
 <p>Fix My Car helps everyday people learn to do simple repairs and maintenance on their own car, so they don't always have to go to a workshop for small jobs like changing a bulb, wiper blades or a battery.</p>
 <h2>How it works</h2>
@@ -57,8 +64,40 @@ footer a{margin:0 8px}
 <p>The app is free, has no adverts and no sign-in, and does not collect personal information. See our <a href="privacy.html">privacy policy</a>.</p>
 <h2>Contact</h2>
 <p class="box">Contact email: <strong>coming soon</strong>. Until then, please contact us through the app's GitHub page: <a href="https://github.com/emiliaedlundee-dev/fix-my-car">github.com/emiliaedlundee-dev/fix-my-car</a>.</p>
-<a class="back" href="./">Back to the app</a>
+</div>
+<div data-l="sv"><h1>Om Fix My Car</h1>
+<p class="upd">Gratis steg-för-steg-hjälp för att laga din egen bil.</p>
+<p>Fix My Car hjälper vanliga människor att lära sig göra enkla reparationer och underhåll på sin egen bil, så att de inte alltid behöver åka till en verkstad för små jobb som att byta en lampa, torkarblad eller ett batteri.</p>
+<h2>Så fungerar det</h2>
+<ul>
+<li>Välj bilmärke, modell, årsmodell och motor.</li>
+<li>Tryck på den del av bilen som behöver lagas, eller sök efter en del.</li>
+<li>Läs vad jobbet innebär: svårighet, tid, verktyg och säkerhetsvarningar.</li>
+<li>Följ den numrerade steg-för-steg-guiden.</li>
+<li>Öppna instruktionsvideor på YouTube för exakt din bil.</li>
+</ul>
+<h2>Det här finns i appen</h2>
+<ul>
+<li>16 bilmärken och deras vanligaste modeller</li>
+<li>141 reparationsjobb inom 14 områden, från torkarblad till kopplingar</li>
+<li>Jobb märkta <strong>Verkstad</strong>, som vi rekommenderar att du lämnar till ett proffs</li>
+<li>Fungerar utan internet när den väl har öppnats, och kan läggas till på mobilens hemskärm</li>
+<li>Finns på svenska och engelska</li>
+</ul>
+<h2>Säkerheten först</h2>
+<p>Alla reparationer görs på egen risk. Om du är osäker eller ovan vid bilar, lämna bilen till en verkstad. Läs våra <a href="terms.html">villkor och ansvarsfriskrivning</a> innan du börjar.</p>
+<h2>Gratis och privat</h2>
+<p>Appen är gratis, har ingen reklam och ingen inloggning, och samlar inte in några personuppgifter. Läs vår <a href="privacy.html">integritetspolicy</a>.</p>
+<h2>Kontakt</h2>
+<p class="box">Kontaktmejl: <strong>kommer snart</strong>. Fram till dess, kontakta oss via appens GitHub-sida: <a href="https://github.com/emiliaedlundee-dev/fix-my-car">github.com/emiliaedlundee-dev/fix-my-car</a>.</p>
+</div>
+<a class="back" href="./"><span data-l="en">Back to the app</span><span data-l="sv">Tillbaka till appen</span></a>
 </main>
-<footer><a href="about.html">About</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and disclaimer</a></footer>
+<footer><a href="about.html"><span data-l="en">About</span><span data-l="sv">Om appen</span></a><a href="privacy.html"><span data-l="en">Privacy policy</span><span data-l="sv">Integritetspolicy</span></a><a href="terms.html"><span data-l="en">Terms and disclaimer</span><span data-l="sv">Villkor och ansvarsfriskrivning</span></a></footer>
+<script>
+{const set=l=>{document.documentElement.lang=l;document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));try{localStorage.setItem("fixcar.lang",l)}catch(e){}};
+let l="en";try{l=localStorage.getItem("fixcar.lang")||((navigator.language||"").toLowerCase().startsWith("sv")?"sv":"en")}catch(e){}
+set(l);document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>set(b.dataset.lang)));}
+</script>
 </body>
 </html>

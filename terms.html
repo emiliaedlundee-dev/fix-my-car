@@ -15,6 +15,12 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif}
 header{background:#1f5fd1;color:#fff;padding:20px max(5vw,16px)}
+.langs{float:right;display:flex;gap:4px;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}
+.langs button{min-height:40px;padding:6px 14px;border:0;border-radius:999px;background:transparent;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
+.langs button[aria-pressed=true]{background:#fff;color:#133f91}
+[data-l]{display:none}
+html[lang=en] [data-l=en],html[lang=sv] [data-l=sv]{display:block}
+footer [data-l]{display:none}html[lang=en] footer [data-l=en],html[lang=sv] footer [data-l=sv]{display:inline}
 header a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:12px;font:700 26px/1 "Barlow Condensed",Barlow,sans-serif}
 header img{width:44px;height:44px;border-radius:22%}
 main{max-width:720px;margin:0 auto;padding:28px max(5vw,16px) 48px}
@@ -27,13 +33,14 @@ a{color:var(--blue)}
 ul{padding-left:22px} li{margin-bottom:6px}
 footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);text-align:center;font-size:15px;color:var(--mut)}
 footer a{margin:0 8px}
+.back [data-l]{display:none}html[lang=en] .back [data-l=en],html[lang=sv] .back [data-l=sv]{display:inline}
 .back{display:inline-block;margin-top:28px;padding:12px 20px;border-radius:10px;background:#1f5fd1;color:#fff;text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
-<header><a href="./"><img src="icon-192.png?v=11" alt="">Fix My Car</a></header>
+<header><a href="./"><img src="icon-192.png?v=11" alt="">Fix My Car</a><span class="langs"><button data-lang="sv">Svenska</button><button data-lang="en">English</button></span></header>
 <main>
-<h1>Terms and disclaimer</h1>
+<div data-l="en"><h1>Terms and disclaimer</h1>
 <p class="upd">Last updated: 10 December 2026</p>
 <div class="box"><strong>All repairs are done at your own risk.</strong> If you are unsure, inexperienced or new to cars, always take your car to a workshop or qualified mechanic.</div>
 <h2>General guidance only</h2>
@@ -59,8 +66,41 @@ footer a{margin:0 8px}
 <p>We may update these terms. The date at the top shows the latest version.</p>
 <h2>Contact</h2>
 <p class="box">Contact email: <strong>coming soon</strong>. Until then, please contact us through the app's GitHub page: <a href="https://github.com/emiliaedlundee-dev/fix-my-car">github.com/emiliaedlundee-dev/fix-my-car</a>.</p>
-<a class="back" href="./">Back to the app</a>
+</div>
+<div data-l="sv"><h1>Villkor och ansvarsfriskrivning</h1>
+<p class="upd">Senast uppdaterad: 10 december 2026</p>
+<div class="box"><strong>Alla reparationer görs på egen risk.</strong> Om du är osäker, oerfaren eller ovan vid bilar, lämna alltid bilen till en verkstad eller en kvalificerad mekaniker.</div>
+<h2>Endast allmän vägledning</h2>
+<p>All information i Fix My Car, inklusive steg-för-steg-guider, svårighetsgrader, tider, verktygslistor och tips, är allmän vägledning för många bilar. Den är inte skriven för just din bil och kanske inte stämmer med den. Appen kan inte se din bil och kan inte bedöma dess skick.</p>
+<h2>Videor</h2>
+<p>Videorna som appen länkar till är gjorda av andra personer, inte av Fix My Car. Vi granskar dem inte och kan inte garantera att de är korrekta, säkra eller passar din bil.</p>
+<h2>Kontrollera innan du börjar</h2>
+<p>Innan du börjar ett arbete är det ditt ansvar att kontrollera att guiden, videon och delarna stämmer med din bils exakta märke, modell, årsmodell och motor. Följ alltid bilens instruktionsbok och tillverkarens anvisningar där de skiljer sig från den här appen.</p>
+<h2>Inget ansvar</h2>
+<p>Vi kan inte garantera att informationen i appen är korrekt eller fullständig, och vi tar inget ansvar för fel, personskador, skador på din bil eller annan egendom, eller kostnader som kan uppstå när du använder appen eller videorna den länkar till.</p>
+<h2>Säkerhet</h2>
+<ul>
+<li>Parkera på plan mark med handbromsen åtdragen och motorn avstängd och sval.</li>
+<li>Gå aldrig under en bil som bara står på domkraften. Använd pallbockar.</li>
+<li>Bromsar, styrning, hjulupphängning och däck är livsviktiga. Låt en verkstad kontrollera ditt arbete om du är osäker.</li>
+<li>Rör aldrig krockkuddar, bältessträckare eller högspänningsdelar på el- och hybridbilar (ofta orange kablar).</li>
+<li>Använd handskar och skyddsglasögon, och lämna gammal olja, kylarvätska och batterier till återvinning.</li>
+<li>Jobb märkta <strong>Verkstad</strong> ska göras av ett proffs.</li>
+</ul>
+<h2>Garanti och lagar</h2>
+<p>Att laga bilen själv kan påverka bilens garanti. Vissa arbeten, som att hantera AC-gas, får i Sverige bara utföras av certifierade verkstäder. Kontrollera reglerna där du bor.</p>
+<h2>Ändringar</h2>
+<p>Vi kan uppdatera villkoren. Datumet högst upp visar den senaste versionen.</p>
+<h2>Kontakt</h2>
+<p class="box">Kontaktmejl: <strong>kommer snart</strong>. Fram till dess, kontakta oss via appens GitHub-sida: <a href="https://github.com/emiliaedlundee-dev/fix-my-car">github.com/emiliaedlundee-dev/fix-my-car</a>.</p>
+</div>
+<a class="back" href="./"><span data-l="en">Back to the app</span><span data-l="sv">Tillbaka till appen</span></a>
 </main>
-<footer><a href="about.html">About</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and disclaimer</a></footer>
+<footer><a href="about.html"><span data-l="en">About</span><span data-l="sv">Om appen</span></a><a href="privacy.html"><span data-l="en">Privacy policy</span><span data-l="sv">Integritetspolicy</span></a><a href="terms.html"><span data-l="en">Terms and disclaimer</span><span data-l="sv">Villkor och ansvarsfriskrivning</span></a></footer>
+<script>
+{const set=l=>{document.documentElement.lang=l;document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));try{localStorage.setItem("fixcar.lang",l)}catch(e){}};
+let l="en";try{l=localStorage.getItem("fixcar.lang")||((navigator.language||"").toLowerCase().startsWith("sv")?"sv":"en")}catch(e){}
+set(l);document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>set(b.dataset.lang)));}
+</script>
 </body>
 </html>

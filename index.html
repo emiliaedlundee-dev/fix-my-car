@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fix My Car</title>
-<meta name="claude:search" content="A do-it-yourself car repair guide app. Pick a car brand, model and year, tap a part of the car or a category such as brakes, battery, lights, wipers, filters, suspension, exhaust, cooling or clutch, search over 140 jobs, and open a part card with difficulty, time, tools, safety tips, numbered step-by-step instructions and a link to how-to videos on YouTube. Styled like a workshop service manual with a side-view car drawing in a blue-themed layout that changes shape and colour to match the chosen model, such as hatchback, estate, SUV or van.">
+<meta name="claude:search" content="A do-it-yourself car repair guide app. Pick a car brand, model and year, tap a part of the car or a category such as brakes, battery, lights, wipers, filters, suspension, exhaust, cooling or clutch, search over 140 jobs, and open a part card with difficulty, time, tools, safety tips, numbered step-by-step instructions and a link to how-to videos on YouTube. Available in English and Swedish (svenska). Styled like a workshop service manual with a side-view car drawing in a blue-themed layout that changes shape and colour to match the chosen model, such as hatchback, estate, SUV or van.">
 <meta name="theme-color" content="#1f5fd1">
 <link rel="manifest" href="manifest.webmanifest?v=11">
 <link rel="icon" href="icon-64.png?v=11">
@@ -25,6 +25,10 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
 h1{font-size:clamp(34px,6vw,52px);text-wrap:balance}
+.langs{float:right;display:flex;gap:4px;background:rgba(255,255,255,.15);border-radius:999px;padding:3px;margin-left:12px}
+.lg{min-height:40px;padding:6px 14px;border:0;border-radius:999px;background:transparent;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
+.lg[aria-pressed=true]{background:#fff;color:#133f91}
+.lg:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .brand{display:flex;align-items:center;gap:14px}
 .brand img{width:clamp(52px,8vw,72px);height:auto;border-radius:22%;box-shadow:0 4px 14px rgba(0,0,0,.25);flex:none}
 h2{font-size:30px}
@@ -113,36 +117,37 @@ header .chip:focus-visible{outline-color:#fff}
 </head>
 <body>
 <header class="band"><div class="wrap">
+  <div class="langs" role="group" aria-label="Language"><button class="lg" data-lang="sv">Svenska</button><button class="lg" data-lang="en">English</button></div>
   <h1 class="brand"><img src="icon-192.png?v=11" alt="" width="64" height="64">Fix my car</h1>
-  <p>Choose your car brand, tap the part that needs fixing, and follow the step-by-step guide or watch a video.</p>
-  <p class="lab" style="margin-top:6px;opacity:.75">Version 11</p>
-  <p class="lab">1. Your car brand</p>
+  <p data-i="sub">Choose your car brand, tap the part that needs fixing, and follow the step-by-step guide or watch a video.</p>
+  <p class="lab" style="margin-top:6px;opacity:.75">Version 12</p>
+  <p class="lab" data-i="lab1">1. Your car brand</p>
   <div class="brands" id="brands" role="group" aria-label="Car brand"></div>
-  <p class="lab">2. Your model and year</p>
+  <p class="lab" data-i="lab2">2. Your model and year</p>
   <div class="model">
-   <label class="f"><span>Model</span><select id="mod"></select></label>
-   <label class="f"><span>Year</span><select id="year"></select></label>
-   <label class="f"><span>Engine or details (optional)</span><input id="model" placeholder="e.g. 1.6 diesel" autocomplete="off"></label>
+   <label class="f"><span data-i="fmod">Model</span><select id="mod"></select></label>
+   <label class="f"><span data-i="fyear">Year</span><select id="year"></select></label>
+   <label class="f"><span data-i="feng">Engine or details (optional)</span><input id="model" placeholder="e.g. 1.6 diesel" data-ph="pheng" autocomplete="off"></label>
   </div>
 </div></header>
 
-<div class="risk band"><div class="wrap"><strong>All repairs are done at your own risk.</strong> This app only gives general guidance and cannot see your car. Always check that a video matches your exact car before you start. If you are unsure or new to cars, take your car to a workshop instead.</div></div>
+<div class="risk band"><div class="wrap" data-i="risk"><strong>All repairs are done at your own risk.</strong> This app only gives general guidance and cannot see your car. Always check that a video matches your exact car before you start. If you are unsure or new to cars, take your car to a workshop instead.</div></div>
 
 <section class="band"><div class="wrap diagram">
   <div class="fig"><svg id="car" viewBox="0 0 800 400" role="img" aria-label="Car diagram with repair areas"></svg></div>
-  <div><p class="cap" id="carcap"></p><div class="paints" id="paints" role="group" aria-label="Paint colour"></div><p class="lab">3. Tap an area of the car</p><ul class="key" id="key"></ul></div>
+  <div><p class="cap" id="carcap"></p><div class="paints" id="paints" role="group" aria-label="Paint colour"></div><p class="lab" data-i="lab3">3. Tap an area of the car</p><ul class="key" id="key"></ul></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
   <div class="tabs" id="tabs" role="tablist"></div>
-  <div class="top"><h2 id="ctitle">Brakes</h2><input class="search" id="q" type="search" placeholder="Search all parts" aria-label="Search all parts"></div>
+  <div class="top"><h2 id="ctitle">Brakes</h2><input class="search" id="q" type="search" placeholder="Search all parts" aria-label="Search all parts" data-ph="phq"></div>
   <div class="grid" id="parts"></div>
-  <p class="note">Difficulty and time are rough guides for a first-timer and vary by model. Jobs marked Workshop are best left to a professional. Videos open on YouTube, searched for your brand and model.</p>
+  <p class="note" data-i="note">Difficulty and time are rough guides for a first-timer and vary by model. Jobs marked Workshop are best left to a professional. Videos open on YouTube, searched for your brand and model.</p>
 </div></section>
 
 <section class="band safety"><div class="wrap">
-  <div><h2>Before you start</h2><p>Most of these jobs are safe for a beginner. A few things matter every time.</p></div>
-  <ul>
+  <div><h2 data-i="bh">Before you start</h2><p data-i="bp">Most of these jobs are safe for a beginner. A few things matter every time.</p></div>
+  <ul data-i="bl">
     <li>Park on flat ground, handbrake on, engine off and cool.</li>
     <li>Never get under a car held up only by a jack. Use axle stands.</li>
     <li>Brakes, steering and tyres keep you alive. If you are unsure after a repair, have a garage check it before you drive.</li>
@@ -150,10 +155,10 @@ header .chip:focus-visible{outline-color:#fff}
     <li>Never touch airbags. They can go off and cause serious injury.</li>
     <li>Electric and hybrid cars have high-voltage parts, often with orange cables. Do not touch them.</li>
   </ul>
-  <p class="disc" style="grid-column:1/-1"><strong>Disclaimer:</strong> All information in this app and in the linked videos is general guidance only, and all work you carry out on your car is done entirely at your own risk. The videos are made by other people, not by this app. We cannot guarantee that the information or videos are correct, complete or suitable for your car, and we accept no responsibility for errors, injury, damage or costs that may result. Before you start any work, it is your responsibility to make sure the video and the parts match your car&#39;s exact brand, model, year and engine. If you are unsure, inexperienced or new to cars, always take your car to a workshop or qualified mechanic.</p>
+  <p class="disc" style="grid-column:1/-1" data-i="disc"><strong>Disclaimer:</strong> All information in this app and in the linked videos is general guidance only, and all work you carry out on your car is done entirely at your own risk. The videos are made by other people, not by this app. We cannot guarantee that the information or videos are correct, complete or suitable for your car, and we accept no responsibility for errors, injury, damage or costs that may result. Before you start any work, it is your responsibility to make sure the video and the parts match your car&#39;s exact brand, model, year and engine. If you are unsure, inexperienced or new to cars, always take your car to a workshop or qualified mechanic.</p>
 </div></section>
 
-<footer class="foot"><a href="about.html">About</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms and disclaimer</a></footer>
+<footer class="foot"><a href="about.html" data-i="fa">About</a><a href="privacy.html" data-i="fp">Privacy policy</a><a href="terms.html" data-i="ft">Terms and disclaimer</a></footer>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle"><div class="panel" id="panel"></div></div>
 
@@ -470,8 +475,344 @@ Object.assign(STEPS,{
 });
 
 PARTS.forEach(p=>p.steps=(STEPS[p.n]||"").split("|").filter(Boolean));
+// Swedish: English job name -> [name, tools, tip, safety]
+const JSV={
+"Brake pads":["Bromsbelägg","Domkraft, pallbockar, hylsnyckelsats, verktyg för bromskolv","Byt på båda hjulen på samma axel så att bilen bromsar jämnt.","Bromsarna är livsviktiga. Provbromsa försiktigt i låg fart innan du kör som vanligt."],
+"Brake discs":["Bromsskivor","Domkraft, pallbockar, hylsnyckelsats, momentnyckel","Nya skivor byts oftast tillsammans med nya belägg.","Bromsarna är livsviktiga. Låt en verkstad kontrollera jobbet om du är osäker."],
+"Brake fluid top-up":["Fylla på bromsvätska","Rätt bromsvätska (se instruktionsboken)","Låg nivå kan betyda slitna belägg eller ett läckage.","Bromsvätska skadar lack och ögon. Torka upp spill direkt."],
+"Brake fluid change (bleeding)":["Byta bromsvätska (lufta bromsarna)","Luftningssats eller en medhjälpare, nyckel, genomskinlig slang, bromsvätska","Börja vid hjulet längst från huvudcylindern om inte din video säger annat.","Luft kvar i systemet gör pedalen mjuk. Kör inte om pedalen känns svampig."],
+"Brake caliper":["Bromsok","Domkraft, pallbockar, hylsnyckelsats, slangklämma, bromsvätska","","Bromsarna måste luftas efteråt. Livsviktigt."],
+"Brake hose":["Bromsslang","Bromsrörsnyckel, slangklämma, bromsvätska","","Bromsarna måste luftas efteråt. Livsviktigt."],
+"Rear drum brake shoes":["Trumbromsbackar bak","Domkraft, pallbockar, tång, fjäderverktyg för trumbromsar","Fotografera fjädrarna innan du plockar isär något.","Bromsdamm kan vara skadligt. Blås inte bort det med luft, torka med bromsrengöring."],
+"Handbrake cable":["Handbromsvajer","Domkraft, pallbockar, hylsnyckelsats","","Klossa hjulen, för handbromsen håller inte bilen medan du jobbar."],
+"Electronic handbrake service mode":["Serviceläge för elektronisk handbroms","Ibland ett diagnosverktyg","Många bilar behöver detta innan bakre belägg kan bytas.",""],
+"ABS sensor":["ABS-givare","Hylsnyckelsats, domkraft, OBD2-läsare för att släcka lampan","ABS-varningslampan pekar ofta på den här givaren.",""],
+"Brake light switch":["Bromsljuskontakt","Ficklampa, ibland tång","Om bromsljusen lyser hela tiden eller aldrig tänds, kontrollera den här kontakten.",""],
+"Car battery":["Bilbatteri","Nycklar (ofta 10 mm), handskar","Fotografera kablarna innan du börjar.","Lossa den svarta minuskabeln (-) först och sätt tillbaka den sist."],
+"Jump-start a flat battery":["Starthjälp vid urladdat batteri","Startkablar och en annan bil, eller en starthjälp (booster)","","Koppla röd till röd, sedan svart till en bar metallpunkt en bit från det urladdade batteriet."],
+"Clean battery terminals":["Rengöra batteripoler","Stålborste, bikarbonat och vatten, handskar","","Använd handskar och skyddsglasögon. Batterisyra fräter."],
+"Fuses":["Säkringar","Säkringsavdragare (sitter ofta i säkringsdosan), reservsäkringar","Använd alltid en säkring med samma siffra (ampere).","Om en ny säkring går direkt igen finns det ett fel. Låt kontrollera det."],
+"Relays":["Reläer","Inga, ibland tång","Att byta plats med ett likadant relä är ett enkelt test.",""],
+"Read fault codes (warning lights)":["Läsa felkoder (varningslampor)","OBD2-läsare (billig på nätet)","Uttaget sitter oftast under instrumentbrädan nära ratten.",""],
+"Key fob battery":["Batteri i bilnyckeln","Liten skruvmejsel eller ett mynt, knappcellsbatteri","Batteritypen står på det gamla batteriet, till exempel CR2032.",""],
+"Alternator":["Generator","Hylsnyckelsats, verktyg för remspännare","En batterilampa som tänds under körning kan betyda trasig generator.","Koppla bort batteriet först."],
+"Starter motor":["Startmotor","Hylsnyckelsats, förlängare, domkraft och pallbockar","Ett klick men ingen start kan betyda startmotorn.","Koppla bort batteriet först."],
+"Horn":["Signalhorn","Hylsnyckelsats, ibland demontering av stötfångare","Kontrollera säkringen först.",""],
+"Car radio":["Bilradio","Plastverktyg för paneler, radionycklar, kabeladapter","",""],
+"Parking sensor":["Parkeringssensor","Plastverktyg för paneler, ibland demontering av stötfångare","",""],
+"Headlight bulb":["Strålkastarlampa","Handskar, ibland en skruvmejsel","Rör inte glaset på en halogenlampa med bara fingrar.","Många nyare bilar har LED- eller xenonljus som inte kan bytas hemma. Xenonlampor har hög spänning."],
+"Brake light and tail light bulb":["Lampa i bromsljus och bakljus","Skruvmejsel","Be någon trycka på bromspedalen så att du kan kontrollera att den fungerar.",""],
+"Indicator bulb":["Blinkerslampa","Skruvmejsel","Snabb blinkning på instrumentet betyder oftast att en lampa är trasig.",""],
+"Reversing light bulb":["Backljuslampa","Skruvmejsel","",""],
+"Fog light bulb":["Dimljuslampa","Skruvmejsel, ibland domkraft för åtkomst","",""],
+"Number plate light":["Nummerskyltsbelysning","Liten skruvmejsel","",""],
+"Third brake light":["Extra bromsljus","Plastverktyg för paneler, skruvmejsel","",""],
+"Mirror indicator":["Blinkers i backspegeln","Plastverktyg för paneler","",""],
+"Daytime running light":["Varselljus","Skruvmejsel, ibland demontering av stötfångare","",""],
+"Whole headlight unit":["Hel strålkastare","Hylsnyckelsats, plastverktyg, ofta demontering av stötfångare","Låt ställa in ljuset efteråt.",""],
+"Cloudy headlight restoration":["Polera matta strålkastare","Polersats för strålkastare, maskeringstejp","Avsluta med UV-skydd, annars gulnar de igen.",""],
+"Headlight aiming":["Justera strålkastarna","Plan vägg, måttband, skruvmejsel","Många verkstäder och besiktningsstationer kan kontrollera detta billigt.",""],
+"Wiper blades":["Torkarblad","Inga","Lyft torkararmen försiktigt och lägg en handduk på rutan ifall den slår tillbaka.",""],
+"Rear wiper blade":["Bakre torkarblad","Inga","",""],
+"Washer fluid":["Spolarvätska","Spolarvätska","På vintern, använd spolarvätska som tål minusgrader.",""],
+"Washer jets":["Spolarmunstycken","Nål eller stift, eller nya munstycken","",""],
+"Washer pump":["Spolarpump","Hylsnyckelsats, ibland demontering av hjulhusinnerskärm","Lyssna efter pumpens surr när du drar i spolarspaken.",""],
+"Wiper arms":["Torkararmar","Hylsnyckelsats, avdragare för torkararm","Markera viloläget på rutan med tejp först.",""],
+"Wiper motor":["Torkarmotor","Hylsnyckelsats, plastverktyg","","Koppla bort batteriet först."],
+"Windscreen chip repair":["Laga stenskott i vindrutan","Reparationssats för vindruta","Laga stenskott tidigt innan de blir sprickor.",""],
+"Windscreen replacement":["Byta vindruta","Specialverktyg","Täcks ofta av bilförsäkringen.","En dåligt monterad vindruta försvagar taket vid en krock."],
+"Check engine oil level":["Kontrollera oljenivån","Hushållspapper","Kontrollera på plan mark med motorn avstängd några minuter.",""],
+"Engine oil and oil filter":["Motorolja och oljefilter","Domkraft och pallbockar eller ramper, oljefilternyckel, uppsamlingskärl, rätt olja","Instruktionsboken anger rätt oljetyp och mängd.","Varm olja bränns. Låt motorn svalna en stund först."],
+"Engine air filter":["Luftfilter","Skruvmejsel, ibland inget","",""],
+"Cabin (pollen) filter":["Kupéfilter (pollenfilter)","Ofta inga, ibland en skruvmejsel","Sitter oftast bakom handskfacket. Notera pilen för luftflödet.",""],
+"Coolant top-up":["Fylla på kylarvätska","Rätt kylarvätska","","Öppna aldrig kylarlocket på en varm motor. Kokhet vätska kan spruta ut."],
+"Power steering fluid":["Servoolja","Rätt olja","Många nyare bilar har elektrisk servo utan olja.",""],
+"Manual gearbox oil":["Olja i manuell växellåda","Domkraft och pallbockar, hylsor eller insexnycklar, oljepump","Lossa alltid påfyllningspluggen före avtappningspluggen.",""],
+"Automatic gearbox oil":["Olja i automatlåda","Lyft, specialverktyg för påfyllning, diagnosverktyg","","Fel nivå eller fel olja kan förstöra en automatlåda."],
+"AdBlue top-up (diesel)":["Fylla på AdBlue (diesel)","AdBlue","Påfyllningen sitter oftast bredvid dieselpåfyllningen och har ett blått lock.","Häll aldrig AdBlue i dieseltanken."],
+"Spark plugs":["Tändstift","Tändstiftshylsa, förlängare, momentnyckel","Byt ett i taget så att kablarna hamnar rätt. Dieselbilar har inga tändstift.",""],
+"Ignition coil":["Tändspole","Hylsnyckelsats","En misständningskod för en cylinder betyder ofta en trasig spole.",""],
+"Glow plugs (diesel)":["Glödstift (diesel)","Djup hylsa, momentnyckel","","De kan gå av om du tar i för hårt. Sluta om något sitter fast."],
+"Drive belt":["Drivrem","Verktyg för remspännare eller en lång nyckel","Fotografera eller rita hur remmen går innan du tar bort den.","Rör aldrig remmen när motorn är igång."],
+"Timing belt":["Kamrem","Låsverktyg för motorn, momentnyckel","Byt vid den ålder eller körsträcka som står i serviceboken.","Ett fel kan förstöra motorn."],
+"Timing chain":["Kamkedja","Låsverktyg för motorn, momentnyckel","Ett rasslande ljud vid kallstart kan vara en sliten kedja.","Ett fel kan förstöra motorn."],
+"Throttle body cleaning":["Rengöra trottelhus","Rengöringsspray för trottelhus, trasa, skruvmejsel","",""],
+"Air flow sensor (MAF)":["Luftmassemätare","Rengöringsspray för luftmassemätare, skruvmejsel","Använd bara rengöring gjord för luftmassemätare och rör aldrig tråden.",""],
+"Oxygen (lambda) sensor":["Lambdasond","Hylsa för lambdasond, rostlösande olja","",""],
+"Crankshaft and camshaft sensors":["Vevaxel- och kamaxelgivare","Hylsnyckelsats","",""],
+"EGR valve":["EGR-ventil","Hylsnyckelsats, packningar, rengöringsmedel","",""],
+"Valve cover gasket":["Ventilkåpspackning","Hylsnyckelsats, momentnyckel, packning","Olja som rinner längs motorns sida kommer ofta härifrån.",""],
+"Engine mount":["Motorkudde","Domkraft, träkloss, hylsnyckelsats","","Stötta motorn ordentligt innan du tar bort en motorkudde."],
+"Fuel injectors":["Bränsleinsprutare","Specialverktyg, nya tätningar","","Bränslet står under högt tryck, särskilt i dieselmotorer."],
+"Turbo":["Turbo","Specialverktyg","",""],
+"Head gasket":["Topplockspackning","Motorverktyg, momentnyckel","Vit rök och kylarvätska som försvinner kan vara tecken.",""],
+"Coolant change":["Byta kylarvätska","Uppsamlingskärl, tratt, rätt kylarvätska","Lufta systemet efteråt som videon visar.","Bara på kall motor. Kylarvätska är giftig för djur och människor."],
+"Radiator cap and expansion tank cap":["Kylarlock och lock till expansionskärl","Inga","Ett slitet lock kan ge överhettning och läckage.","Öppna bara på kall motor."],
+"Expansion tank":["Expansionskärl","Skruvmejsel, slangklämtång, kylarvätska","",""],
+"Radiator hoses":["Kylarslangar","Slangklämtång, uppsamlingskärl, kylarvätska","",""],
+"Thermostat":["Termostat","Hylsnyckelsats, ny packning, kylarvätska","En temperaturmätare som stannar lågt eller går för högt kan bero på termostaten.",""],
+"Radiator":["Kylare","Hylsnyckelsats, slangklämtång, kylarvätska","",""],
+"Radiator fan":["Kylfläkt","Hylsnyckelsats","","Fläkten kan starta av sig själv även när motorn är avstängd. Koppla bort batteriet först."],
+"Coolant temperature sensor":["Temperaturgivare för kylvätska","Hylsa eller nyckel, lite kylarvätska","",""],
+"Water pump":["Vattenpump","Hylsnyckelsats, ofta kamremsverktyg","Byts ofta samtidigt som kamremmen.",""],
+"Heater blower motor":["Fläktmotor för kupévärme","Skruvmejsel, hylsnyckelsats","Sitter oftast under handskfacket.",""],
+"Blower speed resistor":["Fläktmotstånd","Skruvmejsel","Om fläkten bara går på högsta läget är detta den vanligaste orsaken.",""],
+"Bad smell from vents":["Dålig lukt ur ventilerna","Rengöringsspray för AC, nytt kupéfilter","",""],
+"Air con recharge":["Fylla på AC","Verkstadens AC-maskin","","I Sverige får bara certifierade verkstäder hantera köldmedium."],
+"Air con compressor":["AC-kompressor","Verkstadens AC-maskin","",""],
+"Air con condenser":["AC-kondensor","Verkstadens AC-maskin","",""],
+"Heater core":["Värmepaket","Verktyg för att ta bort instrumentbrädan","Söt lukt eller blött golv på passagerarsidan kan vara tecken.",""],
+"Anti-roll bar links":["Krängningshämmarlänkar","Domkraft, pallbockar, nycklar, insexnyckel","Ett klonkande ljud över gupp är ofta en länk.",""],
+"Shock absorbers":["Stötdämpare","Domkraft, pallbockar, hylsnyckelsats","Byt dem parvis på samma axel.",""],
+"Coil springs":["Spiralfjädrar","Fjäderspännare, hylsnyckelsats","","En hoptryckt fjäder har enorm kraft och kan döda. Använd riktiga fjäderspännare, eller låt en verkstad göra det."],
+"Strut top mount":["Fjädertornslager","Fjäderspännare, hylsnyckelsats","","Hoptryckta fjädrar är mycket farliga. Använd rätt verktyg."],
+"Control arm":["Länkarm (bärarm)","Domkraft, pallbockar, hylsnyckelsats, kulledsavdragare","Gör en hjulinställning efteråt.","Livsviktigt. Dra bultarna till rätt moment."],
+"Ball joint":["Kulled","Kulledsavdragare, hylsnyckelsats","","Livsviktigt. Låt en verkstad kontrollera om du är osäker."],
+"Track rod end":["Styrledsände","Kulledsavdragare, nycklar","Räkna varven på den gamla, och gör sedan en hjulinställning.","Livsviktigt för styrningen."],
+"Suspension bushes":["Bussningar i hjulupphängningen","Press eller bussningsverktyg, hylsnyckelsats","",""],
+"CV boot and driveshaft":["Drivaxel och drivknutsdamask","Domkraft, pallbockar, stor hylsa, fett","Ett klickande ljud vid skarpa svängar betyder ofta en sliten drivknut.",""],
+"Wheel bearing":["Hjullager","Press eller navavdragare","Ett brummande ljud som ökar med farten är ett vanligt tecken.","Livsviktigt."],
+"Wheel alignment":["Hjulinställning","Verkstadens mätutrustning","Ojämnt slitna däck eller en bil som drar åt ena sidan är tecken.",""],
+"Power steering pump":["Servopump","Hylsnyckelsats, remverktyg, olja","",""],
+"Clutch fluid bleeding":["Lufta kopplingen","Nyckel, slang, bromsvätska, medhjälpare","Många bilar delar bromsvätska med kopplingen.",""],
+"Clutch slave and master cylinder":["Kopplingens slav- och huvudcylinder","Hylsnyckelsats, bromsvätska","",""],
+"Gear linkage and cables":["Växellänkage och vajrar","Hylsnyckelsats, plastverktyg","Glappa eller luddiga växlar kan bero på slitna bussningar i länkaget.",""],
+"Gearbox mount":["Växellådsfäste","Domkraft, hylsnyckelsats","","Stötta växellådan ordentligt."],
+"Clutch kit":["Kopplingssats","Lyft, växellådsdomkraft, centreringsverktyg för koppling","En koppling som slirar eller tar väldigt högt håller på att slitas ut.","Växellådan är mycket tung. Verkstad rekommenderas."],
+"Flywheel":["Svänghjul","Lyft, växellådsdomkraft","Byts oftast tillsammans med kopplingen.",""],
+"Fuel cap":["Tanklock","Inga","Ett löst tanklock kan tända motorlampan.",""],
+"Fuel flap":["Tanklucka","Plastverktyg, skruvmejsel","",""],
+"Fuel filter":["Bränslefilter","Nycklar, uppsamlingskärl, trasor","Dieselfilter kan behöva fyllas och luftas efteråt.","Bränsle är brandfarligt. Ingen rökning eller gnistor, och jobba utomhus."],
+"Fuel pump":["Bränslepump","Hylsnyckelsats, ofta demontering av baksätet","","Bränsleångor kan antändas. Verkstad rekommenderas."],
+"Fuel level sender":["Nivågivare för bränsle","Hylsnyckelsats, verktyg för låsring","","Bränsleångor kan antändas."],
+"Exhaust rubber hangers":["Avgasgummin","Bräckjärn, smörjspray, domkraft och pallbockar","Ett skramlande eller lågt hängande avgasrör beror ofta på ett trasigt gummi.","Låt avgassystemet svalna helt. Det blir mycket varmt."],
+"Heat shield rattle":["Skramlande värmeskydd","Slangklämma eller clips, domkraft och pallbockar","","Låt avgassystemet svalna helt."],
+"Rear silencer":["Bakre ljuddämpare","Hylsnyckelsats, avgasklämma, rostlösande olja","","Låt avgassystemet svalna helt."],
+"Exhaust gasket":["Avgaspackning","Hylsnyckelsats, rostlösande olja","Ett tickande ljud från en kall motor kan vara en läckande packning.","Avgaser är giftiga. Kör aldrig motorn i ett stängt garage."],
+"Catalytic converter":["Katalysator","Lyft, hylsnyckelsats","Måste oftast uppfylla avgaskraven.",""],
+"Diesel particulate filter (DPF)":["Partikelfilter (DPF)","Diagnosverktyg, specialrengöring","En lång körning på motorväg kan ibland släcka en DPF-varning.",""],
+"Change a flat tyre":["Byta punkterat däck","Domkraft och hjulnyckel (i bagaget), nyckel till låsbultar","Lossa muttrarna lite innan du lyfter bilen.","Slå på varningsblinkers och stå långt ifrån trafiken."],
+"Puncture repair kit":["Däcklagningssats","Lagningssatsen i bagaget","Kör försiktigt till en däckverkstad efteråt.",""],
+"Tyre pressure":["Däcktryck","Tryckmätare eller luftpump på bensinstationen","Rätt tryck står på en dekal i dörrkarmen eller tankluckan.",""],
+"Tyre pressure warning reset":["Återställa däcktrycksvarningen","Inga","Pumpa däcken först, återställ sedan.",""],
+"Check tyre tread":["Kontrollera mönsterdjupet","Mönsterdjupsmätare eller ett mynt","Kontrollera minimikravet i ditt land. Vinterdäck kräver ofta mer.",""],
+"Swap summer and winter wheels":["Byta mellan sommar- och vinterhjul","Domkraft, hjulnyckel, momentnyckel","","Efterdra muttrarna efter ungefär 5 mil."],
+"Rotate tyres":["Skifta däck mellan fram och bak","Domkraft, pallbockar, momentnyckel","",""],
+"Wheel trims and hubcaps":["Navkapslar","Inga","",""],
+"Wheel balancing":["Hjulbalansering","Däckverkstadens balanseringsmaskin","Skakningar i ratten vid vissa hastigheter är ett vanligt tecken.",""],
+"Wing mirror glass":["Backspegelglas","Handskar, plastverktyg","",""],
+"Whole wing mirror":["Hel backspegel","Plastverktyg, hylsnyckelsats","Dörrsidan måste oftast tas bort.",""],
+"Door card (inner door panel)":["Dörrsida (innerpanel)","Plastverktyg, skruvmejsel","Behövs för de flesta jobb inne i dörren.","Clipsen går lätt sönder. Köp några extra."],
+"Window regulator and motor":["Fönsterhiss och motor","Plastverktyg, hylsnyckelsats, tejp","Tejpa fast rutan i uppfällt läge innan du börjar.",""],
+"Door handle":["Dörrhandtag","Plastverktyg, hylsnyckelsats","",""],
+"Door lock actuator":["Centrallåsmotor i dörren","Plastverktyg, hylsnyckelsats","",""],
+"Door and window seals":["Dörr- och fönsterlister","Inga, ibland plastverktyg","",""],
+"Tailgate gas struts":["Gasfjädrar till bakluckan","Liten skruvmejsel, någon som håller bakluckan","","Stötta bakluckan säkert. Gamla gasfjädrar kan släppa den plötsligt."],
+"Bonnet release cable":["Motorhuvsvajer","Plastverktyg, tång","",""],
+"Bumper removal":["Ta bort stötfångaren","Plastverktyg, hylsnyckelsats, skruvmejsel","Behövs för många jobb med lampor och sensorer.",""],
+"Small scratches and chips":["Små repor och stenskott","Bättringsfärg med din färgkod, fint sandpapper, polermedel","Färgkoden står på en dekal i dörrkarmen eller bagaget.",""],
+"Small dents":["Små bucklor","Bucklutdragare (sats)","Djupa eller skarpa bucklor lämnas bäst till en lackverkstad.",""],
+"Rust spots":["Rostfläckar","Sandpapper, rostomvandlare, grundfärg, lack","",""],
+"Mud flaps":["Stänkskydd","Skruvmejsel, ibland borr","",""],
+"Number plate":["Registreringsskylt","Skruvmejsel eller dubbelhäftande tejp","",""],
+"Sunroof drains":["Takluckans dränering","Tunn böjlig tråd eller trimmertråd","Vatten i bilen efter regn beror ofta på igensatta dräneringar.",""],
+"Interior light bulb":["Innerbelysning","Plastverktyg","",""],
+"Seats and seat belts":["Säten och säkerhetsbälten","Torxhylsor","","Säkerhetsbälten och krockkuddar är säkerhetssystem. Rör aldrig krockkuddar själv, anlita en verkstad."]
+};
+const SSV={
+"Brake pads":"Lossa hjulmuttrarna lite, hissa upp bilen med domkraften, ställ den på pallbockar och ta av hjulet.|Leta upp de två bultarna på baksidan av bromsoket och skruva ur dem.|Lyft bort bromsoket från skivan och häng upp det med ett buntband eller en ståltråd. Låt det aldrig hänga i bromsslangen.|Ta ut de gamla beläggen och eventuella clips, och notera hur de satt.|Tryck tillbaka bromskolven med kolvverktyget. Vissa bakre kolvar ska skruvas in, inte tryckas. Håll koll på bromsvätskenivån så att den inte rinner över.|Montera nya clips och belägg, sätt tillbaka bromsoket och dra bultarna till rätt moment.|Sätt tillbaka hjulet, sänk ner bilen och dra åt hjulmuttrarna.|Pumpa bromspedalen tills den känns fast innan du kör. Gör likadant på andra sidan.",
+"Brake discs":"Ta av hjulet med bilen säkert uppställd på pallbockar.|Ta bort bromsok och belägg som vid ett beläggbyte och häng upp oket.|Skruva ur de två bultarna som håller okfästet och ta bort det.|Ta bort den lilla skruven som håller skivan, om det finns en, och dra av den gamla skivan. En gummiklubba hjälper om den har rostat fast.|Rengör navets yta från rost med en stålborste så att den nya skivan ligger plant.|Torka bort skyddsoljan från den nya skivan med bromsrengöring och montera den.|Sätt tillbaka okfästet med rätt moment, sedan nya belägg och oket.|Sätt tillbaka hjulet, pumpa pedalen tills den är fast och kör försiktigt de första 30 milen så att de nya delarna slits in.",
+"Brake fluid top-up":"Parkera på plan mark och öppna motorhuven.|Leta upp behållaren för bromsvätska. Den sitter oftast längst bak i motorrummet på förarsidan och har en varningssymbol på locket.|Kontrollera att nivån är mellan MIN och MAX på behållarens sida.|Torka av locket, öppna det och fyll långsamt på med den vätsketyp som står på locket (till exempel DOT 4).|Skruva på locket ordentligt och torka upp eventuella droppar direkt.|Om nivån snabbt sjunker igen, låt kontrollera bromsarna för läckage.",
+"Brake fluid change (bleeding)":"Kolla rätt vätsketyp i instruktionsboken och köp tillräckligt (oftast cirka 1 liter).|Sug upp det mesta av den gamla vätskan ur behållaren och fyll på ny.|Ställ upp bilen säkert och ta av hjulen om det behövs för att komma åt luftningsnipplarna.|Börja vid det hjul din manual anger, oftast det som är längst från behållaren. Sätt en genomskinlig slang på nippeln ner i en flaska.|Låt en medhjälpare trycka ner och hålla pedalen medan du öppnar nippeln ett kvarts varv, och stäng den innan pedalen släpps.|Upprepa tills ren vätska utan luftbubblor kommer ut. Håll behållaren påfylld hela tiden.|Gör alla hjul i tur och ordning och sätt sedan tillbaka hjulen.|Kontrollera att pedalen är fast innan du kör. Om den känns mjuk, kör inte.",
+"Brake caliper":"Ställ upp bilen säkert och ta av hjulet.|Kläm åt gummislangen till bromsen med en slangklämma så att vätskan inte rinner ut.|Skruva loss bromsslangens bult (banjobult) eller röret vid oket och samla upp droppar.|Skruva ur okets bultar och ta bort oket och beläggen.|Montera det nya oket med beläggen och använd nya kopparbrickor på banjobulten.|Dra alla bultar till rätt moment och ta bort slangklämman.|Lufta bromsen vid det hjulet tills ingen luft kommer ut.|Sätt tillbaka hjulet och kontrollera att pedalen är fast innan du kör.",
+"Brake hose":"Ställ upp bilen säkert och ta av hjulet.|Kläm åt den gamla slangen eller lägg plastfilm under behållarens lock för att minska läckaget.|Lossa metallröret från slangen med en bromsrörsnyckel så att du inte rundar muttern.|Ta bort clipset som håller slangen i fästet och skruva sedan loss slangen från oket.|Montera den nya slangen med nya brickor och se till att den inte är vriden.|Vrid ratten fullt åt båda hållen och kontrollera att slangen inte skaver mot något.|Lufta bromsen vid det hjulet.|Kontrollera att pedalen är fast och att det inte läcker innan du kör.",
+"Rear drum brake shoes":"Klossa framhjulen, ställ upp bakvagnen säkert och ta av hjulet. Släpp handbromsen.|Ta bort trumman. Den kan sitta med små skruvar, eller med navmuttern på vissa bilar.|Ta ett tydligt foto på hur alla fjädrar och delar sitter.|Ta bort fjädrarna och hållstiften och lyft av de gamla backarna.|Flytta över justeraren och fjädrarna till de nya backarna enligt ditt foto.|Montera de nya backarna, sätt tillbaka trumman och justera tills hjulet snurrar med bara lätt motstånd.|Sätt tillbaka hjulet och gör andra sidan.|Pumpa pedalen och kontrollera att handbromsen fungerar innan du kör.",
+"Handbrake cable":"Klossa hjulen, ställ upp bilen säkert och släpp handbromsen.|Lossa justeraren, oftast under handbromsspaken eller under bilen.|Haka loss den gamla vajern från bakbromsarna och från dess clips längs golvet.|Dra den nya vajern samma väg och i samma clips.|Haka fast den i bakbromsarna och i utjämnaren i mitten.|Justera vajern så att handbromsen håller ordentligt efter några klick men hjulen snurrar fritt när den är släppt.|Sänk ner bilen och testa handbromsen i en backe.",
+"Electronic handbrake service mode":"Läs instruktionsboken eller sök på din exakta modell, eftersom varje bil gör detta på sitt sätt.|På vissa bilar sätts bromsen i serviceläge med en kombination av nyckel och pedaler.|På andra behövs en OBD2-läsare som stödjer elektroniska handbromsar. Koppla in den och välj serviceläge eller beläggbyte.|Vänta tills motorerna har dragit tillbaka helt innan du rör de bakre oken.|Använd samma metod för att lämna serviceläget efter jobbet.|Dra åt och släpp handbromsen några gånger och kontrollera att inga varningslampor lyser.",
+"ABS sensor":"Läs felkoden med en OBD2-läsare för att se vilket hjuls givare som är trasig.|Ställ upp bilen säkert och ta av hjulet.|Följ givarens kabel till kontakten och lossa den.|Skruva ur bulten som håller givaren i navet och dra försiktigt ut den. Rostlösande olja hjälper om den sitter fast.|Rengör hålet och montera den nya givaren med bulten.|Fäst kabeln längs samma väg, bort från rörliga delar.|Radera felkoden och provkör. ABS-lampan ska slockna.",
+"Brake light switch":"Leta upp kontakten högst upp vid bromspedalens arm, under instrumentbrädan.|Dra ur elkontakten.|Vrid eller lossa den gamla kontakten från fästet. Vissa kontakter lossnar med ett kvarts varv.|Tryck ner bromspedalen, montera den nya kontakten och släpp sedan upp pedalen så att den justerar sig själv (om din typ gör det).|Koppla in den igen.|Be någon trycka på pedalen och kontrollera att båda bromsljusen tänds och släcks.",
+"Car battery":"Stäng av motorn och allt elektriskt och ta ur nyckeln.|Ta reda på radiokoden om din bil behöver en efter batteribyte.|Lossa den svarta minuskabeln (-) först och flytta bort den från batteriet.|Lossa den röda pluskabeln (+).|Ta bort batteriets fästklämma i botten och lyft ur batteriet. Det är tungt, så lyft med benen.|Rengör polerna, sätt i det nya batteriet och montera fästet.|Anslut den röda pluskabeln (+) först, sedan den svarta minuskabeln (-).|Starta bilen. Ställ in klockan och fönsterhissarna vid behov. Lämna det gamla batteriet till återvinning.",
+"Jump-start a flat battery":"Parkera den fungerande bilen nära, men inte så att bilarna rör varandra, och stäng av båda motorerna.|Koppla den ena röda klämman till plus (+) på det urladdade batteriet.|Koppla den andra röda klämman till plus (+) på det fungerande batteriet.|Koppla en svart klämma till minus (-) på det fungerande batteriet.|Koppla den sista svarta klämman till bar metall på motorn i den urladdade bilen, en bit från batteriet.|Starta den fungerande bilen och låt den gå några minuter, starta sedan den urladdade bilen.|Ta bort kablarna i omvänd ordning.|Kör minst 30 minuter för att ladda batteriet. Om det laddas ur igen, testa eller byt det.",
+"Clean battery terminals":"Stäng av allt och ta ur nyckeln.|Ta på handskar och skyddsglasögon.|Lossa minus (-) först, sedan plus (+).|Blanda en sked bikarbonat i en kopp vatten och pensla det på den vita eller gröna beläggningen. Det fräser.|Skrubba polerna och kabelskorna med en stålborste tills de är blanka.|Skölj med lite rent vatten och torka med en trasa.|Anslut plus (+) först, sedan minus (-), och dra åt ordentligt.|Ett tunt lager vaselin på polerna hjälper till att förhindra att det kommer tillbaka.",
+"Fuses":"Slå av tändningen.|Leta upp säkringsdosan. Den sitter oftast under instrumentbrädan, vid handskfacket eller under motorhuven. Locket eller instruktionsboken visar vilken säkring som gör vad.|Dra ut säkringen med plastavdragaren.|Titta på den tunna tråden inuti. Om den är av har säkringen gått.|Tryck i en ny säkring med exakt samma ampere och färg.|Slå på tändningen och testa funktionen.|Om den nya säkringen går direkt, sluta och låt kontrollera elsystemet.",
+"Relays":"Slå av tändningen.|Leta upp reläet i säkringsdosan med hjälp av schemat på locket eller i instruktionsboken.|Dra det rakt ut. Vicka försiktigt om det sitter hårt.|Tryck i ett nytt relä med samma artikelnummer, eller låna ett likadant relä från en mindre viktig funktion för att testa.|Testa om funktionen nu fungerar.|Om den gör det, köp ett nytt relä och sätt tillbaka det lånade.",
+"Read fault codes (warning lights)":"Köp en enkel OBD2-läsare. Billiga Bluetooth-läsare fungerar med en app i mobilen.|Leta upp OBD2-uttaget. Det sitter oftast under instrumentbrädan nära ratten.|Koppla in läsaren med tändningen av och slå sedan på tändningen.|Välj läs felkoder. Skriv ner varje kod, till exempel P0301.|Sök på koden tillsammans med ditt bilmärke för att se vad den betyder.|Åtgärda orsaken först. Radera koderna först därefter.|Om en kod kommer tillbaka eller varningslampan blinkar, låt kontrollera bilen.",
+"Key fob battery":"Leta upp den lilla springan i nyckelns kant.|Vrid försiktigt ett mynt eller en liten platt skruvmejsel i springan för att öppna skalet. Ta bort metallnyckeln först om det behövs.|Notera hur det gamla batteriet ligger (+ sidan).|Ta ut det gamla batteriet och lägg i det nya på samma sätt.|Tryck ihop skalet igen.|Testa att låsa och låsa upp. De flesta nycklar fungerar direkt, några behöver synkas om enligt instruktionsboken.",
+"Alternator":"Lossa batteriets minuskabel (-).|Rita eller fotografera hur drivremmen går.|Använd remspännarverktyget för att släppa remmen och ta av den från generatorns remskiva.|Dra ur kontakterna och skruva loss den tjocka kabelns mutter på generatorns baksida.|Skruva ur fästbultarna och lyft ur generatorn.|Montera den nya generatorn, bultarna, kabeln och kontakterna.|Lägg tillbaka remmen samma väg och kontrollera att den ligger i varje spår.|Anslut batteriet, starta motorn och kontrollera att batterilampan slocknar.",
+"Starter motor":"Lossa batteriets minuskabel (-).|Ställ upp bilen säkert om startmotorn nås underifrån.|Leta upp startmotorn där motorn möter växellådan. Den har en tjock kabel från batteriet.|Lossa den tunna ledningen och den tjocka kabelns mutter, och märk dem.|Skruva ur de två eller tre fästbultarna och ta bort startmotorn.|Montera den nya startmotorn och dra åt bultarna.|Anslut kablarna exakt som innan.|Anslut batteriet och provstarta.",
+"Horn":"Kontrollera signalhornets säkring och relä först.|Leta upp signalhornet, oftast bakom främre stötfångaren eller grillen.|Ta bort de delar av grill eller stötfångare som behövs för att komma åt det.|Dra ur ledningen och skruva loss bulten som håller hornet.|Montera det nya hornet och koppla in det.|Testa hornet innan du sätter tillbaka panelerna.",
+"Car radio":"Lossa batteriets minuskabel (-) och ta reda på radiokoden om det behövs.|Ta bort panelen runt radion med plastverktyg, eller använd radionycklar i de små springorna.|Dra ut radion och koppla loss kontakterna och antennen.|Anslut den nya radion med rätt kabeladapter för din bil.|Testa den innan du trycker in den helt.|Tryck in den tills den klickar och sätt tillbaka panelen.",
+"Parking sensor":"Ta reda på vilken sensor som är trasig. Ofta visar varningen vilken sida, eller så klickar inte den trasiga när du lyssnar nära.|Kom åt baksidan av stötfångaren. Vissa sensorer nås underifrån, andra kräver att stötfångaren tas bort.|Dra ur sensorns kontakt och tryck på dess clips för att trycka ut den ur hållaren.|Tryck in den nya sensorn i hållaren och koppla in den.|Testa genom att backa långsamt mot ett mjukt föremål.|Lacka sensorn i bilens färg om det behövs.",
+"Headlight bulb":"Släck lamporna, stäng av motorn och öppna motorhuven.|Leta upp strålkastarens baksida. På vissa bilar måste ett lock eller luftfilterlådan tas bort.|Dra ur kontakten från lampan.|Lossa fjäderclipset eller vrid lamphållaren moturs.|Ta ut den gamla lampan och kolla typen, till exempel H7.|Montera den nya lampan utan att röra glaset. Använd handskar eller en ren trasa.|Sätt tillbaka clipset eller hållaren, koppla in kontakten och sätt tillbaka locket.|Testa halvljus och helljus.",
+"Brake light and tail light bulb":"Öppna bagageluckan och leta upp baksidan av baklyktan.|Ta bort täckpanelen eller skruvarna som håller lyktan.|Vrid ut lamphållaren ur lyktan.|Tryck in och vrid den gamla lampan moturs för att ta ut den.|Sätt i en ny lampa av samma typ.|Sätt tillbaka hållaren och testa medan någon trycker på bromspedalen.",
+"Indicator bulb":"Fram: nå baksidan av strålkastaren eller genom hjulhuset. Bak: öppna bagageluckan och ta bort panelen.|Vrid blinkerslampans hållare moturs och dra ut den.|Ta ut den gamla lampan (orange eller klar) och sätt i en av samma typ.|Sätt tillbaka hållaren.|Slå på blinkersen och kontrollera att den blinkar i normal takt.",
+"Reversing light bulb":"Öppna bagageluckan och ta bort panelen bakom baklyktan. På vissa bilar sitter lampan i stötfångaren eller bakluckan.|Vrid ut lamphållaren.|Byt lampan mot en av samma typ.|Sätt tillbaka hållaren.|Slå på tändningen, lägg i backen med handbromsen åtdragen och kopplingen nedtryckt (eller foten på bromsen), och be någon kontrollera.",
+"Fog light bulb":"Leta upp dimljuset i nedre stötfångaren.|Nå det underifrån genom stötfångaren eller hjulhusets innerskärm. Du kan behöva ta bort några clips eller skruvar.|Dra ur och vrid ut lamphållaren.|Byt lampan utan att röra glaset.|Sätt tillbaka och testa dimljuset.",
+"Number plate light":"Leta upp de små lamporna ovanför den bakre registreringsskylten.|Skruva loss eller bänd försiktigt ut glaset med en liten skruvmejsel.|Dra ut den lilla instickslampan.|Tryck i den nya lampan. LED-enheter byts som en hel del.|Sätt tillbaka glaset och testa med lyset tänt.",
+"Third brake light":"Ta reda på hur det extra bromsljuset tas bort. Det sitter ofta innanför bakrutan eller i spoilern.|Ta bort kåpan eller panelen med plastverktyg.|Dra ur kontakten och skruva loss skruvarna eller clipsen.|Montera den nya lampenheten eller lamporna och koppla in.|Testa medan någon trycker på bromspedalen och sätt sedan tillbaka panelen.",
+"Mirror indicator":"Vinkla spegelglaset inåt och bänd försiktigt loss det från clipsen.|Skruva loss skruvarna som håller spegelkåpan eller blinkersenheten.|Dra ut blinkersenheten och koppla loss den.|Koppla in den nya enheten och montera den.|Tryck tillbaka spegelglaset tills det klickar och testa blinkersen.",
+"Daytime running light":"Ta reda på om ljuset är en glödlampa eller en sluten LED-enhet.|Glödlampa: nå baksidan av lampan, vrid ut hållaren och byt lampan.|LED-enhet: du kan behöva ta bort stötfångaren eller strålkastaren för att byta hela delen.|Koppla in och testa.|Sätt tillbaka paneler och kåpor.",
+"Whole headlight unit":"Lossa batteriets minuskabel (-).|Ta bort grillen eller stötfångaren om de täcker strålkastarens bultar.|Dra ur strålkastarens alla kontakter.|Skruva ur fästbultarna och lyft ut strålkastaren.|Flytta över lampor och delar om den nya enheten levererades utan dem.|Montera den nya strålkastaren, koppla in den och dra åt bultarna.|Sätt tillbaka stötfångaren och anslut batteriet.|Låt en verkstad eller besiktningsstation ställa in ljuset.",
+"Cloudy headlight restoration":"Tvätta och torka strålkastarna.|Maskera lacken runt lamporna med tejp.|Våtslipa med det grova papperet i satsen, sedan de finare, tills ytan ser jämnt matt ut.|Polera med polermedlet i satsen tills lampan är klar.|Torka bort allt damm.|Lägg på UV-skyddet från satsen och låt det torka enligt anvisningen.",
+"Headlight aiming":"Se till att däcken har rätt tryck och att bilen står på plan mark.|Parkera framför en plan vägg på cirka 5 meters avstånd.|Markera mitten av varje strålkastare på väggen med tejp.|Tänd halvljuset. Ljusets övre kant ska vara lite lägre än tejpmarkeringarna. Instruktionsboken anger exakt hur mycket.|Vrid på justerskruvarna på strålkastarnas baksida tills varje ljuskägla är rätt.|Kontrollera att reglaget för strålkastarhöjd på instrumentbrädan står på 0.|Om du är osäker, be en verkstad eller besiktningsstation kontrollera.",
+"Wiper blades":"Lyft bort torkararmen från vindrutan tills den stannar uppe.|Lägg en handduk på rutan ifall armen slår tillbaka.|Tryck på den lilla fliken där bladet sitter i armen och dra av det gamla bladet.|Skjut på det nya bladet tills det klickar.|Sänk armen försiktigt mot rutan.|Spola och testa torkarna.",
+"Rear wiper blade":"Lyft bort den bakre torkararmen från rutan.|Vrid bladet i rät vinkel mot armen och tryck på fliken eller dra för att lossa det.|Klicka fast det nya bladet.|Sänk armen försiktigt och testa.",
+"Washer fluid":"Öppna motorhuven och leta upp locket till spolarvätskebehållaren med en vindrutesymbol.|Öppna locket.|Fyll på färdigblandad spolarvätska, eller blanda koncentrat med vatten enligt flaskan.|Stäng locket och testa spolningen.",
+"Washer jets":"Kontrollera att spolarbehållaren är full och att pumpen fungerar (du hör ett surr).|Peta försiktigt med en tunn nål i munstyckets hål för att ta bort smuts.|Använd nålen för att rikta strålen så att den träffar mitten av vindrutan.|Om det fortfarande inte fungerar, lossa det gamla munstycket under motorhuven, dra av slangen och montera ett nytt.",
+"Washer pump":"Kontrollera säkringen först.|Leta upp pumpen på spolarbehållaren. Den nås ofta genom att ta bort hjulhusets innerskärm.|Ställ ett kärl under, för vätska kommer att rinna ut.|Dra ur ledningen och slangen och dra ut pumpen ur dess gummitätning.|Tryck in den nya pumpen med en ny tätning och anslut igen.|Fyll på behållaren och testa.",
+"Wiper arms":"Markera med tejp var torkarbladet vilar på rutan.|Lyft på locket längst ner på armen och skruva ur muttern.|Dra av armen. Använd en avdragare om den sitter fast.|Montera den nya armen så att bladet ligger vid tejpmarkeringen.|Dra åt muttern och sätt tillbaka locket.|Testa torkarna och kontrollera att de inte slår i vindrutans kant.",
+"Wiper motor":"Lossa batteriets minuskabel (-).|Ta bort båda torkararmarna (markera deras läge först).|Ta bort plastpanelen under vindrutan.|Dra ur motorns kontakt och skruva ur bultarna som håller länkaget.|Lyft ur motor och länkage tillsammans.|Flytta över länkaget till den nya motorn om det behövs och montera tillbaka.|Anslut batteriet, kör torkarna en gång och låt dem parkera, och sätt sedan armarna på de markerade platserna.",
+"Windscreen chip repair":"Laga stenskottet så snart som möjligt, i skugga och på torr ruta.|Rengör skadan och peta bort lösa glasbitar med en nål.|Fäst satsens hållare över skadan.|Fyll på harts och använd kolven enligt satsen för att pressa in det i skadan.|Ta bort hållaren, lägg en härdningsfilm över skadan och låt den stå i solen eller under UV-ljus.|Skrapa bort överflödigt harts med ett blad.|Om sprickan är längre än några centimeter eller sitter framför föraren, uppsök en glasfirma.",
+"Windscreen replacement":"Det här jobbet görs bäst av en glasfirma.|De skär ut den gamla rutan och rengör ramen.|Nytt lim och den nya vindrutan monteras, och limmet måste härda innan du kör.|Kameror för säkerhetssystem behöver ofta kalibreras om efteråt.|Kontrollera om din försäkring täcker kostnaden.",
+"Check engine oil level":"Parkera på plan mark och stäng av motorn. Vänta cirka fem minuter.|Dra upp oljestickan (oftast gul eller orange) och torka av den.|Tryck ner den hela vägen och dra upp den igen.|Oljan ska ligga mellan MIN- och MAX-markeringen.|Om den är låg, fyll på rätt olja lite i taget och kontrollera igen.|Fyll aldrig över MAX.",
+"Engine oil and oil filter":"Kör en kort sväng så att oljan är varm men inte het, och parkera på plan mark.|Ställ upp bilen säkert på ramper eller pallbockar.|Ställ ett uppsamlingskärl under oljepluggen och skruva ur den. Se upp, oljan kommer snabbt.|När det slutat rinna, skruva i pluggen med en ny bricka.|Skruva loss det gamla oljefiltret med filternyckeln och samla upp oljan.|Stryk lite ny olja på det nya filtrets gummitätning och skruva på det för hand.|Fyll motorn med rätt mängd ny olja uppifrån.|Starta motorn en minut, kontrollera läckage, kolla sedan oljestickan och fyll på. Lämna den gamla oljan till återvinning.",
+"Engine air filter":"Leta upp luftfilterlådan, en svart plastlåda med en stor slang.|Lossa clipsen eller skruvarna på locket.|Lyft ur det gamla filtret och notera hur det satt.|Torka ur dammet i lådan.|Lägg i det nya filtret på samma sätt.|Stäng locket och kontrollera att clipsen sitter ordentligt.",
+"Cabin (pollen) filter":"Leta upp filtret, oftast bakom handskfacket eller under panelen nedanför vindrutan.|Bakom handskfacket: töm handskfacket och lossa dess stopp så att det fälls ner.|Öppna filterlocket och dra ut det gamla filtret.|Notera pilen för luftflödet på det nya filtret och skjut in det på samma sätt.|Stäng locket och sätt tillbaka handskfacket.|Slå på fläkten och kontrollera att den blåser fritt.",
+"Coolant top-up":"Vänta tills motorn är helt kall.|Öppna motorhuven och leta upp expansionskärlet, en genomskinlig behållare med MIN- och MAX-streck.|Kontrollera nivån.|Om den är låg, öppna locket långsamt och fyll på med rätt kylarvätska blandad enligt flaskan.|Skruva på locket ordentligt.|Om nivån snabbt sjunker igen, låt kontrollera bilen för läckage.",
+"Power steering fluid":"Kolla instruktionsboken. Många nyare bilar har elektrisk servo utan olja.|Leta upp servooljebehållaren, ofta med en rattsymbol.|Kontrollera nivån på stickan eller markeringarna på sidan.|Fyll på med exakt den oljetyp som står på locket eller i instruktionsboken.|Stäng locket. Om styrningen gnisslar eller nivån fortsätter sjunka, låt kontrollera den.",
+"Manual gearbox oil":"Ta reda på rätt olja och mängd för din växellåda.|Ställ upp bilen plant och säkert på pallbockar.|Lossa påfyllningspluggen först. Om den inte går att öppna, sluta, för då kan du inte fylla på igen.|Skruva ur avtappningspluggen och låt den gamla oljan rinna ut.|Skruva i avtappningspluggen med en ny bricka.|Fyll genom påfyllningshålet med en pump tills oljan precis börjar rinna ut.|Skruva i påfyllningspluggen och kontrollera läckage.",
+"Automatic gearbox oil":"Det här jobbet görs bäst av en verkstad.|Många automatlådor saknar oljesticka och måste fyllas vid en exakt temperatur.|Verkstaden tappar ur den gamla oljan, byter ibland ett filter och fyller på exakt rätt olja.|De kontrollerar nivån med motorn igång och växellådan vid rätt temperatur.",
+"AdBlue top-up (diesel)":"Leta upp påfyllningen för AdBlue. Den har ett blått lock, bredvid dieselpåfyllningen eller under motorhuven.|Öppna locket.|Fyll på AdBlue från en flaska med pip, eller från en pump på bensinstationen.|Skruva på locket ordentligt.|Varningen på instrumentet ska slockna efter en kort körning.",
+"Spark plugs":"Låt motorn svalna helt.|Ta bort motorkåpan om det finns en.|Dra ur och dra upp den första tändspolen eller tändkabeln.|Blås bort smuts runt tändstiftet och skruva sedan ur det med tändstiftshylsan.|Kontrollera att det nya stiftets elektrodavstånd stämmer med instruktionsboken.|Skruva i det nya stiftet för hand först och dra sedan till rätt moment.|Sätt tillbaka spolen eller kabeln.|Gör nästa stift på samma sätt, ett i taget.",
+"Ignition coil":"Läs felkoden för att se vilken cylinder som misständer.|Ta bort motorkåpan.|Dra ur kontakten på spolen.|Skruva ur den lilla bulten och dra spolen rakt upp.|Tryck ner den nya spolen på tändstiftet och skruva i bulten.|Koppla in den och sätt tillbaka kåpan.|Radera felkoden och provkör.",
+"Glow plugs (diesel)":"Låt motorn svalna helt och koppla bort batteriet.|Ta bort de delar som täcker glödstiften.|Dra ur eller skruva loss ledningen på varje glödstift.|Spraya lite rostlösande olja och skruva långsamt ur varje stift med en djup hylsa. Sluta om något känns fast.|Skruva i de nya stiften för hand och dra sedan till exakt rätt moment.|Anslut ledningarna och batteriet och kontrollera att glödlampan slocknar vid start.",
+"Drive belt":"Rita eller fotografera exakt hur remmen går runt remskivorna.|Använd remspännarverktyget eller en lång nyckel för att vrida spännaren och släppa remmen.|Dra av remmen från en remskiva och ta bort den.|Kontrollera att remskivorna snurrar fritt och tyst.|Lägg den nya remmen samma väg och släpp spännaren sist.|Kontrollera att remmen ligger i varje spår.|Starta motorn och titta på den i en minut.",
+"Timing belt":"Det här jobbet lämnas bäst till en verkstad. Ett litet misstag kan förstöra motorn.|Verkstaden låser motorn i rätt läge med specialverktyg.|De tar bort den gamla remmen, spännaren och oftast vattenpumpen.|Nya delar monteras och motorn dras runt för hand för att kontrollera inställningen.|Byt vid den ålder eller körsträcka som står i serviceboken, även om den ser bra ut.",
+"Timing chain":"Det här jobbet lämnas bäst till en verkstad.|Ett rassel när motorn startar kall kan vara en sliten kedja eller spännare.|Verkstaden låser motorn, tar bort framkåpan och monterar ny kedja, nya glidskenor och ny spännare.|Oljebyten i tid gör att kedjan håller längre.",
+"Throttle body cleaning":"Med motorn avstängd, ta bort luftslangen från trottelhuset.|Titta efter svart smuts runt spjället.|Spraya rengöring för trottelhus på en trasa och torka bort smutsen. Tryck inte på ett elektroniskt spjäll med handen.|Låt torka och sätt tillbaka slangen.|Starta motorn. Den kan gå ojämnt några minuter medan den lär om sig.",
+"Air flow sensor (MAF)":"Leta upp givaren i luftröret efter luftfiltret.|Dra ur kontakten och skruva ur de två skruvarna som håller den.|Dra ut den försiktigt och rör aldrig de tunna trådarna.|Spraya den bara med rengöring för luftmassemätare och låt den torka helt.|Sätt tillbaka den, eller montera en ny om rengöring inte hjälper.|Koppla in den och radera eventuella felkoder.",
+"Oxygen (lambda) sensor":"Läs felkoden för att se vilken sond (före eller efter katalysatorn).|Låt avgassystemet svalna och ställ upp bilen säkert om det behövs.|Dra ur sondens kabel.|Spraya rostlösande olja och skruva ur sonden med en lambdasondshylsa.|Skruva i den nya sonden för hand och dra sedan åt. Många har redan kopparpasta på gängorna.|Koppla in den, radera koderna och provkör.",
+"Crankshaft and camshaft sensors":"Läs felkoden för att se vilken givare som är trasig.|Koppla bort batteriet.|Leta upp givaren med hjälp av en video för just din motor.|Dra ur kontakten, skruva ur bulten och dra ut den.|Montera den nya givaren med lite olja på O-ringen.|Anslut, radera koderna och testa.",
+"EGR valve":"Låt motorn svalna och koppla bort batteriet.|Leta upp EGR-ventilen med hjälp av en video för just din motor.|Dra ur kontakten, lossa rören och bultarna och ta bort den.|Rengör bort sotet med rengöringsmedel och en mjuk borste, eller montera en ny ventil.|Montera tillbaka med nya packningar.|Anslut, radera koderna och provkör.",
+"Valve cover gasket":"Låt motorn svalna och ta bort motorkåpan.|Ta bort spolarna eller kablarna och eventuella slangar på ventilkåpan.|Skruva ur ventilkåpans bultar och lyft av den.|Ta bort den gamla packningen och rengör båda ytorna.|Montera den nya packningen och lägg en liten klick tätningsmedel i hörnen om din video visar det.|Sätt tillbaka kåpan och dra bultarna i rätt ordning och moment.|Montera allt igen och kontrollera läckage efter en körning.",
+"Engine mount":"Stötta motorn underifrån med en domkraft och en träkloss under oljetråget.|Skruva ur bultarna på den motorkudde du byter.|Lyft motorn lite med domkraften för att ta bort den gamla kudden.|Montera den nya kudden och dra alla bultar till rätt moment.|Sänk domkraften och kontrollera att motorn sitter rakt.",
+"Fuel injectors":"Det här jobbet lämnas bäst till en verkstad.|Bränslet står under mycket högt tryck, särskilt i dieselmotorer.|Verkstaden släpper trycket, tar bort insprutarna och monterar nya tätningar.|Vissa insprutare måste kodas in i motorns dator efteråt.",
+"Turbo":"Det här jobbet lämnas bäst till en verkstad.|Många turbohaverier beror på oljeproblem, som måste åtgärdas först.|Verkstaden tar bort den gamla turbon, rengör oljeledningarna och monterar den nya.|Den nya turbon måste fyllas med olja före första starten.",
+"Head gasket":"Det här jobbet lämnas bäst till en verkstad.|Tecken är vit rök, kylarvätska som försvinner utan läckage och olja som ser mjölkig ut.|Verkstaden tar bort topplocket, kontrollerar att det är plant och monterar ny packning och nya bultar.|Sluta köra om motorn överhettas, eftersom det kan orsaka fler skador."
+};
+Object.assign(SSV,{
+"Coolant change":"Vänta tills motorn är helt kall.|Ställ ett uppsamlingskärl under kylaren och öppna avtappningskranen eller ta bort den nedre slangen.|Öppna locket på expansionskärlet så att vätskan rinner ut snabbare.|Stäng avtappningskranen eller sätt tillbaka slangen.|Fyll långsamt på rätt kylarvätska, blandad enligt flaskan.|Öppna eventuella luftningsskruvar som din video visar tills kylarvätska kommer ut utan luft.|Kör motorn med värmen på max tills den är varm, låt den svalna och fyll på igen.|Lämna den gamla kylarvätskan till återvinning. Häll den aldrig i avloppet.",
+"Radiator cap and expansion tank cap":"Vänta tills motorn är helt kall.|Vrid det gamla locket långsamt för att släppa ut eventuellt tryck, och ta sedan bort det.|Kontrollera att det nya locket har samma tryckklassning.|Skruva på det nya locket ordentligt.|Kontrollera läckage efter en körning.",
+"Expansion tank":"Vänta tills motorn är kall.|Tappa ur så mycket kylarvätska att nivån hamnar under kärlet.|Dra ur ledningen till nivågivaren om det finns en.|Lossa slangklämmorna och dra av slangarna.|Skruva loss kärlets bultar eller clips och lyft ur det.|Montera det nya kärlet, slangarna och ledningen.|Fyll på kylarvätska och lufta systemet.",
+"Radiator hoses":"Vänta tills motorn är kall och tappa ur kylarvätska till under slangen.|Kläm ihop och skjut undan slangklämmorna med slangklämtången.|Vrid den gamla slangen för att lossa den och dra av den.|Rengör rörändarna.|Tryck på den nya slangen helt och sätt tillbaka klämmorna.|Fyll på kylarvätska, lufta systemet och kontrollera läckage.",
+"Thermostat":"Vänta tills motorn är kall och tappa ur lite kylarvätska.|Leta upp termostathuset, där den övre kylarslangen möter motorn.|Ta bort slangen och skruva ur husets bultar.|Ta ut den gamla termostaten och notera hur den satt.|Rengör ytorna och montera den nya termostaten med ny tätning.|Sätt tillbaka huset och slangen.|Fyll på, lufta och kontrollera att temperaturmätaren når normalläget.",
+"Radiator":"Vänta tills motorn är kall och koppla bort batteriet.|Tappa ur kylarvätskan.|Ta bort slangarna, fläktens kontakt och de delar som är i vägen.|Skruva loss kylarens fästen och lyft ur den försiktigt. Flänsarna är ömtåliga.|Montera den nya kylaren och anslut allt.|Fyll på, lufta och kontrollera läckage.",
+"Radiator fan":"Koppla bort batteriet. Fläkten kan starta av sig själv.|Dra ur fläktens kontakt.|Skruva ur bultarna som håller fläktramen mot kylaren.|Lyft ut fläkten, ibland underifrån.|Montera den nya fläkten och koppla in den.|Anslut batteriet, kör motorn varm och kontrollera att fläkten startar.",
+"Coolant temperature sensor":"Vänta tills motorn är kall.|Leta upp givaren med hjälp av en video för din motor. Den sitter oftast nära termostaten.|Ha den nya givaren redo, för kylarvätska kommer att läcka ut.|Dra ur kontakten, skruva eller lossa givaren och montera den nya snabbt.|Koppla in den, fyll på kylarvätska och kontrollera att temperaturmätaren fungerar.",
+"Water pump":"På de flesta bilar lämnas det här jobbet bäst till en verkstad.|På många motorer drivs pumpen av kamremmen, så remmen måste av.|Verkstaden tappar ur kylarvätskan, monterar en ny pump med nya tätningar och fyller på igen.|Tecken på en trasig pump är läckage längst fram på motorn, ett vinande ljud eller överhettning.",
+"Heater blower motor":"Koppla bort batteriet.|Ta bort panelen under handskfacket på passagerarsidan.|Dra ur fläktmotorns kontakt.|Skruva ur skruvarna eller vrid motorn för att lossa den och sänk ner den.|Montera den nya motorn och koppla in den.|Anslut batteriet och testa alla fläkthastigheter.",
+"Blower speed resistor":"Leta upp motståndet nära fläktmotorn, oftast under handskfacket.|Dra ur kontakten.|Skruva ur de två skruvarna och dra ut det. Försiktigt, det kan vara varmt om fläkten nyss har använts.|Montera det nya motståndet och koppla in det.|Testa alla fläkthastigheter.",
+"Bad smell from vents":"Byt kupéfiltret först.|Stäng av AC:n och ställ fläkten på återcirkulation.|Använd en rengöringsspray eller skum för AC enligt burken, oftast genom filteröppningen eller dräneringsröret.|Låt det verka den tid som anges och kör sedan fläkten på max med dörrarna öppna.|Montera det nya kupéfiltret.",
+"Air con recharge":"Det här jobbet måste göras av en verkstad med AC-maskin.|De tömmer systemet, kontrollerar läckage och fyller på exakt rätt mängd köldmedium.|Om systemet fortsätter förlora gas måste läckan hittas och lagas.",
+"Air con compressor":"Det här jobbet lämnas bäst till en verkstad.|Köldmediet måste först tas ur med en särskild maskin.|Verkstaden monterar den nya kompressorn, ny olja och ofta ett nytt torkfilter, och fyller sedan på systemet.",
+"Air con condenser":"Det här jobbet lämnas bäst till en verkstad.|Kondensorn sitter framför kylaren och skadas lätt av sten.|Verkstaden tar ur gasen, byter kondensorn och fyller på och läcktestar systemet.",
+"Heater core":"Det här jobbet lämnas bäst till en verkstad.|Tecken: söt lukt, imma på rutorna eller blött golv på passagerarsidan.|På många bilar måste hela instrumentbrädan tas ut för att komma åt det.",
+"Anti-roll bar links":"Ställ upp bilen säkert och ta av hjulet.|Leta upp den tunna länken mellan krängningshämmaren och fjäderbenet.|Skruva ur muttrarna i båda ändar. Håll emot kulleden med en insexnyckel om den snurrar.|Ta bort den gamla länken och montera den nya.|Dra muttrarna till rätt moment, med bilens vikt på hjulen om din video säger det.|Sätt tillbaka hjulet och provkör över gupp.",
+"Shock absorbers":"För bakre stötdämpare: ställ upp bilen säkert och stötta axeln med en domkraft.|Skruva ur den övre bulten (ibland inne i bagaget) och den nedre bulten.|Ta bort den gamla stötdämparen.|Montera den nya och dra bultarna till rätt moment.|Byt på båda sidor på samma axel.|För främre fjäderben med fjädrar, se jobben för spiralfjädrar och fjädertornslager. De kräver fjäderspännare.",
+"Coil springs":"Ställ upp bilen säkert och ta av hjulet.|För främre fjäderben: ta först bort hela fjäderbenet från bilen.|Sätt riktiga fjäderspännare på motsatta sidor av fjädern och spänn dem jämnt.|Först när fjädern är lös, skruva ur den övre muttern och plocka isär.|Montera den nya fjädern och sätet, dra åt den övre muttern och släpp spännarna långsamt och jämnt.|Sätt tillbaka fjäderbenet, dra alla bultar och gör en hjulinställning.",
+"Strut top mount":"Ta bort fjäderbenet från bilen med bilen säkert på pallbockar.|Tryck ihop fjädern med riktiga fjäderspännare.|Skruva ur den övre muttern och ta bort det gamla lagret.|Montera det nya lagret och dra åt muttern.|Släpp spännarna långsamt och jämnt.|Sätt tillbaka fjäderbenet och gör en hjulinställning.",
+"Control arm":"Ställ upp bilen säkert och ta av hjulet.|Skruva ur kulledens mutter och dela leden med en kulledsavdragare.|Skruva ur bultarna som håller armen mot karossen.|Ta bort den gamla armen och montera den nya.|Dra karossbultarna med bilens vikt på hjulen om din video säger det.|Gör en hjulinställning.",
+"Ball joint":"Ställ upp bilen säkert och ta av hjulet.|Skruva ur kulledens mutter och dela leden med avdragaren.|Skruva ur bultarna eller pressa ut den gamla kulleden.|Montera den nya kulleden och dra alla muttrar till rätt moment, med en ny saxsprint om sådan används.|Gör en hjulinställning.",
+"Track rod end":"Ställ upp bilen säkert och ta av hjulet.|Lossa låsmuttern på styrstaget.|Skruva ur muttern på kulleden och dela den med en avdragare.|Räkna varven när du skruvar av den gamla styrledsänden.|Skruva på den nya lika många varv.|Montera den på navet och dra åt muttrarna och låsmuttern.|Gör en hjulinställning direkt.",
+"Suspension bushes":"Ställ upp bilen säkert och ta bort armen som bussningen sitter i.|Pressa ut den gamla bussningen med ett bussningsverktyg eller en press.|Pressa in den nya bussningen åt rätt håll.|Sätt tillbaka armen och dra bultarna med bilens vikt på hjulen.|Gör en hjulinställning.",
+"CV boot and driveshaft":"Lossa den stora navmuttern med bilen på marken och handbromsen åtdragen.|Ställ upp bilen säkert och ta av hjulet.|Skruva ur navmuttern, kulleden och det som håller navet.|Dra ut navet och dra ut drivaxeln ur navet.|Dra ut den inre änden ur växellådan och samla upp oljan.|Montera den nya drivaxeln, sätt tillbaka allt och dra navmuttern till rätt moment.|Fyll på växellådsolja.",
+"Wheel bearing":"På de flesta bilar görs det här jobbet bäst av en verkstad.|Många lager måste pressas ut och in med en press.|Vissa bilar har ett fastskruvat nav som en van hemmamekaniker kan byta.|Ett brummande ljud som ändras när du svänger är det vanliga tecknet.",
+"Wheel alignment":"Detta måste göras på en däck- eller hjulinställningsverkstad med mätutrustning.|Boka det efter att du har bytt någon del i styrning eller hjulupphängning.|De justerar styrstagen så att hjulen pekar rakt.",
+"Power steering pump":"Koppla bort batteriet och släpp drivremmen.|Ställ ett uppsamlingskärl under och ta bort oljeslangarna.|Skruva ur bultarna och ta bort pumpen.|Montera den nya pumpen och anslut slangarna.|Sätt tillbaka remmen och fyll på olja.|Vrid ratten långsamt fullt åt båda hållen med motorn igång för att lufta systemet.",
+"Clutch fluid bleeding":"Leta upp kopplingens luftningsnippel, oftast ovanpå växellådan.|Sätt en genomskinlig slang ner i en flaska.|Låt en medhjälpare trycka ner och hålla kopplingspedalen medan du öppnar nippeln, och stäng den sedan.|Upprepa tills inga luftbubblor kommer ut.|Håll bromsvätskebehållaren påfylld hela tiden.|Kontrollera att kopplingspedalen känns fast.",
+"Clutch slave and master cylinder":"Kläm åt vätskeslangen eller töm behållaren.|Lossa vätskeröret och bultarna som håller cylindern.|Ta bort den gamla cylindern och montera den nya.|Anslut röret igen.|Lufta kopplingen tills pedalen är fast.",
+"Gear linkage and cables":"Ta bort växelspaksknoppen och panelen runt växelspaken.|Leta upp den slitna bussningen eller vajern vid spaken och vid växellådan.|Lossa och byt de slitna bussningarna eller vajrarna.|Justera vajrarna som din video visar.|Testa alla växlar med motorn avstängd innan du kör.",
+"Gearbox mount":"Stötta växellådan underifrån med en domkraft och en träkloss.|Skruva ur bultarna på det gamla fästet.|Ta bort det och montera det nya fästet.|Dra alla bultar och sänk domkraften.",
+"Clutch kit":"Det här jobbet lämnas bäst till en verkstad.|Växellådan måste tas ur bilen, och den är mycket tung.|Verkstaden monterar ny lamell, ny tryckplatta och nytt urtrampningslager.|Tecken på slitage är en koppling som slirar eller tar väldigt högt.",
+"Flywheel":"Det här jobbet lämnas bäst till en verkstad.|Det görs oftast tillsammans med kopplingen.|Tecken på ett slitet tvåmassesvänghjul är skrammel på tomgång och vibrationer när du startar.",
+"Fuel cap":"Skruva av det gamla locket.|Kontrollera gummitätningen på det nya locket.|Skruva på det nya locket tills det klickar.|Släck motorlampan med en felkodsläsare eller vänta några körningar.",
+"Fuel flap":"Öppna bagageluckan och ta bort sidopanelen nära tankluckan.|Leta upp låsmotorn, en liten motor med ett stift som låser luckan.|Dra ur kontakten och lossa den.|Montera den nya låsmotorn och testa att låsa och låsa upp.|Sätt tillbaka panelen.",
+"Fuel filter":"Jobba utomhus utan gnistor eller rökning och ha trasor redo.|Bensinbilar: släpp trycket i bränslesystemet som din video visar.|Leta upp filtret under bilen eller i motorrummet.|Notera flödespilen och lossa sedan clips eller kopplingar och ta bort filtret.|Montera det nya filtret med pilen åt samma håll.|Diesel: fyll och lufta systemet som din video visar.|Starta motorn och kontrollera läckage.",
+"Fuel pump":"Det här jobbet lämnas bäst till en verkstad.|Pumpen sitter oftast inne i tanken, under baksätet.|Bränsleångor antänds mycket lätt.|Verkstaden monterar den nya pumpen med ny tätning och kontrollerar läckage.",
+"Fuel level sender":"Det här jobbet lämnas bäst till en verkstad.|Givaren sitter i tanken tillsammans med pumpen.|Tecken: bränslemätaren visar fel eller hoppar.",
+"Exhaust rubber hangers":"Låt avgassystemet svalna helt.|Ställ upp bilen säkert.|Leta upp det trasiga eller utdragna gummit.|Spraya metallkrokarna med smörjmedel och bänd av det gamla gummit med ett bräckjärn.|Tryck på det nya gummit, en krok i taget.|Kontrollera att avgasröret inte nuddar karossen.",
+"Heat shield rattle":"Låt avgassystemet svalna helt och ställ upp bilen säkert.|Knacka längs värmeskydden för att hitta det som skramlar.|Dra åt bultarna, eller sätt en stor slangklämma i rostfritt runt skyddet och röret.|Kontrollera att inget nuddar själva avgasröret.",
+"Rear silencer":"Låt avgassystemet svalna helt och ställ upp bilen säkert.|Blöt klämmans muttrar med rostlösande olja.|Lossa klämman eller kapa röret där den nya delen passar.|Haka av ljuddämparen från gummina och ta bort den.|Montera den nya ljuddämparen med den nya klämman, häng upp den i gummina och dra åt klämman.|Starta motorn och lyssna efter läckage.",
+"Exhaust gasket":"Låt motor och avgassystem svalna helt.|Blöt muttrarna med rostlösande olja, helst dagen innan.|Lossa muttrarna försiktigt. Gamla pinnbultar kan gå av.|Ta bort den gamla packningen och rengör ytorna.|Montera den nya packningen och muttrarna och dra åt jämnt.|Starta motorn och lyssna efter tickande.",
+"Catalytic converter":"Det här jobbet lämnas bäst till en verkstad.|Den nya katalysatorn måste uppfylla avgaskraven för din bil.|En trasig katalysator ger ofta en felkod och ett skrammel inifrån.",
+"Diesel particulate filter (DPF)":"Försök först med en lång körning i jämn motorvägsfart i cirka 20 minuter. Det kan rensa filtret.|Om varningen inte slocknar, uppsök en verkstad.|Verkstaden kan tvinga fram en rengöring med diagnosverktyg, eller ta ur och rengöra filtret.|Att ta bort filtret permanent är olagligt i de flesta länder.",
+"Change a flat tyre":"Stanna på en säker och plan plats, slå på varningsblinkers och ställ ut varningstriangeln.|Låt alla gå ur bilen och bort från trafiken.|Ta fram reservhjulet, domkraften och hjulnyckeln.|Ta bort navkapseln och lossa varje mutter ett halvt varv medan hjulet står på marken.|Placera domkraften under den lyftpunkt som visas i instruktionsboken och lyft tills däcket är fritt från marken.|Skruva av muttrarna och ta av det punkterade hjulet.|Sätt på reservhjulet, skruva på muttrarna för hand och dra åt lite i kors.|Sänk ner bilen och dra åt muttrarna ordentligt. Kontrollera reservhjulets tryck och maxfart, och laga det punkterade däcket snart.",
+"Puncture repair kit":"Stanna på en säker plats och slå på varningsblinkers.|Dra inte ut föremålet om det sitter kvar i däcket.|Anslut tätningsmedelsflaskan och kompressorn till däckventilen som satsen visar.|Koppla kompressorn till bilens 12V-uttag och pumpa däcket till rätt tryck.|Kör långsamt några kilometer för att sprida tätningsmedlet, och kontrollera trycket igen.|Kör försiktigt till en däckverkstad. Berätta att tätningsmedel har använts.",
+"Tyre pressure":"Kontrollera trycket när däcken är kalla.|Leta upp rätt tryck på dekalen i dörrkarmen eller tankluckan.|Ta bort ventilhatten och tryck mätaren stadigt mot ventilen.|Fyll på luft om trycket är för lågt, eller tryck på stiftet i ventilen för att släppa ut lite om det är för högt.|Kontrollera alla fyra däcken och reservhjulet.|Sätt tillbaka ventilhattarna.",
+"Tyre pressure warning reset":"Pumpa alla däck till rätt tryck först.|Leta upp återställningsknappen eller menyn. Den kan sitta på instrumentbrädan, i bilens skärmmeny eller under ratten.|Håll in knappen eller bekräfta i menyn tills lampan blinkar.|Kör som vanligt en stund. Systemet lär sig de nya trycken.",
+"Check tyre tread":"Leta efter de små upphöjda klackarna inne i spåren (slitagevarnare).|Mät med en mönsterdjupsmätare i flera spår över däcket.|I Sverige är kravet 1,6 mm för sommardäck och 3 mm för vinterdäck när det råder vinterväglag.|Leta också efter skärskador, bulor eller ojämnt slitage.|Byt däck parvis på samma axel.",
+"Swap summer and winter wheels":"Lossa varje hjuls muttrar lite medan bilen står på marken.|Lyft ett hörn i taget med domkraften vid den markerade lyftpunkten.|Skruva av muttrarna och ta av hjulet.|Sätt på det andra hjulet och skruva på muttrarna för hand i kors.|Sänk ner bilen och dra åt med momentnyckel till värdet i instruktionsboken.|Gör alla fyra hjulen, kontrollera trycket och efterdra muttrarna efter ungefär 5 mil.",
+"Rotate tyres":"Kolla instruktionsboken för rätt mönster. Ofta flyttas framhjulen rakt bakåt.|Lossa muttrarna och ställ upp bilen säkert på pallbockar.|Byt plats på hjulen enligt mönstret.|Dra åt muttrarna, sänk ner bilen och momentdra dem.|Justera däcktrycket fram och bak.",
+"Wheel trims and hubcaps":"Rikta in urtaget i navkapseln mot däckventilen.|Tryck navkapseln jämnt mot hjulet, med början upptill.|Knacka runt kanten med handflatan tills den klickar fast.|Kontrollera att den sitter stadigt.",
+"Wheel balancing":"Detta görs på en däckverkstad med balanseringsmaskin.|De snurrar varje hjul och sätter små vikter för att stoppa skakningar.|Boka det om ratten skakar vid vissa hastigheter eller efter nya däck.",
+"Wing mirror glass":"Vinkla spegelglaset så långt inåt det går.|Lägg en hand med handske bakom ytterkanten och dra eller bänd försiktigt loss det från clipsen.|Dra ur värmetrådarna på baksidan om det finns några.|Koppla in trådarna på det nya glaset.|Rikta in det och tryck bestämt i mitten tills det klickar.",
+"Whole wing mirror":"Ta bort dörrsidan (se Dörrsida).|Dra ur spegelns kontakt.|Stötta spegeln och skruva ur de tre muttrarna eller bultarna.|Lyft bort den gamla spegeln och dra ut kablaget.|Montera den nya spegeln, dra åt bultarna och koppla in den.|Testa justering och värme och sätt sedan tillbaka dörrsidan.",
+"Door card (inner door panel)":"Leta upp alla skruvar, ofta i armstödet, vid dörrhandtaget och längs kanterna. En video för din exakta modell hjälper.|Ta bort skruvarna och eventuella små lock.|För ett plastverktyg runt kanten för att lossa clipsen.|Lyft panelen uppåt och av fönsterlisten.|Dra ur knapparna och haka loss handtagets vajer.|Vid montering: anslut allt, häng panelen över listen och tryck i clipsen.",
+"Window regulator and motor":"Koppla bort batteriet och ta bort dörrsidan.|Vik försiktigt undan plastfolien.|Tejpa fast rutan mot dörramen så att den inte kan falla.|Skruva ur bultarna som håller rutan i fönsterhissen.|Dra ur motorns kontakt, skruva ur fönsterhissens bultar och ta ut den genom hålet.|Montera den nya fönsterhissen, skruva fast rutan igen och ta bort tejpen.|Testa fönstret innan du sätter tillbaka plastfolien och dörrsidan.",
+"Door handle":"Ta bort dörrsidan och plastfolien.|Leta upp stängerna eller vajrarna från handtaget till låset och lossa dem.|Skruva ur handtagets bultar eller muttrar inifrån.|Ta bort det gamla handtaget och montera det nya.|Anslut stänger eller vajrar och testa utifrån och inifrån innan du sätter tillbaka panelen.",
+"Door lock actuator":"Koppla bort batteriet och ta bort dörrsidan.|Haka loss handtagens vajrar och dra ur låsets kontakt.|Skruva ur skruvarna i dörrens kant som håller låset.|Ta ut låset genom dörren.|Montera det nya låset och sätt tillbaka skruvar och vajrar.|Testa låsning med fjärrkontrollen och handtagen innan du sätter tillbaka panelen.",
+"Door and window seals":"Dra av den gamla listen för hand.|Rengör karmen med lite tvålvatten och låt torka.|Börja upptill eller vid den markerade punkten och tryck på den nya listen.|Arbeta runt karmen och tryck bestämt. Sträck den inte.|Stäng dörren försiktigt och kontrollera att den tätar runt om.",
+"Tailgate gas struts":"Öppna bakluckan och låt någon hålla den, eller stötta den med en stadig stång.|Byt en gasfjäder i taget.|Lyft det lilla clipset i änden med en skruvmejsel och dra av änden från kulan.|Gör likadant i andra änden.|Tryck på den nya gasfjädern på båda kulorna tills de klickar. Notera vilken ände som ska uppåt.|Byt den andra gasfjädern på samma sätt och testa.",
+"Bonnet release cable":"Ta bort panelen runt motorhuvsöppnaren vid fotutrymmet.|Ta reda på hur vajern går till huvlåset, ofta längst fram.|Om huven är stängd kan du behöva nå låset underifrån för att öppna den.|Haka loss den gamla vajern i båda ändar och dra den nya samma väg.|Haka fast båda ändarna och testa innan du stänger huven.",
+"Bumper removal":"Leta upp alla fästen: skruvar i hjulhusen, bultar under bilen och clips under grillen eller motorhuven.|Ta bort alla och håll ihop dem.|Dra ur dimljus, sensorer eller spolarslangar bakom stötfångaren.|Dra försiktigt ut hörnen från hjulhusen och dra sedan stötfångaren framåt.|Vid montering: rikta in den, anslut allt och sätt tillbaka fästena.",
+"Small scratches and chips":"Leta upp färgkoden på en dekal i dörrkarmen eller bagaget och köp matchande bättringsfärg.|Tvätta och torka ytan.|Om det finns rost, ta bort den försiktigt med fint sandpapper.|Klicka tunna lager färg i skadan med en fin pensel eller tandpetare. Låt varje lager torka.|Lägg på klarlack om din sats har det.|Polera lätt efter en vecka.",
+"Small dents":"Rengör området runt bucklan.|Limma fast en dragfot från satsen mitt i bucklan med varmlimmet.|Låt den härda och dra sedan försiktigt med dragverktyget.|Lossa limmet med sprit och upprepa vid behov.|Knacka försiktigt ner eventuella höga punkter med satsens verktyg.|Djupa eller skarpa bucklor, eller sådana med sprucken lack, behöver en lackverkstad.",
+"Rust spots":"Tvätta och torka ytan och maskera av med tejp.|Slipa bort rosten tills du når ren metall.|Stryk rostomvandlare på eventuell kvarvarande rost.|Lägg på grundfärg och låt torka.|Spruta eller pensla tunna lager färg och sedan klarlack.|Om du hittar hål behöver området lagas på en verkstad.",
+"Mud flaps":"Rengör hjulhuset.|Håll stänkskyddet på plats och markera hålen.|Använd befintliga hål om möjligt. Borra bara om satsen säger det.|Skruva fast stänkskyddet ordentligt.|Kontrollera att hjulet inte nuddar det när du vrider ratten fullt.",
+"Number plate":"Ta bort den gamla skyltens skruvar eller tejp.|Rengör ytan.|Rikta in den nya skylten rakt och på samma plats.|Skruva fast den, eller använd stark dubbelhäftande tejp.|Kontrollera att den sitter rakt och är lätt att läsa.",
+"Sunroof drains":"Öppna takluckan och leta upp de små dräneringshålen i de främre hörnen.|För försiktigt ner en tunn, böjlig tråd eller trimmertråd i varje hål.|Häll lite vatten i hörnet och kontrollera att det rinner ut under bilen.|Upprepa tills vattnet rinner fritt.",
+"Interior light bulb":"Slå av lampans brytare.|Bänd försiktigt loss glaset med ett plastverktyg.|Dra ut den gamla lampan.|Sätt i en ny lampa av samma typ.|Testa den och klicka sedan fast glaset.",
+"Seats and seat belts":"Det här jobbet lämnas bäst till en verkstad.|Säkerhetsbälten och många säten innehåller krockkuddar och bältessträckare som kan utlösas.|Rör aldrig krockkuddar eller bältessträckare själv.|En verkstad monterar det nya bältet och kontrollerar att krockkuddesystemet är felfritt."
+});
 
-const LV=["","Easy","Medium","Hard","Workshop"];
+const CSV={brakes:"Bromsar",elec:"Batteri och el",lights:"Lampor och ljus",wipers:"Torkare och vindruta",fluids:"Olja, filter och vätskor",engine:"Motordelar",cooling:"Kylsystem",hvac:"Värme och AC",susp:"Hjulupphängning och styrning",clutch:"Koppling och växellåda",fuel:"Bränslesystem",exhaust:"Avgassystem",wheels:"Hjul och däck",body:"Kaross, dörrar och inredning"};
+const tSv=t=>t.replace(/ to /g," till ").replace("per side","per sida").replace("per pair","per par").replace(/days?/,"dagar");
+CATS.forEach(c=>{c.en=c.n;c.sv=CSV[c.id]||c.n});
+PARTS.forEach(p=>{const j=JSV[p.n]||[p.n,p.tools,p.tip,p.s];p.en={n:p.n,tools:p.tools,tip:p.tip,s:p.s,t:p.t,steps:p.steps};p.sv={n:j[0],tools:j[1],tip:j[2],s:j[3],t:tSv(p.t),steps:(SSV[p.n]||"").split("|").filter(Boolean)}});
+let LANG="en";
+try{const sv=localStorage.getItem("fixcar.lang");LANG=sv==="sv"||sv==="en"?sv:((navigator.language||"").toLowerCase().startsWith("sv")?"sv":"en")}catch(e){LANG=(navigator.language||"").toLowerCase().startsWith("sv")?"sv":"en"}
+const I18N={sv:{
+sub:"Välj ditt bilmärke, tryck på delen som behöver lagas och följ steg-för-steg-guiden eller titta på en video.",
+lab1:"1. Ditt bilmärke",lab2:"2. Din modell och årsmodell",fmod:"Modell",fyear:"Årsmodell",feng:"Motor eller detaljer (valfritt)",pheng:"t.ex. 1.6 diesel",
+risk:"<strong>Alla reparationer görs på egen risk.</strong> Appen ger bara allmänna råd och kan inte se din bil. Kontrollera alltid att en video visar exakt din bil innan du börjar. Om du är osäker eller ovan vid bilar, lämna bilen till en verkstad i stället.",
+lab3:"3. Tryck på en del av bilen",phq:"Sök bland alla delar",
+note:"Svårighetsgrad och tid är ungefärliga för en nybörjare och varierar mellan modeller. Jobb märkta Verkstad lämnas bäst till ett proffs. Videor öppnas på YouTube, sökta på ditt märke och din modell.",
+bh:"Innan du börjar",bp:"De flesta av de här jobben är säkra för en nybörjare. Några saker gäller alltid.",
+bl:"<li>Parkera på plan mark med handbromsen åtdragen och motorn avstängd och sval.</li><li>Gå aldrig under en bil som bara står på domkraften. Använd pallbockar.</li><li>Bromsar, styrning och däck håller dig vid liv. Om du är osäker efter en reparation, låt en verkstad kontrollera innan du kör.</li><li>Använd handskar och skyddsglasögon vid batteri och vätskor, och lämna gammal olja och gamla batterier till återvinning.</li><li>Rör aldrig krockkuddar. De kan utlösas och orsaka allvarliga skador.</li><li>El- och hybridbilar har delar med hög spänning, ofta med orange kablar. Rör dem inte.</li>",
+disc:"<strong>Ansvarsfriskrivning:</strong> All information i den här appen och i de länkade videorna är endast allmän vägledning, och allt arbete du utför på din bil sker helt på egen risk. Videorna är gjorda av andra personer, inte av den här appen. Vi kan inte garantera att informationen eller videorna är korrekta, fullständiga eller passar din bil, och vi tar inget ansvar för fel, skador eller kostnader som kan uppstå. Innan du börjar ett arbete är det ditt ansvar att kontrollera att videon och delarna stämmer med din bils exakta märke, modell, årsmodell och motor. Om du är osäker, oerfaren eller ovan vid bilar, lämna alltid bilen till en verkstad eller en kvalificerad mekaniker.",
+fa:"Om appen",fp:"Integritetspolicy",ft:"Villkor och ansvarsfriskrivning",
+chooseModel:"Välj modell",chooseYear:"Välj år",older:"Äldre: skriv det under detaljer",jobs:"jobb",results:"Resultat för",
+empty:"Inga delar matchar sökningen. Prova ”lampa”, ”filter” eller ”batteri”.",card:"Steg och video",
+diff:"Svårighet",time:"Tid",area:"Område",need:"Du behöver:",safety:"Säkerhet:",steps:"Steg för steg",tip:"Tips:",close:"Stäng",
+shop:"<strong>Verkstad rekommenderas.</strong> Det här jobbet kräver specialverktyg eller erfarenhet. Titta gärna på videon för att förstå det, men låt en verkstad göra jobbet om du inte är van.",
+pickModel:"Välj modell och årsmodell högst upp för att få videor för exakt din bil.",yt:"Titta också på YouTube",
+ytAlt:"Öppnar YouTube med videor för {car}. Välj en som visar exakt din bil.",
+sheetDisc:"Innan du börjar, kontrollera att videon visar samma modell, årsmodell och motor som din bil. Videor är gjorda av andra och kan innehålla fel. Du gör arbetet på egen risk, och om du är osäker eller ovan vid bilar, lämna bilen till en verkstad.",
+LV:["","Lätt","Medel","Svår","Verkstad"],
+body:{h:"Halvkombi",d:"Sedan",e:"Kombi",s:"SUV",v:"Skåpbil",p:"Pickup",c:"Coupé",m:"Familjebil (MPV)"},
+sw:["Märkets färg","Vit","Svart","Silver","Röd","Blå","Grön"]
+},en:{chooseModel:"Choose model",chooseYear:"Choose year",older:"Older: type it under details",jobs:"jobs",results:"Results for",
+empty:"No parts match that search. Try “bulb”, “filter” or “battery”.",card:"Steps and video",
+diff:"Difficulty",time:"Time",area:"Area",need:"You will need:",safety:"Safety:",steps:"Step by step",tip:"Tip:",close:"Close",
+shop:"<strong>Workshop recommended.</strong> This job needs special tools or experience. Watch the video to understand it, but let a workshop do it unless you are experienced.",
+pickModel:"Choose your model and year at the top to get videos for your exact car.",yt:"Also watch it on YouTube",
+ytAlt:"Opens YouTube with videos for {car}. Pick one that shows your exact car.",
+sheetDisc:"Before you start, make sure the video shows the same model, year and engine as your car. Videos are made by other people and may contain mistakes. You do this work at your own risk, and if you are unsure or new to cars, take your car to a workshop.",
+LV:["","Easy","Medium","Hard","Workshop"],
+body:{h:"Hatchback",d:"Saloon",e:"Estate",s:"SUV",v:"Van",p:"Pickup",c:"Coupé",m:"People carrier"},
+sw:["Brand colour","White","Black","Silver","Red","Blue","Green"]}};
+const T=k=>(I18N[LANG][k]!==undefined?I18N[LANG][k]:I18N.en[k]);
+const ORIG={};document.querySelectorAll("[data-i]").forEach(el=>ORIG[el.dataset.i]=el.innerHTML);document.querySelectorAll("[data-ph]").forEach(el=>ORIG[el.dataset.ph]=el.placeholder);
+function applyLang(){
+ document.documentElement.lang=LANG;
+ PARTS.forEach(p=>Object.assign(p,p[LANG]));CATS.forEach(c=>c.n=c[LANG]);
+ document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;el.innerHTML=LANG==="sv"&&I18N.sv[k]!==undefined?I18N.sv[k]:ORIG[k]});
+ document.querySelectorAll("[data-ph]").forEach(el=>{const k=el.dataset.ph;el.placeholder=LANG==="sv"&&I18N.sv[k]?I18N.sv[k]:ORIG[k]});
+ document.querySelectorAll(".lg").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
+}
+
+
+const LV=new Proxy([],{get:(t,i)=>T("LV")[i]});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MODELS={
@@ -500,8 +841,9 @@ const lvl=l=>`<span class="lvl" aria-hidden="true">${[1,2,3,4].map(i=>`<i class=
 const carName=()=>[st.brand,st.mod,st.year,st.model.trim()].filter(Boolean).join(" ");
 const yt=p=>"https://www.youtube.com/results?search_query="+encodeURIComponent(carName()+" "+p.q);
 const fillModels=()=>{const list=MODELS[st.brand].split(",");if(st.mod&&!list.includes(st.mod))st.mod="";
- $("mod").innerHTML=`<option value="">Choose model</option>`+list.map(m=>`<option${m===st.mod?" selected":""}>${esc(m)}</option>`).join("");
- $("year").innerHTML=`<option value="">Choose year</option>`+YEARS.map(y=>`<option${y===st.year?" selected":""}>${y}</option>`).join("")+`<option value="" disabled>Older: type it under details</option>`};
+ $("mod").innerHTML=`<option value="">${T("chooseModel")}</option>`+list.map(m=>`<option${m===st.mod?" selected":""}>${esc(m)}</option>`).join("");
+ $("year").innerHTML=`<option value="">${T("chooseYear")}</option>`+YEARS.map(y=>`<option${y===st.year?" selected":""}>${y}</option>`).join("")+`<option value="" disabled>${T("older")}</option>`};
+applyLang();
 fillModels();
 
 const BODY={
@@ -547,38 +889,39 @@ function drawCar(){
  <rect x="34" y="${B.hy+26}" width="26" height="30" rx="6" fill="#26292d"/>
  <rect x="746" y="${B.ty}" width="18" height="${bodyType()==="v"?70:26}" rx="5" fill="#d3312a"/>`;
  s.insertAdjacentHTML("beforeend",CATS.map((c,i)=>`<g class="hot${c.id===st.cat?" on":""}" data-c="${c.id}" tabindex="0" role="button" aria-label="${esc(c.n)}"><circle class="ring" cx="${c.x}" cy="${c.y}" r="16"/><circle class="d" cx="${c.x}" cy="${c.y}" r="16"/><text x="${c.x}" y="${c.y}">${i+1}</text></g>`).join(""));
- $("carcap").textContent=`${[st.brand,st.mod,st.year].filter(Boolean).join(" ")} · ${BODY[bodyType()].n}`;
- $("paints").innerHTML=SWATCH.map(([n,v])=>`<button class="sw" data-paint="${v}" aria-label="${n}" title="${n}" aria-pressed="${(st.paint||"")===v}" style="background:${v||PAINT[st.brand]}"></button>`).join("");
+ $("carcap").textContent=`${[st.brand,st.mod,st.year].filter(Boolean).join(" ")} · ${T("body")[bodyType()]}`;
+ $("paints").innerHTML=SWATCH.map(([n0,v],i)=>{const n=T("sw")[i];return `<button class="sw" data-paint="${v}" aria-label="${n}" title="${n}" aria-pressed="${(st.paint||"")===v}" style="background:${v||PAINT[st.brand]}"></button>`}).join("");
 }
 function render(){
  $("brands").innerHTML=BRANDS.map(b=>`<button class="chip" aria-pressed="${b===st.brand}" data-b="${esc(b)}">${esc(b)}</button>`).join("");
- $("key").innerHTML=CATS.map((c,i)=>`<li><button aria-pressed="${c.id===st.cat}" data-c="${c.id}"><b>${i+1}</b>${esc(c.n)}<small>${PARTS.filter(p=>p.c===c.id).length} jobs</small></button></li>`).join("");
+ $("key").innerHTML=CATS.map((c,i)=>`<li><button aria-pressed="${c.id===st.cat}" data-c="${c.id}"><b>${i+1}</b>${esc(c.n)}<small>${PARTS.filter(p=>p.c===c.id).length} ${T("jobs")}</small></button></li>`).join("");
  $("tabs").innerHTML=CATS.map(c=>`<button class="tab" role="tab" aria-selected="${c.id===st.cat}" data-c="${c.id}">${esc(c.n)}</button>`).join("");
  drawCar();
  const q=$("q").value.trim().toLowerCase();
- const list=q?PARTS.filter(p=>(p.n+" "+p.q).toLowerCase().includes(q)):PARTS.filter(p=>p.c===st.cat);
- $("ctitle").textContent=q?`Results for “${$("q").value.trim()}”`:`${[st.brand,st.mod,st.year].filter(Boolean).join(" ")}: ${CATS.find(c=>c.id===st.cat).n}`;
- $("parts").innerHTML=list.length?list.map(p=>`<button class="part" data-p="${PARTS.indexOf(p)}"><h3>${esc(p.n)}</h3><div class="meta"><span>${lvl(p.l)} ${LV[p.l]}</span><span>${esc(p.t)}</span>${q?`<span>${esc(CATS.find(c=>c.id===p.c).n)}</span>`:""}</div><span class="w">Steps and video</span></button>`).join(""):`<p class="empty">No parts match that search. Try “bulb”, “filter” or “battery”.</p>`;
+ const list=q?PARTS.filter(p=>(p.en.n+" "+p.sv.n+" "+p.q).toLowerCase().includes(q)):PARTS.filter(p=>p.c===st.cat);
+ $("ctitle").textContent=q?`${T("results")} “${$("q").value.trim()}”`:`${[st.brand,st.mod,st.year].filter(Boolean).join(" ")}: ${CATS.find(c=>c.id===st.cat).n}`;
+ $("parts").innerHTML=list.length?list.map(p=>`<button class="part" data-p="${PARTS.indexOf(p)}"><h3>${esc(p.n)}</h3><div class="meta"><span>${lvl(p.l)} ${LV[p.l]}</span><span>${esc(p.t)}</span>${q?`<span>${esc(CATS.find(c=>c.id===p.c).n)}</span>`:""}</div><span class="w">${T("card")}</span></button>`).join(""):`<p class="empty">${T("empty")}</p>`;
 }
 function open(i){
  const p=PARTS[i];
- $("panel").innerHTML=`<div class="ph"><div><p class="lab">${esc(carName())}</p><h2 id="stitle">${esc(p.n)}</h2></div><button class="x" id="close" aria-label="Close">×</button></div>
- <div class="facts"><div><small>Difficulty</small><b>${LV[p.l]}</b></div><div><small>Time</small><b>${esc(p.t)}</b></div><div><small>Area</small><b>${esc(CATS.find(c=>c.id===p.c).n.split(" ")[0])}</b></div></div>
- <p><strong>You will need:</strong> ${esc(p.tools)}</p>
- ${p.s?`<div class="warn"><strong>Safety:</strong> ${esc(p.s)}</div>`:""}
- <h3 class="sh">Step by step</h3><ol class="steps">${p.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
- ${p.tip?`<p><strong>Tip:</strong> ${esc(p.tip)}</p>`:""}
- ${p.l===4?`<div class="warn"><strong>Workshop recommended.</strong> This job needs special tools or experience. Watch the video to understand it, but let a workshop do it unless you are experienced.</div>`:""}
- <a class="btn" href="${yt(p)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Also watch it on YouTube</a>
- ${st.mod&&st.year?"":`<div class="warn">Choose your model and year at the top to get videos for your exact car.</div>`}
- <span class="alt">Opens YouTube with videos for ${esc(carName())}. Pick one that shows your exact car.</span>
- <p class="disc">Before you start, make sure the video shows the same model, year and engine as your car. Videos are made by other people and may contain mistakes. You do this work at your own risk, and if you are unsure or new to cars, take your car to a workshop.</p>`;
+ $("panel").innerHTML=`<div class="ph"><div><p class="lab">${esc(carName())}</p><h2 id="stitle">${esc(p.n)}</h2></div><button class="x" id="close" aria-label="${T("close")}">×</button></div>
+ <div class="facts"><div><small>${T("diff")}</small><b>${LV[p.l]}</b></div><div><small>${T("time")}</small><b>${esc(p.t)}</b></div><div><small>${T("area")}</small><b>${esc(CATS.find(c=>c.id===p.c).n.split(" ")[0])}</b></div></div>
+ <p><strong>${T("need")}</strong> ${esc(p.tools)}</p>
+ ${p.s?`<div class="warn"><strong>${T("safety")}</strong> ${esc(p.s)}</div>`:""}
+ <h3 class="sh">${T("steps")}</h3><ol class="steps">${p.steps.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+ ${p.tip?`<p><strong>${T("tip")}</strong> ${esc(p.tip)}</p>`:""}
+ ${p.l===4?`<div class="warn">${T("shop")}</div>`:""}
+ <a class="btn" href="${yt(p)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${T("yt")}</a>
+ ${st.mod&&st.year?"":`<div class="warn">${T("pickModel")}</div>`}
+ <span class="alt">${T("ytAlt").replace("{car}",esc(carName()))}</span>
+ <p class="disc">${T("sheetDisc")}</p>`;
  $("sheet").classList.add("open");
  $("close").focus();
 }
 const shut=()=>$("sheet").classList.remove("open");
 const pickCat=c=>{st.cat=c;$("q").value="";save();render()};
 document.addEventListener("click",e=>{
+ const lg=e.target.closest("[data-lang]");if(lg){LANG=lg.dataset.lang;try{localStorage.setItem("fixcar.lang",LANG)}catch(x){};applyLang();fillModels();render();return}
  const w=e.target.closest("[data-paint]");if(w){st.paint=w.dataset.paint;save();drawCar();return}
  const b=e.target.closest("[data-b]");if(b){st.brand=b.dataset.b;st.mod="";fillModels();save();render();return}
  const c=e.target.closest("[data-c]");if(c){pickCat(c.dataset.c);if(c.closest("svg,#key"))$("tabs").scrollIntoView({behavior:"smooth",block:"start"});return}
