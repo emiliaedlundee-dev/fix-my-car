@@ -1,7 +1,7 @@
 {
 "Audi|TT": "Audi TT 8S front",
 "Audi|e-tron": "Audi e-tron 55 quattro front",
-"Audi|A4": "Audi A4 B9 limousine front||a4(?!.*(button|interior|console|cockpit))",
+"Audi|A4": "Audi A4 front||a4.*front",
 "BMW|i3": "BMW i3 front",
 "BMW|i4": "BMW i4 eDrive40 front",
 "BMW|3 Series": "BMW 3 Series G20 front",
