@@ -10,6 +10,7 @@ BR = [(b, v.split(",")) for b, v in re.findall(r'"([^"]+)":"([^"]+)"', M)]
 BADW = "interior innen engine motorraum rear heck back badge dash logo emblem wheel wheels felge detail cockpit inside seat seats trunk boot light lights lamp grille crash wreck damage damaged race racing rally police polizei taxi toy lego diecast miniature concept prototype limo limousine tuning rust interieur steering ambulance fire camper advert brochure drawing sketch map hinten heckansicht rückansicht tail engine bay dashboard key".split()
 BAD = re.compile(r"\b(" + "|".join(BADW) + r")\b|model car|\.svg|\.tif|\.png", re.I)
 OK = re.compile(r"^(CC BY(-SA)? [0-9.]+|CC0|Public domain)", re.I)
+os.makedirs("photos", exist_ok=True)
 IDX = "photos/index.json"
 idx = json.load(open(IDX)) if os.path.exists(IDX) else {}
 def req(url, tries=6):
