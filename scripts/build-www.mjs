@@ -23,7 +23,11 @@ for (const e of readdirSync(".", { withFileTypes: true })) {
 for (const f of readdirSync(OUT)) {
   if (!f.endsWith(".html")) continue;
   const p = `${OUT}/${f}`;
-  const html = readFileSync(p, "utf8").replace(/"serviceWorker" in navigator/g, "false");
+  // The Content-Security-Policy line protects the website; inside the app the
+  // files come from the phone itself, and Capacitor needs its own bridge.
+  const html = readFileSync(p, "utf8")
+    .replace(/"serviceWorker" in navigator/g, "false")
+    .replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n?/, "");
   writeFileSync(p, html);
 }
 rmSync(`${OUT}/sw.js`, { force: true });
