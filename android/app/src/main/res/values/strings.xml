@@ -2,8 +2,8 @@
 <resources>
     <string name="app_name">Fix My Car</string>
     <string name="title_activity_main">Fix My Car</string>
-    <string name="package_name">se.fixmycar.app</string>
-    <string name="custom_url_scheme">se.fixmycar.app</string>
+    <string name="package_name">se.emiliaedlundee.fixmycar</string>
+    <string name="custom_url_scheme">se.emiliaedlundee.fixmycar</string>
     <!-- AdMob app ID (Fix My Car) -->
     <string name="admob_app_id">ca-app-pub-6157165052179019~5310324855</string>
 </resources>
