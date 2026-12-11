@@ -81,6 +81,6 @@ Källa: Googles egen lista för AdMob, https://developers.google.com/admob/andro
 | --- | --- | --- |
 | Appikon | `play-icon-512.png` | 512 × 512 |
 | Funktionsgrafik (Feature graphic) | `feature-graphic-sv.png` / `feature-graphic-en.png` | 1024 × 500 |
-| Skärmbilder telefon (2–8 st) | `screenshot-sv-1.png` … `screenshot-sv-6.png` och `screenshot-en-…` | 1080 × 1920 |
+| Skärmbilder telefon (2–8 st) | `screenshot-sv-1.png` … `screenshot-sv-7.png` och `screenshot-en-…` | 1080 × 1920 |
 
 Mappen `raw-sv` och `raw-en` har samma skärmbilder utan text runt om, om ni hellre vill använda dem.
