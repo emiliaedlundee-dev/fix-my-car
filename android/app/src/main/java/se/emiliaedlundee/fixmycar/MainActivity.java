@@ -1,4 +1,4 @@
-package se.fixmycar.app;
+package se.emiliaedlundee.fixmycar;
 
 import android.os.Bundle;
 import androidx.activity.EdgeToEdge;
