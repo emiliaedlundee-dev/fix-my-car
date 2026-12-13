@@ -65,6 +65,12 @@ const yt=p=>{const n=carName(),f=FUELQ[fuelOf()];return "https://www.youtube.com
 let PHOTOS={};
 fetch("photos/index.json").then(r=>r.ok?r.json():{}).then(d=>{PHOTOS={};for(const k in d||{})if(d[k]&&d[k].f)PHOTOS[k]=d[k];show()}).catch(()=>{});
 const photo=(b,m)=>PHOTOS[b+"|"+m];
+let PARTPH={};
+fetch("parts/index.json").then(r=>r.ok?r.json():{}).then(d=>{PARTPH=d||{};if(route()==="job")show()}).catch(()=>{});
+function realPhoto(p){
+ const x=PARTPH[p.en.n];if(!x||!x.f)return "";const sv=LANG==="sv";
+ return `<h4>${sv?"Så ser den ut i verkligheten":"What it looks like in real life"}</h4><figure class="rph"><img src="parts/${esc(x.f)}" alt="${esc(p.n)}" loading="lazy" decoding="async"><figcaption>${sv?"Foto":"Photo"}: <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.a||"Wikimedia Commons")}</a>, ${esc(x.l)}. ${sv?"Exempelbild, delen på din bil kan se lite annorlunda ut.":"Example photo, the part on your car may look a little different."}</figcaption></figure>`;
+}
 const BPIC={Toyota:"Corolla",Volkswagen:"Golf",Volvo:"XC60",Ford:"Focus",Honda:"Civic",BMW:"3 Series","Mercedes-Benz":"C-Class",Audi:"A4",Kia:"Sportage",Hyundai:"Tucson",Nissan:"Qashqai",Skoda:"Octavia",Peugeot:"208",Renault:"Clio",Mazda:"CX-5",Opel:"Astra",Tesla:"Model 3",Chevrolet:"Camaro",Jeep:"Wrangler",Dodge:"Challenger",Chrysler:"300C",Cadillac:"Escalade",Lancia:"Ypsilon",RAM:"1500",GMC:"Sierra",Lincoln:"Navigator",Buick:"Enclave",Pontiac:"Firebird",Hummer:"H2"};
 const brandPic=b=>photo(b,BPIC[b])||MODELS[b].split(",").map(m=>photo(b,m)).find(Boolean);
 
@@ -193,7 +199,7 @@ function whereBlock(p){
  const pill=c&&c.pill?c.pill:(sv?s[3]:s[2]);
  const pic=c?`<div class="skw">${sceneSVG(c.key,c.hl,p.n,c.hide,c.extra)}</div><p class="skcap">${esc(c.cap||(sv?SC[c.key].lab[1]:SC[c.key].lab[0]))} ${sv?"Delen är markerad med gult.":"The part is marked in yellow."}</p>`:`<div class="diagram">${whereSVG(w[0])}</div>`;
  const part=k&&PK[k[2]]?`<div class="lk"><div class="lkp">${partSVG(k[2],p.n)}</div><p>${esc(sv?w[2]:w[1])}</p></div>`:`<p>${esc(sv?w[2]:w[1])}</p>`;
- return `<div class="card where"><h3>${T("whereH")}</h3><p class="pill">${ic("pin")}${esc(pill)}</p>${pic}<h4>${T("looks")}</h4>${part}<p class="muted small">${sv?"Förenklade skisser. Din bil kan se annorlunda ut, så jämför alltid med videon för just din modell.":"Simplified sketches. Your car may look different, so always compare with a video for your exact model."}</p></div>`;
+ return `<div class="card where"><h3>${T("whereH")}</h3><p class="pill">${ic("pin")}${esc(pill)}</p>${pic}<h4>${T("looks")}</h4>${part}${realPhoto(p)}<p class="muted small">${sv?"Förenklade skisser. Din bil kan se annorlunda ut, så jämför alltid med videon för just din modell.":"Simplified sketches. Your car may look different, so always compare with a video for your exact model."}</p></div>`;
 }
 function toolsBlock(p){
  const sv=LANG==="sv",txt=(p.en.tools+" "+p.sv.tools).toLowerCase();
