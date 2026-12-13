@@ -9,7 +9,7 @@ IDX = "parts/index.json"
 idx = json.load(open(IDX, encoding="utf8")) if os.path.exists(IDX) else {}
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 def get(u):
-    for i in range(5):
+    for i in range(3):
         try:
             with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=60) as r: return r.read()
         except Exception as e: print("retry", e); time.sleep(5 * (i + 1))
@@ -19,7 +19,7 @@ for job, title in P.items():
     x = pool.get(title)
     if not x: print("missing", job); continue
     u = re.sub(r"/\d+px-", "/960px-", x["thumb"]) if x["w"] > 960 else x["url"]
-    b = get(u)
+    b = get(u) or get(x["thumb"])
     if not b: print("failed", job); continue
     im = Image.open(io.BytesIO(b)).convert("RGB"); im.thumbnail((720, 720))
     f = slug(job) + ".jpg"; im.save("parts/" + f, quality=80, optimize=True)
