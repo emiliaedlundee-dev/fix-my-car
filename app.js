@@ -189,9 +189,11 @@ function whereSVG(k){
 function whereBlock(p){
  const w=WHERE[p.en.n];if(!w)return "";const s=SPOTS[w[0]];const sv=LANG==="sv";
  const k=typeof SKJ!=="undefined"&&SKJ[p.en.n];
- const pic=k?`<div class="skw">${sceneSVG(k[0],k[1],p.n)}</div><p class="skcap">${esc(sv?SC[k[0]].lab[1]:SC[k[0]].lab[0])} ${sv?"Delen är markerad med gult.":"The part is marked in yellow."}</p>`:`<div class="diagram">${whereSVG(w[0])}</div>`;
+ const c=k&&typeof CARSPEC!=="undefined"&&st.brand?CARSPEC.scene(p.en.n,carObj(),k[0],k[1],sv):(k?{key:k[0],hl:k[1],hide:[],extra:[],pill:null,cap:null}:null);
+ const pill=c&&c.pill?c.pill:(sv?s[3]:s[2]);
+ const pic=c?`<div class="skw">${sceneSVG(c.key,c.hl,p.n,c.hide,c.extra)}</div><p class="skcap">${esc(c.cap||(sv?SC[c.key].lab[1]:SC[c.key].lab[0]))} ${sv?"Delen är markerad med gult.":"The part is marked in yellow."}</p>`:`<div class="diagram">${whereSVG(w[0])}</div>`;
  const part=k&&PK[k[2]]?`<div class="lk"><div class="lkp">${partSVG(k[2],p.n)}</div><p>${esc(sv?w[2]:w[1])}</p></div>`:`<p>${esc(sv?w[2]:w[1])}</p>`;
- return `<div class="card where"><h3>${T("whereH")}</h3><p class="pill">${ic("pin")}${esc(sv?s[3]:s[2])}</p>${pic}<h4>${T("looks")}</h4>${part}<p class="muted small">${sv?"Förenklade skisser. Din bil kan se annorlunda ut, så jämför alltid med videon för just din modell.":"Simplified sketches. Your car may look different, so always compare with a video for your exact model."}</p></div>`;
+ return `<div class="card where"><h3>${T("whereH")}</h3><p class="pill">${ic("pin")}${esc(pill)}</p>${pic}<h4>${T("looks")}</h4>${part}<p class="muted small">${sv?"Förenklade skisser. Din bil kan se annorlunda ut, så jämför alltid med videon för just din modell.":"Simplified sketches. Your car may look different, so always compare with a video for your exact model."}</p></div>`;
 }
 function toolsBlock(p){
  const sv=LANG==="sv",txt=(p.en.tools+" "+p.sv.tools).toLowerCase();

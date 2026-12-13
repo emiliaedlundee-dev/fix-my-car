@@ -305,10 +305,10 @@ const SKJ={
 "Change a flat tyre":["under",["jackpoints"],"wheel"],"Puncture repair kit":["side",["wheels"],"tyre"],"Tyre pressure":["side",["wheels"],"gauge"],"Tyre pressure warning reset":["dash",["cluster"],"tyre"],"Check tyre tread":["side",["wheels"],"tread"],"Swap summer and winter wheels":["side",["wheels"],"wheel"],"Rotate tyres":["side",["wheels"],"wheel"],"Wheel balancing":["side",["wheels"],"balance"],"Wheel trims and hubcaps":["side",["wheels"],"trim"],
 "Wing mirror glass":["door",["mirror"],"mirrorglass"],"Whole wing mirror":["door",["mirror"],"mirror"],"Door card (inner door panel)":["door",["doorcard"],"doorpanel"],"Window regulator and motor":["door",["regulator","winmotor"],"regulator"],"Door handle":["door",["handle"],"handle"],"Door lock actuator":["door",["lock"],"lockunit"],"Door and window seals":["door",["seal"],"seal"],"Tailgate gas struts":["rear",["struts"],"strut"],"Bonnet release cable":["dash",["bonnetrelease"],"cable"],"Bumper removal":["front",["bumper"],"bumper"],"Small scratches and chips":["side",["panel"],"paint"],"Small dents":["side",["panel"],"dent"],"Rust spots":["side",["panel"],"rust"],"Mud flaps":["side",["mudflap"],"mudflap"],"Number plate":["rear",["plate"],"plate"],"Sunroof drains":["roof",["drains"],"drainline"],"Seats and seat belts":["dash",["floor"],"seatbelt"]
 };
-function sceneSVG(key,hl,label){
+function sceneSVG(key,hl,label,hide,extra){
  const s=SC[key];if(!s)return "";
- const H=new Set(hl);let body="",mark="";
- for(const[id,m]of s.parts){if(H.has(id)){mark+=`<g class="hl">${m}</g>`}else body+=`<g class="p-${id}">${m}</g>`}
+ const H=new Set(hl),X=new Set(hide||[]);let body="",mark="";
+ for(const[id,m]of s.parts.concat(extra||[])){if(X.has(id))continue;if(H.has(id)){mark+=`<g class="hl">${m}</g>`}else body+=`<g class="p-${id}">${m}</g>`}
 
  return `<svg viewBox="0 0 400 260" class="sk" role="img" aria-label="${String(label||"").replace(/[<>"&]/g,"")}">${body}${mark}</svg>`;
 }

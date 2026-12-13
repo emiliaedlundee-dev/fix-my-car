@@ -312,6 +312,28 @@ add(["Fuel flap"],p=>p.fuel==="ev",
 "On your electric car this is the charge port flap. Many open electrically; do not force them. Check the handbook for a manual release.",
 "På din elbil är det luckan till laddporten. Många öppnas elektriskt; bänd inte. Se instruktionsboken för nödöppning.");
 
+/* ---------- sketches: draw the scene the way it looks on this car ---------- */
+const BOOT_BATT=p=>(p.b==="BMW"&&has(p.m,["1 Series","3 Series","5 Series","6 Series","7 Series","3 Series Gran Turismo","6 Series Gran Turismo","M3","M5"])&&(!p.y||p.y>=2004))||
+ (p.b==="Audi"&&has(p.m,["A6","A6 Allroad","A7","A8"])&&(!p.y||p.y>=2005))||
+ (p.b==="Chrysler"&&p.m==="300C")||(p.b==="Dodge"&&has(p.m,["Charger","Challenger","Magnum"]))||(p.b==="Toyota"&&has(p.m,["Prius","Prius+"]));
+const EV_BAY=["airbox","maf","throttle","engine","valvecover","coils","oilcap","injectors","egr","turbo","starter","clutchslave","alternator","belt","pspump","psfluid","dipstick","adblue","gearbox","thermostat"];
+const EV_UNDER=["engine","sumpplug","gearbox","gbplug","exhaust","o2","cat","dpf","heatshield","hangers","silencer","exgasket","tank","fuelpump","fuelfilter","gearcables"];
+function scene(job,car,key,hl,sv){
+ const p=profile(car);let hide=[],extra=[],pill=null;
+ if(job==="Car battery"&&key==="bay"&&BOOT_BATT(p)){
+  return{key:"rear",hl:["tailgate"],hide,extra,pill:sv?"I bagageutrymmet":"In the boot",cap:sv?"På din bil sitter batteriet oftast under golvet i bagageutrymmet. Under motorhuven finns startpunkter.":"On your car the battery is usually under the boot floor. There are jump-start points under the bonnet."};
+ }
+ if(p.fuel==="ev"){
+  if(key==="bay"){hide=EV_BAY.filter(x=>!hl.includes(x));extra=[["evbox",`<rect class="dash" x="120" y="86" width="190" height="100" rx="12"/><text class="tx" x="215" y="132">${sv?"Elbil":"Electric car"}</text><text class="tx" x="215" y="150">${sv?"(ingen bensin- eller dieselmotor)":"(no petrol or diesel engine)"}</text>`]]}
+  if(key==="under"){hide=EV_UNDER.filter(x=>!hl.includes(x));extra=[["evpack",`<rect class="bg2" x="100" y="72" width="200" height="116" rx="10"/><text class="tx" x="200" y="126">${sv?"Drivbatteri":"Drive battery"}</text><text class="tx" x="200" y="144">${sv?"(högspänning, rör inte)":"(high voltage, do not touch)"}</text>`]]}
+ }else{
+  if(p.fuel==="petrol"||p.fuel==="hybrid")hide=hide.concat(["adblue","dpf"]);
+  if(p.fuel==="diesel")hide.push("coils");
+  if(p.gear==="auto")hide.push("clutchslave");
+  hide=hide.filter(x=>!hl.includes(x));
+ }
+ return{key,hl,hide,extra,pill,cap:null};
+}
 function notes(job,car){
  const p=profile(car);
  const name=[p.b,p.m].filter(Boolean).join(" ");
@@ -321,5 +343,5 @@ function notes(job,car){
  const list=off?[]:R.filter(r=>hit(r[0])&&r[1](p)).map(r=>({en:fill(r[2]),sv:fill(r[3])}));
  return{p,off:off?{en:fill(off[2]),sv:fill(off[3])}:null,list};
 }
-return{notes,profile,detect,isEV:(b,m)=>inList(EV,b,m)};
+return{notes,scene,profile,detect,isEV:(b,m)=>inList(EV,b,m)};
 })();
