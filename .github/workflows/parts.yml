@@ -1,0 +1,34 @@
+# Finds free photos of car parts on Wikimedia Commons (list of candidates in parts/candidates.json).
+# Runs when the part search list changes, or by hand: Actions -> "Part photos" -> "Run workflow".
+name: Part photos
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, "claude/**"]
+    paths: ["scripts/find_part_photos.py", "scripts/part_queries.json", ".github/workflows/parts.yml"]
+
+permissions:
+  contents: write
+
+concurrency: parts-${{ github.ref }}
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python scripts/find_part_photos.py
+      - name: Save the list to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add parts/candidates.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Find free part photos on Wikimedia Commons"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
