@@ -41,7 +41,9 @@ android {
             if (System.getenv("ANDROID_KEYSTORE_FILE")) {
                 signingConfig signingConfigs.release
             }
-            minifyEnabled true
+            // Shrinking (R8) is off: it removed classes that the ads SDK loads by name
+            // (androidx.work WorkDatabase), which made the app crash at start.
+            minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
