@@ -55,7 +55,7 @@ jobs:
             adb logcat -d -b crash > /tmp/crash.txt || true
             adb logcat -d > /tmp/logcat.txt || true
             echo "===== CRASH BUFFER ====="; cat /tmp/crash.txt
-            echo "===== AndroidRuntime / Capacitor ====="; grep -E "AndroidRuntime|FATAL|Capacitor|chromium|Ads|AdMob" /tmp/logcat.txt | tail -200
+            echo "===== App log ====="; grep -iE "fixmycar|AndroidRuntime|FATAL|ActivityManager|Capacitor|DEBUG|libc|Ads|WebView|R8|ClassNotFound|NoSuch" /tmp/logcat.txt | grep -v "PackageParser" | tail -300
       - uses: actions/upload-artifact@v5
         if: always()
         with:
