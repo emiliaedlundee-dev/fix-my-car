@@ -12,7 +12,7 @@ en:{home:"Home",back:"Back",tagline:"Fix your own car, step by step.",sub:"Choos
 search:"Search all repairs, e.g. brake pads",brandH:"Choose your car brand",models:"models",continueH:"Continue with your car",
 risk:"<strong>All repairs are done at your own risk.</strong> The app gives general guidance and cannot see your car. If you are unsure or new to cars, take your car to a workshop.",
 modelH:"Choose your model",yearH:"Which year and engine?",yearP:"This helps us find videos for your exact car.",older:"Older than 1990? Type the year under engine.",
-engine:"Engine or details (optional)",enginePh:"e.g. 1.6 diesel",cont:"Continue",skip:"Skip",change:"Change car",
+engine:"Engine or details (optional)",fuelH:"Fuel",gearH:"Gearbox",FUEL:{petrol:"Petrol",diesel:"Diesel",hybrid:"Hybrid",ev:"Electric"},GEAR:{manual:"Manual",auto:"Automatic"},specH:"For your car",specP:"Notes that apply to your car. They are true for most cars of this brand and model, but not every year and engine. Always check your handbook.",offH:"This may not apply to your car",offP:"The general guide is below in case your car is different.",specMore:"Tell us your fuel and gearbox for more exact guides.",enginePh:"e.g. 1.6 diesel",cont:"Continue",skip:"Skip",change:"Change car",
 areasH:"What needs fixing?",tapCar:"Tap a part of the car",jobs:"jobs",jobsIn:"Repairs",results:"Results for",
 empty:"No repairs match that search. Try “bulb”, “filter” or “battery”.",
 diff:"Difficulty",time:"Time",need:"You will need",whereH:"Where is it?",looks:"What it looks like",toolsH:"The tools explained",safety:"Safety",steps:"Step by step",tip:"Tip",
@@ -28,7 +28,7 @@ sv:{home:"Hem",back:"Tillbaka",tagline:"Laga din egen bil, steg för steg.",sub:
 search:"Sök bland alla reparationer, t.ex. bromsbelägg",brandH:"Välj ditt bilmärke",models:"modeller",continueH:"Fortsätt med din bil",
 risk:"<strong>Alla reparationer görs på egen risk.</strong> Appen ger allmänna råd och kan inte se din bil. Om du är osäker eller ovan vid bilar, lämna bilen till en verkstad.",
 modelH:"Välj din modell",yearH:"Vilken årsmodell och motor?",yearP:"Det hjälper oss att hitta videor för exakt din bil.",older:"Äldre än 1990? Skriv året under motor.",
-engine:"Motor eller detaljer (valfritt)",enginePh:"t.ex. 1.6 diesel",cont:"Fortsätt",skip:"Hoppa över",change:"Byt bil",
+engine:"Motor eller detaljer (valfritt)",fuelH:"Drivmedel",gearH:"Växellåda",FUEL:{petrol:"Bensin",diesel:"Diesel",hybrid:"Hybrid",ev:"El"},GEAR:{manual:"Manuell",auto:"Automat"},specH:"För din bil",specP:"Tips som gäller din bil. De stämmer för de flesta bilar av det här märket och modellen, men inte alla årsmodeller och motorer. Kontrollera alltid instruktionsboken.",offH:"Det här gäller kanske inte din bil",offP:"Den allmänna guiden finns nedan om din bil skulle vara annorlunda.",specMore:"Ange drivmedel och växellåda för mer exakta guider.",enginePh:"t.ex. 1.6 diesel",cont:"Fortsätt",skip:"Hoppa över",change:"Byt bil",
 areasH:"Vad behöver lagas?",tapCar:"Tryck på en del av bilen",jobs:"jobb",jobsIn:"Reparationer",results:"Resultat för",
 empty:"Inga reparationer matchar sökningen. Prova ”lampa”, ”filter” eller ”batteri”.",
 diff:"Svårighet",time:"Tid",need:"Du behöver",whereH:"Var sitter den?",looks:"Så här ser den ut",toolsH:"Verktygen förklarade",safety:"Säkerhet",steps:"Steg för steg",tip:"Tips",
@@ -44,17 +44,22 @@ const T=k=>I18N[LANG][k]!==undefined?I18N[LANG][k]:I18N.en[k];
 const applyData=()=>{PARTS.forEach(p=>Object.assign(p,p[LANG]));CATS.forEach(c=>c.n=c[LANG]);document.documentElement.lang=LANG};
 
 /* ---------- state ---------- */
-let st={brand:"",mod:"",year:"",model:"",cat:"brakes",job:-1,q:"",paint:""};
+let st={brand:"",mod:"",year:"",model:"",fuel:"",gear:"",cat:"brakes",job:-1,q:"",paint:""};
 try{const s=JSON.parse(localStorage.getItem("fixcar")||"{}");
  if(BRANDS.includes(s.brand))st.brand=s.brand;
  if(st.brand&&typeof s.mod==="string"&&MODELS[st.brand].split(",").includes(s.mod))st.mod=s.mod;
  if(YEARS.includes(s.year))st.year=s.year;
  if(typeof s.model==="string")st.model=s.model.slice(0,60);
+ if(["petrol","diesel","hybrid","ev"].includes(s.fuel))st.fuel=s.fuel;
+ if(["manual","auto"].includes(s.gear))st.gear=s.gear;
  if(CATS.some(c=>c.id===s.cat))st.cat=s.cat;
  if(typeof s.paint==="string"&&/^(#[0-9a-f]{6})?$/.test(s.paint))st.paint=s.paint}catch(e){}
-const save=()=>{try{localStorage.setItem("fixcar",JSON.stringify({brand:st.brand,mod:st.mod,year:st.year,model:st.model,cat:st.cat,paint:st.paint}))}catch(e){}};
+const save=()=>{try{localStorage.setItem("fixcar",JSON.stringify({brand:st.brand,mod:st.mod,year:st.year,model:st.model,fuel:st.fuel,gear:st.gear,cat:st.cat,paint:st.paint}))}catch(e){}};
 const carName=()=>[st.brand,st.mod,st.year,st.model.trim()].filter(Boolean).join(" ");
-const yt=p=>"https://www.youtube.com/results?search_query="+encodeURIComponent(carName()+" "+p.q);
+const carObj=()=>({brand:st.brand,mod:st.mod,year:st.year,eng:st.model,fuel:st.fuel,gear:st.gear});
+const fuelOf=()=>typeof CARSPEC!=="undefined"&&st.brand?CARSPEC.profile(carObj()).fuel:st.fuel;
+const FUELQ={diesel:"diesel",hybrid:"hybrid",ev:"electric"};
+const yt=p=>{const n=carName(),f=FUELQ[fuelOf()];return "https://www.youtube.com/results?search_query="+encodeURIComponent(n+(f&&!n.toLowerCase().includes(f)?" "+f:"")+" "+p.q)};
 
 /* ---------- photos (free-licensed, from Wikimedia Commons) ---------- */
 let PHOTOS={};
@@ -131,18 +136,25 @@ function vHome(){
  <div class="brands">${BRANDS.map(b=>`<button class="brand${brandPic(b)?" hasimg":""}" data-brand="${esc(b)}" style="--bc:${PAINT[b]}">${brandPic(b)?`<span class="bimg"><img src="${esc(brandPic(b).f)}" alt="" loading="lazy" decoding="async"></span>`:`<span class="bdot"></span>`}<b>${esc(b)}</b><small>${MODELS[b].split(",").length} ${T("models")}</small></button>`).join("")}</div>
  <div class="risk">${T("risk")}</div>
  <h2 class="h2">${T("beforeH")}</h2><ul class="before">${T("beforeL").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
- <p class="disc">${T("disc")}</p>${footLinks()}<p class="ver">Version 18</p></div>`;
+ <p class="disc">${T("disc")}</p>${footLinks()}<p class="ver">Version 19</p></div>`;
 }
 function vModels(){
  const list=MODELS[st.brand].split(",");
  return `<div class="wrap"><h1 class="h1">${esc(st.brand)}</h1><p class="lead">${T("modelH")}</p>
  <div class="models">${list.map(m=>`<button class="model${m===st.mod?" on":""}" data-mod="${esc(m)}">${photoBlock(st.brand,m,false)}<span class="mn"><b>${esc(m)}</b><small>${T("body")[typeOf(m)]}</small></span></button>`).join("")}</div></div>`;
 }
+function chips(){
+ const auto=typeof CARSPEC!=="undefined"&&CARSPEC.isEV(st.brand,st.mod)&&!st.fuel?"ev":"";
+ const f=Object.entries(T("FUEL")).map(([k,v])=>`<button class="chip${(st.fuel||auto)===k?" on":""}" data-fuel="${k}">${v}</button>`).join("");
+ const g=Object.entries(T("GEAR")).map(([k,v])=>`<button class="chip${st.gear===k?" on":""}" data-gear="${k}">${v}</button>`).join("");
+ return `<div class="chipg"><span>${T("fuelH")}</span><div class="chips">${f}</div></div><div class="chipg"><span>${T("gearH")}</span><div class="chips">${g}</div></div>`;
+}
 function vYear(){
  return `<div class="wrap"><div class="yhead">${photoBlock(st.brand,st.mod,false)}<div><h1 class="h1">${esc(st.brand+" "+st.mod)}</h1><p class="lead">${T("yearH")}</p></div></div>
  <p class="muted">${T("yearP")}</p>
  <div class="years">${YEARS.map(y=>`<button class="yr${y===st.year?" on":""}" data-year="${y}">${y}</button>`).join("")}</div>
  <p class="muted">${T("older")}</p>
+ ${chips()}
  <label class="fld"><span>${T("engine")}</span><input id="eng" value="${esc(st.model)}" placeholder="${esc(T("enginePh"))}" autocomplete="off" maxlength="60"></label>
  <div class="sticky"><button class="btn" data-go="car">${st.year?T("cont"):T("skip")} ${ic("chev")}</button></div></div>`;
 }
@@ -187,14 +199,24 @@ function toolsBlock(p){
  return hit.length?`<details class="card tools"><summary>${T("toolsH")}</summary><ul>${hit.map(t=>`<li>${esc(sv?t[3]:t[2])}</li>`).join("")}</ul></details>`:"";
 }
 function stepsOf(p){const d=typeof DET!=="undefined"&&DET[p.en.n];return d?d[LANG==="sv"?"sv":"en"].split("|"):p.steps}
+function specBlock(p){
+ if(typeof CARSPEC==="undefined"||!st.brand)return{top:"",mid:""};
+ const r=CARSPEC.notes(p.en.n,carObj()),sv=LANG==="sv"?"sv":"en";
+ const top=r.off?`<div class="off"><strong>${T("offH")}</strong><p>${esc(r.off[sv])}</p><p class="small">${T("offP")}</p></div>`:"";
+ const more=!r.p.fuel||(!r.p.gear&&p.c==="clutch")?`<button class="link" data-go="year">${T("specMore")}</button>`:"";
+ const mid=r.list.length||more?`<div class="card spec"><h3>${ic("pin")} ${T("specH")}: ${esc(carName())}</h3>${r.list.length?`<ul>${r.list.map(n=>`<li>${esc(n[sv])}</li>`).join("")}</ul><p class="muted small">${T("specP")}</p>`:""}${more}</div>`:"";
+ return{top,mid};
+}
 function vJob(){
- const p=PARTS[st.job];if(!p)return vHome();
+ const p=PARTS[st.job];if(!p)return vHome();const sp=specBlock(p);
  return `<div class="wrap jobv"><p class="lead">${esc(carName()||"")}</p><h1 class="h1">${esc(p.n)}</h1>
  <div class="facts"><div><small>${T("diff")}</small><b>${lvl(p.l)} ${T("LV")[p.l]}</b></div><div><small>${T("time")}</small><b>${esc(p.t)}</b></div></div>
+ ${sp.top}
  ${p.l===4?`<div class="warn">${T("shop")}</div>`:""}
  ${p.s?`<div class="warn"><strong>${T("safety")}:</strong> ${esc(p.s)}</div>`:""}
  ${whereBlock(p)}
  <div class="card"><h3>${T("need")}</h3><p>${esc(p.tools)}</p></div>${toolsBlock(p)}
+ ${sp.mid}
  <h2 class="h2">${T("steps")}</h2><ol class="steps">${stepsOf(p).map(x=>{const[m,h]=x.split("~");return `<li><span class="sm">${esc(m)}</span>${h?`<span class="hint">${esc(h)}</span>`:""}</li>`}).join("")}</ol>
  ${p.tip?`<div class="tipb"><strong>${T("tip")}:</strong> ${esc(p.tip)}</div>`:""}
  ${st.mod&&st.year?"":`<div class="note">${T("pickModel")}</div>`}
@@ -225,14 +247,15 @@ function show(){
 }
 
 document.addEventListener("click",e=>{
- const t=e.target.closest("[data-brand],[data-mod],[data-year],[data-cat],[data-job],[data-go],[data-paint],[data-lang],#bback,#bhome");
+ const t=e.target.closest("[data-fuel],[data-gear],[data-brand],[data-mod],[data-year],[data-cat],[data-job],[data-go],[data-paint],[data-lang],#bback,#bhome");
  if(!t)return;
  if(t.id==="bback")return goBack();
  if(t.id==="bhome")return goHome();
  const d=t.dataset;
  if(d.lang){LANG=d.lang;try{localStorage.setItem("fixcar.lang",LANG)}catch(x){}show();return}
- if(d.brand!==undefined){if(st.brand!==d.brand){st.mod="";st.year="";st.model="";st.paint=""}st.brand=d.brand;save();go("models");return}
- if(d.mod!==undefined){if(st.mod!==d.mod){st.year=""}st.mod=d.mod;save();go("year");return}
+ if(d.brand!==undefined){if(st.brand!==d.brand){st.mod="";st.year="";st.model="";st.fuel="";st.gear="";st.paint=""}st.brand=d.brand;save();go("models");return}
+ if(d.mod!==undefined){if(st.mod!==d.mod){st.year="";st.fuel="";st.gear=""}st.mod=d.mod;save();go("year");return}
+ if(d.fuel!==undefined||d.gear!==undefined){const k=d.fuel!==undefined?"fuel":"gear";st[k]=st[k]===d[k]?"":d[k];save();const g=t.closest(".chipg");if(g)g.outerHTML=chips().split('</div></div>')[k==="fuel"?0:1]+'</div></div>';return}
  if(d.year!==undefined){st.year=d.year;save();go("car");return}
  if(d.cat!==undefined){st.cat=d.cat;save();go("jobs");return}
  if(d.job!==undefined){st.job=+d.job;go("job");return}
