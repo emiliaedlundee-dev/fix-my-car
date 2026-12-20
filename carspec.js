@@ -44,7 +44,9 @@ function profile(car){
  const modelFuel=inList(EV,b,m)?"ev":inList(HY,b,m)?"hybrid":"";
  const fuel=car.fuel||d.fuel||modelFuel;
  const gear=fuel==="ev"?"auto":(car.gear||d.gear);
- return{b,m,y:+car.year||0,fuel,gear,modelFuel};
+ // Cars older than the year list (1990) can have their year typed in the engine field, e.g. "1985 2.0".
+ const ey=(String(car.eng||"").match(/\b(19[0-8]\d)\b/)||[])[1];
+ return{b,m,y:+car.year||+ey||0,fuel,gear,modelFuel};
 }
 
 const R=[];// [job names or "*", test(p), en, sv]

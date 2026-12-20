@@ -2,7 +2,12 @@
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const YEARS=Array.from({length:37},(_,i)=>String(2026-i));
+const YEAR_MAX=Math.max(2026,new Date().getFullYear()+1);
+const YEARS=Array.from({length:YEAR_MAX-1989},(_,i)=>String(YEAR_MAX-i));
+// Search: light stemming so "bromsar", "torkare", "lampor" or "brakes" find "broms", "torkar", "lamp", "brake".
+const SUFFIX=["arna","erna","orna","are","ar","er","or","en","et","na","es","s"];
+const stem=w=>{for(const x of SUFFIX)if(w.endsWith(x)&&w.length-x.length>=4)return w.slice(0,-x.length);return w};
+const matches=(p,q)=>{const hay=(p.en.n+" "+p.sv.n+" "+p.q).toLowerCase();return q.split(/\s+/).filter(Boolean).every(w=>hay.includes(stem(w)))};
 
 /* ---------- language ---------- */
 let LANG="en";
@@ -97,7 +102,7 @@ function carSVG(type,col,hot){
  <path d="M44 ${B.hy+10} Q50 ${B.hy-2} 102 ${B.hy-6} L106 ${B.hy+6} Q72 ${B.hy+16} 46 ${B.hy+18} Z" fill="#fff4cf" stroke="#8a8f96"/>
  <rect x="34" y="${B.hy+26}" width="26" height="30" rx="6" fill="#26292d"/>
  <rect x="746" y="${B.ty}" width="18" height="${type==="v"?70:26}" rx="5" fill="#d3312a"/>`;
- if(hot)h+=CATS.map((c,i)=>`<g class="hot" data-cat="${c.id}" tabindex="0" role="button" aria-label="${esc(c.n)}"><circle class="ring" cx="${c.x}" cy="${c.y}" r="16"/><circle class="d" cx="${c.x}" cy="${c.y}" r="16"/><text x="${c.x}" y="${c.y}">${i+1}</text></g>`).join("");
+ if(hot)h+=CATS.map((c,i)=>`<g class="hot" data-cat="${c.id}" tabindex="0" role="button" aria-label="${esc(c.n)}"><circle class="hit" cx="${c.x}" cy="${c.y}" r="30" fill="transparent"/><circle class="ring" cx="${c.x}" cy="${c.y}" r="16"/><circle class="d" cx="${c.x}" cy="${c.y}" r="16"/><text x="${c.x}" y="${c.y}">${i+1}</text></g>`).join("");
  return `<svg viewBox="0 0 800 380" role="img" aria-label="${esc(carName())}">${h}</svg>`;
 }
 const paintOf=()=>st.paint||PAINT[st.brand]||"#7d8fa1";
@@ -182,7 +187,7 @@ function vJobs(){
  <div class="jobs">${list.map(p=>jobCard(p,false)).join("")}</div></div>`;
 }
 function vSearch(){
- const q=st.q.trim().toLowerCase();const list=q?PARTS.filter(p=>(p.en.n+" "+p.sv.n+" "+p.q).toLowerCase().includes(q)):[];
+ const q=st.q.trim().toLowerCase();const list=q?PARTS.filter(p=>matches(p,q)):[];
  return `<div class="wrap"><form class="sbox inl" id="sform" role="search">${ic("search")}<input id="q" type="search" placeholder="${esc(T("search"))}" aria-label="${esc(T("search"))}" value="${esc(st.q)}" autocomplete="off"></form>
  <h1 class="h1 small">${T("results")} “${esc(st.q)}”</h1>
  <div class="jobs" id="sres">${list.length?list.map(p=>jobCard(p,true)).join(""):`<p class="muted">${T("empty")}</p>`}</div></div>`;
@@ -227,7 +232,7 @@ function vJob(){
  ${sp.mid}
  <h2 class="h2">${T("steps")}</h2><ol class="steps">${stepsOf(p).map(x=>{const[m,h]=x.split("~");return `<li><span class="sm">${esc(m)}</span>${h?`<span class="hint">${esc(h)}</span>`:""}</li>`}).join("")}</ol>
  ${p.tip?`<div class="tipb"><strong>${T("tip")}:</strong> ${esc(p.tip)}</div>`:""}
- ${st.mod&&st.year?"":`<div class="note">${T("pickModel")}</div>`}
+ ${st.mod&&(st.year||/\b19[0-8]\d\b/.test(st.model))?"":`<div class="note">${T("pickModel")}</div>`}
  <a class="btn yt" href="${yt(p)}" target="_blank" rel="noopener">${ic("play")} ${T("yt")}</a>
  <p class="muted c">${T("ytAlt").replace("{car}",esc(carName()))}</p>
  <p class="disc">${T("sheetDisc")}</p></div>`;
@@ -262,14 +267,14 @@ document.addEventListener("click",e=>{
  const d=t.dataset;
  if(d.lang){LANG=d.lang;try{localStorage.setItem("fixcar.lang",LANG)}catch(x){}show();return}
  if(d.brand!==undefined){if(st.brand!==d.brand){st.mod="";st.year="";st.model="";st.fuel="";st.gear="";st.paint=""}st.brand=d.brand;save();go("models");return}
- if(d.mod!==undefined){if(st.mod!==d.mod){st.year="";st.fuel="";st.gear=""}st.mod=d.mod;save();go("year");return}
+ if(d.mod!==undefined){if(st.mod!==d.mod){st.year="";st.model="";st.fuel="";st.gear=""}st.mod=d.mod;save();go("year");return}
  if(d.fuel!==undefined||d.gear!==undefined){const k=d.fuel!==undefined?"fuel":"gear";st[k]=st[k]===d[k]?"":d[k];save();const g=t.closest(".chipg");if(g)g.outerHTML=chips().split('</div></div>')[k==="fuel"?0:1]+'</div></div>';return}
- if(d.year!==undefined){st.year=d.year;save();go("car");return}
+ if(d.year!==undefined){st.year=st.year===d.year?"":d.year;save();document.querySelectorAll(".yr").forEach(b=>b.classList.toggle("on",b.dataset.year===st.year));const c=document.querySelector('.sticky [data-go="car"]');if(c)c.innerHTML=(st.year?T("cont"):T("skip"))+" "+ic("chev");return}
  if(d.cat!==undefined){st.cat=d.cat;save();go("jobs");return}
  if(d.job!==undefined){st.job=+d.job;go("job");return}
  if(d.paint!==undefined){st.paint=d.paint;save();const dg=document.querySelector(".diagram");if(dg)dg.innerHTML=carSVG(typeOf(st.mod),paintOf(),true);document.querySelectorAll(".sw").forEach(s=>s.classList.toggle("on",s.dataset.paint===st.paint));return}
  if(d.go){go(d.go)}
 });
-document.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest(".hot");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();h.click()}});
+document.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest(".hot");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();h.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
 show();
 }
