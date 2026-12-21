@@ -3,7 +3,7 @@
 A do-it-yourself car repair guide. Choose your car brand, model, year and engine, tap the part of the car that needs fixing, and follow a numbered step-by-step guide or open how-to videos on YouTube.
 
 - 49 car brands and their common models, with generations for BMW
-- English and Swedish
+- English, Swedish and Arabic (Arabic is right-to-left; translations in `ar.js`)
 - 141 repair jobs in 14 areas, from wiper blades to clutches
 - Difficulty, time, tools, safety warnings and steps for every job
 - Jobs marked **Workshop** are best left to a professional
@@ -16,6 +16,7 @@ A do-it-yourself car repair guide. Choose your car brand, model, year and engine
 | `index.html` | App layout and design |
 | `app.js` | Screens, navigation and language switch |
 | `data.js` | Brands, models, repair jobs and step-by-step guides (English and Swedish) |
+| `ar.js` | Arabic translations of the interface, parts, guides and car notes. Machine-drafted, should be reviewed by a native speaker |
 | `manifest.webmanifest` | Lets phones install the app on the home screen |
 | `sw.js` | Keeps the app working without internet |
 | `icon-*.png` | App icons |

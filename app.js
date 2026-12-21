@@ -7,11 +7,14 @@ const YEARS=Array.from({length:YEAR_MAX-1989},(_,i)=>String(YEAR_MAX-i));
 // Search: light stemming so "bromsar", "torkare", "lampor" or "brakes" find "broms", "torkar", "lamp", "brake".
 const SUFFIX=["arna","erna","orna","are","ar","er","or","en","et","na","es","s"];
 const stem=w=>{for(const x of SUFFIX)if(w.endsWith(x)&&w.length-x.length>=4)return w.slice(0,-x.length);return w};
-const matches=(p,q)=>{const hay=(p.en.n+" "+p.sv.n+" "+p.q).toLowerCase();return q.split(/\s+/).filter(Boolean).every(w=>hay.includes(stem(w)))};
+// Arabic: ignore vowel marks and unify letter variants, since people rarely type them.
+const norm=s=>String(s).toLowerCase().normalize("NFKD").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+const matches=(p,q)=>{const c=CATS.find(x=>x.id===p.c);const hay=norm(p.en.n+" "+p.sv.n+" "+(p.ar?p.ar.n+" "+(c&&c.ar||""):"")+" "+p.q);return norm(q).split(/\s+/).filter(Boolean).every(w=>hay.includes(stem(w)))};
 
 /* ---------- language ---------- */
 let LANG="en";
-try{const v=localStorage.getItem("fixcar.lang");LANG=v==="sv"||v==="en"?v:((navigator.language||"").toLowerCase().startsWith("sv")?"sv":"en")}catch(e){LANG=(navigator.language||"").toLowerCase().startsWith("sv")?"sv":"en"}
+const NAVL=(navigator.language||"").toLowerCase().slice(0,2);
+try{const v=localStorage.getItem("fixcar.lang");LANG=LANGS.includes(v)?v:(LANGS.includes(NAVL)?NAVL:"en")}catch(e){LANG=(navigator.language||"").toLowerCase().startsWith("sv")?"sv":"en"}
 const I18N={
 en:{home:"Home",back:"Back",tagline:"Fix your own car, step by step.",sub:"Choose your car, tap what's broken and follow the guide or watch a video.",
 search:"Search all repairs, e.g. brake pads",brandH:"Choose your car brand",models:"models",continueH:"Continue with your car",
@@ -45,8 +48,9 @@ disc:"<strong>Ansvarsfriskrivning:</strong> All information i den här appen och
 about:"Om appen",privacy:"Integritetspolicy",terms:"Villkor och ansvarsfriskrivning",photo:"Foto",paint:"Färg",
 LV:["","Lätt","Medel","Svår","Verkstad"],
 body:{h:"Halvkombi",d:"Sedan",e:"Kombi",s:"SUV",v:"Skåpbil",p:"Pickup",c:"Coupé",m:"Familjebil (MPV)"}}};
-const T=k=>I18N[LANG][k]!==undefined?I18N[LANG][k]:I18N.en[k];
-const applyData=()=>{PARTS.forEach(p=>Object.assign(p,p[LANG]));CATS.forEach(c=>c.n=c[LANG]);document.documentElement.lang=LANG};
+if(typeof AR!=="undefined")I18N.ar=AR.ui;
+const T=k=>I18N[LANG]&&I18N[LANG][k]!==undefined?I18N[LANG][k]:I18N.en[k];
+const applyData=()=>{FMC_LANG=LANG;PARTS.forEach(p=>Object.assign(p,p[LANG]||p.en));CATS.forEach(c=>c.n=c[LANG]||c.en);document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr"};
 
 /* ---------- generations (e.g. BMW 3 Series E46) ---------- */
 const gensOf=(b,m)=>(typeof GENS!=="undefined"&&GENS[b]&&GENS[b][m])||[];
@@ -81,7 +85,7 @@ let PARTPH={};
 fetch("parts/index.json").then(r=>r.ok?r.json():{}).then(d=>{PARTPH=d||{};if(route()==="job")show()}).catch(()=>{});
 function realPhoto(p){
  const x=PARTPH[p.en.n];if(!x||!x.f)return "";const sv=LANG==="sv";
- return `<h4>${sv?"Så ser den ut i verkligheten":"What it looks like in real life"}</h4><figure class="rph"><img src="parts/${esc(x.f)}" alt="${esc(p.n)}" loading="lazy" decoding="async"><figcaption>${sv?"Foto":"Photo"}: <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.a||"Wikimedia Commons")}</a>, ${esc(x.l)}. ${sv?"Exempelbild, delen på din bil kan se lite annorlunda ut.":"Example photo, the part on your car may look a little different."}</figcaption></figure>`;
+ return `<h4>${L3("What it looks like in real life","Så ser den ut i verkligheten")}</h4><figure class="rph"><img src="parts/${esc(x.f)}" alt="${esc(p.n)}" loading="lazy" decoding="async"><figcaption>${L3("Photo","Foto")}: <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.a||"Wikimedia Commons")}</a>, ${esc(x.l)}. ${L3("Example photo, the part on your car may look a little different.","Exempelbild, delen på din bil kan se lite annorlunda ut.")}</figcaption></figure>`;
 }
 const BPIC={Toyota:"Corolla",Volkswagen:"Golf",Volvo:"XC60",Ford:"Focus",Honda:"Civic",BMW:"3 Series","Mercedes-Benz":"C-Class",Audi:"A4",Kia:"Sportage",Hyundai:"Tucson",Nissan:"Qashqai",Skoda:"Octavia",Peugeot:"208",Renault:"Clio",Mazda:"CX-5",Opel:"Astra",Tesla:"Model 3",Chevrolet:"Camaro",Jeep:"Wrangler",Dodge:"Challenger",Chrysler:"300C",Cadillac:"Escalade",Lancia:"Ypsilon",RAM:"1500",GMC:"Sierra",Lincoln:"Navigator",Buick:"Enclave",Pontiac:"Firebird",Hummer:"H2"};
 const brandPic=b=>photo(b,BPIC[b])||MODELS[b].split(",").map(m=>photo(b,m)).find(Boolean);
@@ -144,7 +148,7 @@ const photoBlock=(b,m,big)=>{const p=m&&photo(b,m);
 
 function vHome(){
  const cont=st.brand&&st.mod?`<button class="cont" data-go="car"><span class="cimg">${photoBlock(st.brand,st.mod,false)}</span><span><small>${T("continueH")}</small><b>${esc(carName())}</b></span>${ic("chev","chev")}</button>`:"";
- return `<section class="hero"><div class="langs"><button class="lg" data-lang="sv">Svenska</button><button class="lg" data-lang="en">English</button></div><div class="hin">
+ return `<section class="hero"><div class="langs"><button class="lg" data-lang="sv">Svenska</button><button class="lg" data-lang="en">English</button><button class="lg" data-lang="ar" lang="ar">العربية</button></div><div class="hin">
  <div class="hrow"><img class="logo" src="icon-192.png?v=12" alt="" width="64" height="64"><div><h1>Fix My Car</h1><p class="tag">${T("tagline")}</p></div></div>
  <p class="sub">${T("sub")}</p>
  <form class="sbox" id="sform" role="search">${ic("search")}<input id="q" type="search" placeholder="${esc(T("search"))}" aria-label="${esc(T("search"))}" value="${esc(st.q)}" autocomplete="off"></form>
@@ -159,7 +163,7 @@ function vHome(){
 function vModels(){
  const list=MODELS[st.brand].split(",");
  return `<div class="wrap"><h1 class="h1">${esc(st.brand)}</h1><p class="lead">${T("modelH")}</p>
- <div class="models">${list.map(m=>`<button class="model${m===st.mod?" on":""}" data-mod="${esc(m)}">${photoBlock(st.brand,m,false)}<span class="mn"><b>${esc(m)}</b><small>${T("body")[typeOf(m)]}${gensOf(st.brand,m).length>1?` · ${gensOf(st.brand,m).length} ${LANG==="sv"?"generationer":"generations"}`:""}</small></span></button>`).join("")}</div></div>`;
+ <div class="models">${list.map(m=>`<button class="model${m===st.mod?" on":""}" data-mod="${esc(m)}">${photoBlock(st.brand,m,false)}<span class="mn"><b>${esc(m)}</b><small>${T("body")[typeOf(m)]}${gensOf(st.brand,m).length>1?` · ${gensOf(st.brand,m).length} ${L3("generations","generationer")}`:""}</small></span></button>`).join("")}</div></div>`;
 }
 function chips(){
  const auto=typeof CARSPEC!=="undefined"&&CARSPEC.isEV(st.brand,st.mod)&&!st.fuel?"ev":"";
@@ -170,9 +174,9 @@ function chips(){
 function vYear(){
  return `<div class="wrap"><div class="yhead">${photoBlock(st.brand,st.mod,false)}<div><h1 class="h1">${esc(st.brand+" "+st.mod)}</h1><p class="lead">${T("yearH")}</p></div></div>
  <p class="muted">${T("yearP")}</p>
- ${gensOf(st.brand,st.mod).length?`<h2 class="h2 sm">${LANG==="sv"?"Vilken generation?":"Which generation?"}</h2><p class="muted">${LANG==="sv"?"Generationen står ofta i registreringsbeviset eller i instruktionsboken. Välj året om du inte vet.":"The generation is often in your registration papers or handbook. Pick the year if you are not sure."}</p>
+ ${gensOf(st.brand,st.mod).length?`<h2 class="h2 sm">${L3("Which generation?","Vilken generation?")}</h2><p class="muted">${L3("The generation is often in your registration papers or handbook. Pick the year if you are not sure.","Generationen står ofta i registreringsbeviset eller i instruktionsboken. Välj året om du inte vet.")}</p>
  <div class="gens">${gensOf(st.brand,st.mod).map(g=>`<button class="chip gen${g[0]===st.gen?" on":""}" data-gen="${esc(g[0])}">${esc(genLabel(g))}</button>`).join("")}</div>
- <h2 class="h2 sm">${LANG==="sv"?"Årsmodell":"Year"}</h2>`:""}
+ <h2 class="h2 sm">${L3("Year","Årsmodell")}</h2>`:""}
  <div class="years">${genYears(genObj()).map(y=>`<button class="yr${y===st.year?" on":""}" data-year="${y}">${y}</button>`).join("")}</div>
  ${genObj()&&genObj()[1]>=1990||!genObj()?`<p class="muted">${T("older")}</p>`:""}
  ${chips()}
@@ -211,7 +215,7 @@ function whereSVG(k){
 /* ---------- engine bay map ---------- */
 const BAYT={en:{h:"Under the bonnet",tap:"Tap a dot to see which parts sit there.",here:"Parts here",none:"No jobs for your car here."},
  sv:{h:"Under motorhuven",tap:"Tryck på en prick för att se vilka delar som sitter där.",here:"Delar här",none:"Inga jobb för din bil här."}};
-const bayT=k=>BAYT[LANG==="sv"?"sv":"en"][k];
+const bayT=k=>L3(BAYT.en[k],BAYT.sv[k]);
 function bayCar(){const sv=LANG==="sv";return typeof CARSPEC!=="undefined"&&st.brand?CARSPEC.scene("",carObj(),"bay",[],sv):{hide:[],extra:[]}}
 function bayJobs(z){
  const out=[];
@@ -224,35 +228,35 @@ function bayZonesFor(){const h=new Set(bayCar().hide);return BAYZ.filter(z=>z[3]
 function bayList(id,cur){
  const z=BAYZ.find(x=>x[0]===id);if(!z)return `<p class="muted">${bayT("tap")}</p>`;
  const js=bayJobs(z);const sv=LANG==="sv";
- return `<h4>${esc(sv?z[5]:z[4])}</h4>`+(js.length?`<div class="bzl">${js.map(i=>`<button class="bzj${i===cur?" on":""}" data-job="${i}">${esc(PARTS[i].n)}${ic("chev","chev")}</button>`).join("")}</div>`:`<p class="muted">${bayT("none")}</p>`);
+ return `<h4>${esc(L3(z[4],z[5]))}</h4>`+(js.length?`<div class="bzl">${js.map(i=>`<button class="bzj${i===cur?" on":""}" data-job="${i}">${esc(PARTS[i].n)}${ic("chev","chev")}</button>`).join("")}</div>`:`<p class="muted">${bayT("none")}</p>`);
 }
 function bayMap(hl,act,cur,hide,extra,label){
  const sv=LANG==="sv";const zs=bayZonesFor();
- const dots=zs.map(z=>bayDot(z,BAYZ.indexOf(z),z[0]===act,sv?z[5]:z[4])).join("");
- return `<div class="baymap" data-cur="${cur}"><div class="skw">${sceneSVG("bay",hl,label,hide,extra,dots)}</div><p class="skcap">${esc(sv?SC.bay.lab[1]:SC.bay.lab[0])} ${bayT("tap")}</p><div class="bzout">${cur>=0?"":bayList(act,cur)}</div></div>`;
+ const dots=zs.map(z=>bayDot(z,BAYZ.indexOf(z),z[0]===act,L3(z[4],z[5]))).join("");
+ return `<div class="baymap" data-cur="${cur}"><div class="skw">${sceneSVG("bay",hl,label,hide,extra,dots)}</div><p class="skcap">${esc(L3(SC.bay.lab[0],SC.bay.lab[1]))} ${bayT("tap")}</p><div class="bzout">${cur>=0?"":bayList(act,cur)}</div></div>`;
 }
 function whereBlock(p){
  const w=WHERE[p.en.n];if(!w)return "";const s=SPOTS[w[0]];const sv=LANG==="sv";
  const k=typeof SKJ!=="undefined"&&SKJ[p.en.n];
  const c=k&&typeof CARSPEC!=="undefined"&&st.brand?CARSPEC.scene(p.en.n,carObj(),k[0],k[1],sv):(k?{key:k[0],hl:k[1],hide:[],extra:[],pill:null,cap:null}:null);
- const pill=c&&c.pill?c.pill:(sv?s[3]:s[2]);
+ const pill=c&&c.pill?c.pill:(L3(s[2],s[3]));
  const bz=c&&c.key==="bay"&&typeof BAYZ!=="undefined"?(BAYZ.find(z=>c.hl.some(id=>z[3].includes(id)))||[""])[0]:"";
- const pic=c&&c.key==="bay"&&typeof BAYZ!=="undefined"?bayMap(c.hl,bz,PARTS.indexOf(p),c.hide,c.extra,p.n)+`<p class="skcap">${sv?"Delen är markerad med gult.":"The part is marked in yellow."}</p>`:c?`<div class="skw">${sceneSVG(c.key,c.hl,p.n,c.hide,c.extra)}</div><p class="skcap">${esc(c.cap||(sv?SC[c.key].lab[1]:SC[c.key].lab[0]))} ${sv?"Delen är markerad med gult.":"The part is marked in yellow."}</p>`:`<div class="diagram">${whereSVG(w[0])}</div>`;
- const part=k&&PK[k[2]]?`<div class="lk"><div class="lkp">${partSVG(k[2],p.n)}</div><p>${esc(sv?w[2]:w[1])}</p></div>`:`<p>${esc(sv?w[2]:w[1])}</p>`;
- return `<div class="card where"><h3>${T("whereH")}</h3><p class="pill">${ic("pin")}${esc(pill)}</p>${pic}<h4>${T("looks")}</h4>${part}${realPhoto(p)}<p class="muted small">${sv?"Förenklade skisser. Din bil kan se annorlunda ut, så jämför alltid med videon för just din modell.":"Simplified sketches. Your car may look different, so always compare with a video for your exact model."}</p></div>`;
+ const pic=c&&c.key==="bay"&&typeof BAYZ!=="undefined"?bayMap(c.hl,bz,PARTS.indexOf(p),c.hide,c.extra,p.n)+`<p class="skcap">${L3("The part is marked in yellow.","Delen är markerad med gult.")}</p>`:c?`<div class="skw">${sceneSVG(c.key,c.hl,p.n,c.hide,c.extra)}</div><p class="skcap">${esc(c.cap||(L3(SC[c.key].lab[0],SC[c.key].lab[1])))} ${L3("The part is marked in yellow.","Delen är markerad med gult.")}</p>`:`<div class="diagram">${whereSVG(w[0])}</div>`;
+ const part=k&&PK[k[2]]?`<div class="lk"><div class="lkp">${partSVG(k[2],p.n)}</div><p>${esc(L3(w[1],w[2]))}</p></div>`:`<p>${esc(L3(w[1],w[2]))}</p>`;
+ return `<div class="card where"><h3>${T("whereH")}</h3><p class="pill">${ic("pin")}${esc(pill)}</p>${pic}<h4>${T("looks")}</h4>${part}${realPhoto(p)}<p class="muted small">${L3("Simplified sketches. Your car may look different, so always compare with a video for your exact model.","Förenklade skisser. Din bil kan se annorlunda ut, så jämför alltid med videon för just din modell.")}</p></div>`;
 }
 function toolsBlock(p){
  const sv=LANG==="sv",txt=(p.en.tools+" "+p.sv.tools).toLowerCase();
  const hit=TOOLS.filter(t=>txt.includes(t[0])||txt.includes(t[1]));
- return hit.length?`<details class="card tools"><summary>${T("toolsH")}</summary><ul>${hit.map(t=>`<li>${esc(sv?t[3]:t[2])}</li>`).join("")}</ul></details>`:"";
+ return hit.length?`<details class="card tools"><summary>${T("toolsH")}</summary><ul>${hit.map(t=>`<li>${esc(L3(t[2],t[3]))}</li>`).join("")}</ul></details>`:"";
 }
-function stepsOf(p){const d=typeof DET!=="undefined"&&DET[p.en.n];return d?d[LANG==="sv"?"sv":"en"].split("|"):p.steps}
+function stepsOf(p){const d=typeof DET!=="undefined"&&DET[p.en.n];return d?(d[LANG]||d.en).split("|"):p.steps}
 function specBlock(p){
  if(typeof CARSPEC==="undefined"||!st.brand)return{top:"",mid:""};
- const r=CARSPEC.notes(p.en.n,carObj()),sv=LANG==="sv"?"sv":"en";
- const top=r.off?`<div class="off"><strong>${T("offH")}</strong><p>${esc(r.off[sv])}</p><p class="small">${T("offP")}</p></div>`:"";
+ const r=CARSPEC.notes(p.en.n,carObj()),sv=LANG;
+ const top=r.off?`<div class="off"><strong>${T("offH")}</strong><p>${esc((r.off[sv]||r.off.en))}</p><p class="small">${T("offP")}</p></div>`:"";
  const more=!r.p.fuel||(!r.p.gear&&p.c==="clutch")?`<button class="link" data-go="year">${T("specMore")}</button>`:"";
- const mid=r.list.length||more?`<div class="card spec"><h3>${ic("pin")} ${T("specH")}: ${esc(carName())}</h3>${r.list.length?`<ul>${r.list.map(n=>`<li>${esc(n[sv])}</li>`).join("")}</ul><p class="muted small">${T("specP")}</p>`:""}${more}</div>`:"";
+ const mid=r.list.length||more?`<div class="card spec"><h3>${ic("pin")} ${T("specH")}: ${esc(carName())}</h3>${r.list.length?`<ul>${r.list.map(n=>`<li>${esc(n[sv]||n.en)}</li>`).join("")}</ul><p class="muted small">${T("specP")}</p>`:""}${more}</div>`:"";
  return{top,mid};
 }
 function vJob(){
