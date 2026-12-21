@@ -324,11 +324,11 @@ const EV_UNDER=["engine","sumpplug","gearbox","gbplug","exhaust","o2","cat","dpf
 function scene(job,car,key,hl,sv){
  const p=profile(car);let hide=[],extra=[],pill=null;
  if(job==="Car battery"&&key==="bay"&&BOOT_BATT(p)){
-  return{key:"rear",hl:["tailgate"],hide,extra,pill:sv?"I bagageutrymmet":"In the boot",cap:sv?"På din bil sitter batteriet oftast under golvet i bagageutrymmet. Under motorhuven finns startpunkter.":"On your car the battery is usually under the boot floor. There are jump-start points under the bonnet."};
+  return{key:"rear",hl:["tailgate"],hide,extra,pill:L3("In the boot","I bagageutrymmet"),cap:L3("On your car the battery is usually under the boot floor. There are jump-start points under the bonnet.","På din bil sitter batteriet oftast under golvet i bagageutrymmet. Under motorhuven finns startpunkter.")};
  }
  if(p.fuel==="ev"){
-  if(key==="bay"){hide=EV_BAY.filter(x=>!hl.includes(x));extra=[["evbox",`<rect class="dash" x="120" y="86" width="190" height="100" rx="12"/><text class="tx" x="215" y="132">${sv?"Elbil":"Electric car"}</text><text class="tx" x="215" y="150">${sv?"(ingen bensin- eller dieselmotor)":"(no petrol or diesel engine)"}</text>`]]}
-  if(key==="under"){hide=EV_UNDER.filter(x=>!hl.includes(x));extra=[["evpack",`<rect class="bg2" x="100" y="72" width="200" height="116" rx="10"/><text class="tx" x="200" y="126">${sv?"Drivbatteri":"Drive battery"}</text><text class="tx" x="200" y="144">${sv?"(högspänning, rör inte)":"(high voltage, do not touch)"}</text>`]]}
+  if(key==="bay"){hide=EV_BAY.filter(x=>!hl.includes(x));extra=[["evbox",`<rect class="dash" x="120" y="86" width="190" height="100" rx="12"/><text class="tx" x="215" y="132">${L3("Electric car","Elbil")}</text><text class="tx" x="215" y="150">${L3("(no petrol or diesel engine)","(ingen bensin- eller dieselmotor)")}</text>`]]}
+  if(key==="under"){hide=EV_UNDER.filter(x=>!hl.includes(x));extra=[["evpack",`<rect class="bg2" x="100" y="72" width="200" height="116" rx="10"/><text class="tx" x="200" y="126">${L3("Drive battery","Drivbatteri")}</text><text class="tx" x="200" y="144">${L3("(high voltage, do not touch)","(högspänning, rör inte)")}</text>`]]}
  }else{
   if(p.fuel==="petrol"||p.fuel==="hybrid")hide=hide.concat(["adblue","dpf"]);
   if(p.fuel==="diesel")hide.push("coils");
@@ -343,8 +343,8 @@ function notes(job,car){
  const fill=(s,sv)=>s.replace(/\{car\}/g,name||p.b).replace(/\{brand\}/g,p.b).replace(/\{oil\}/g,(OIL[p.b]||["",""])[0]).replace(/\{oilsv\}/g,(OIL[p.b]||["",""])[1]).replace(/\{cool\}/g,COOL[p.b]||"");
  const hit=(jobs)=>jobs==="*"||jobs.includes(job);
  const off=NOT.find(r=>hit(r[0])&&r[1](p));
- const list=off?[]:R.filter(r=>hit(r[0])&&r[1](p)).map(r=>({en:fill(r[2]),sv:fill(r[3])}));
- return{p,off:off?{en:fill(off[2]),sv:fill(off[3])}:null,list};
+ const list=off?[]:R.filter(r=>hit(r[0])&&r[1](p)).map(r=>({en:fill(r[2]),sv:fill(r[3]),ar:fill(ART(r[2]))}));
+ return{p,off:off?{en:fill(off[2]),sv:fill(off[3]),ar:fill(ART(off[2]))}:null,list};
 }
 return{notes,scene,profile,detect,isEV:(b,m)=>inList(EV,b,m)};
 })();
