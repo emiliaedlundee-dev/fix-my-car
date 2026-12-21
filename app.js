@@ -87,7 +87,7 @@ function realPhoto(p){
  const x=PARTPH[p.en.n];if(!x||!x.f)return "";const sv=LANG==="sv";
  return `<h4>${L3("What it looks like in real life","Så ser den ut i verkligheten")}</h4><figure class="rph"><img src="parts/${esc(x.f)}" alt="${esc(p.n)}" loading="lazy" decoding="async"><figcaption>${L3("Photo","Foto")}: <a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.a||"Wikimedia Commons")}</a>, ${esc(x.l)}. ${L3("Example photo, the part on your car may look a little different.","Exempelbild, delen på din bil kan se lite annorlunda ut.")}</figcaption></figure>`;
 }
-const BPIC={Toyota:"Corolla",Volkswagen:"Golf",Volvo:"XC60",Ford:"Focus",Honda:"Civic",BMW:"3 Series","Mercedes-Benz":"C-Class",Audi:"A4",Kia:"Sportage",Hyundai:"Tucson",Nissan:"Qashqai",Skoda:"Octavia",Peugeot:"208",Renault:"Clio",Mazda:"CX-5",Opel:"Astra",Tesla:"Model 3",Chevrolet:"Camaro",Jeep:"Wrangler",Dodge:"Challenger",Chrysler:"300C",Cadillac:"Escalade",Lancia:"Ypsilon",RAM:"1500",GMC:"Sierra",Lincoln:"Navigator",Buick:"Enclave",Pontiac:"Firebird",Hummer:"H2"};
+const BPIC={Toyota:"Corolla",Volkswagen:"Golf",Volvo:"XC60",Ford:"Focus",Honda:"Civic",BMW:"3 Series","Mercedes-Benz":"C-Class",Audi:"A4",Kia:"Sportage",Hyundai:"Tucson",Nissan:"Qashqai",Skoda:"Octavia",Peugeot:"208",Renault:"Clio",Mazda:"CX-5",Opel:"Astra",Tesla:"Model 3",Chevrolet:"Camaro",Jeep:"Wrangler",Dodge:"Challenger",Chrysler:"300C",Cadillac:"Escalade",Lancia:"Ypsilon",Seat:"Ibiza",Cupra:"Formentor",Fiat:"500",Saab:"9-3",RAM:"1500",GMC:"Sierra",Lincoln:"Navigator",Buick:"Enclave",Pontiac:"Firebird",Hummer:"H2"};
 const brandPic=b=>photo(b,BPIC[b])||MODELS[b].split(",").map(m=>photo(b,m)).find(Boolean);
 
 /* ---------- car drawing ---------- */
