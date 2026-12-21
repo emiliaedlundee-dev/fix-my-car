@@ -71,7 +71,7 @@ h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margi
 .brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .brand{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:16px;min-height:96px;border:0;border-radius:18px;background:var(--card);box-shadow:var(--shadow);text-align:left;position:relative;overflow:hidden;transition:transform .15s}
 .brand::after{content:"";position:absolute;right:-26px;bottom:-26px;width:90px;height:90px;border-radius:50%;background:var(--bc);opacity:.16}
-.brand.hasimg{padding:0 0 12px}.brand.hasimg b,.brand.hasimg small{padding:0 14px}.bimg{display:block;width:100%;aspect-ratio:16/10;margin-bottom:8px;background:linear-gradient(#dfe8f7,#c7d5ee)}.bimg img{width:100%;height:100%;object-fit:cover;display:block}
+.brand.hasimg{padding:0 0 12px}.brand.hasimg b,.brand.hasimg small{padding:0 14px}.bimg{display:block;position:relative;overflow:hidden;flex:none;width:100%;aspect-ratio:16/10;margin-bottom:8px;background:linear-gradient(#dfe8f7,#c7d5ee)}.bimg img{width:100%;height:100%;object-fit:cover;display:block}
 .brand .bdot{width:14px;height:14px;border-radius:50%;background:var(--bc);margin-bottom:8px}
 .brand b{font:700 22px/1.05 "Barlow Condensed",sans-serif}
 .brand small{color:var(--mut)}
@@ -83,7 +83,7 @@ h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margi
 .mn{padding:10px 12px 12px}
 .mn b{display:block;font:700 20px/1.1 "Barlow Condensed",sans-serif}
 .mn small{color:var(--mut)}
-.ph{margin:0;position:relative;aspect-ratio:16/10;background:linear-gradient(#dfe8f7,#c7d5ee);overflow:hidden}
+.ph{margin:0;position:relative;flex:none;aspect-ratio:16/10;background:linear-gradient(#dfe8f7,#c7d5ee);overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:3px 8px;font-size:11px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph figcaption a{color:#fff}
@@ -100,7 +100,8 @@ h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margi
 .yr{min-height:48px;border:0;border-radius:12px;background:var(--card);box-shadow:var(--shadow);font-weight:700;font-variant-numeric:tabular-nums}
 .yr.on{background:var(--blue);color:#fff}
 .chipg{margin:14px 0}.chipg>span{display:block;font-weight:600;margin-bottom:6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips,.gens{display:flex;flex-wrap:wrap;gap:8px}.gens{margin-bottom:6px}.h2.sm{font-size:21px;margin:20px 0 8px}
+.chip.on,.chip.gen.on{background:var(--blue);color:#fff}
 .chip{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--card);box-shadow:var(--shadow);font-weight:700;font-size:15px}
 .chip.on{background:var(--blue);color:#fff}
 .spec{border-left:4px solid var(--yel)}.spec h3{display:flex;align-items:center;gap:6px}.spec ul{margin:8px 0;padding-left:20px}.spec li{margin:8px 0;line-height:1.45}
@@ -140,6 +141,12 @@ h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margi
 .sk .hl2{fill:#fff6d6}
 .sk .tx{fill:#1a1d22;stroke:none;font:700 11px sans-serif;text-anchor:middle}
 .sk .tx.big{font-size:18px}
+.sk.map>g>g{opacity:.4}.sk.map>g>g.hl{opacity:1}
+.bz{cursor:pointer;stroke:none}.bz .hit{stroke:none}.bz circle.d{fill:var(--blue);stroke:#fff;stroke-width:3}.bz text{fill:#fff;font:700 15px Barlow,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.bz.on circle.d{fill:#1a1d22;stroke:#ffc93c;stroke-width:4}.bz:focus{outline:none}.bz:focus-visible circle.d{stroke:#ffc93c}
+.bzout h4{margin:10px 0 6px}.bzl{display:flex;flex-direction:column;gap:6px}
+.bzj{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #dfe5ee;border-radius:12px;background:#fff;font:inherit;text-align:left;color:inherit;cursor:pointer}
+.bzj.on{border-color:#f0a800;background:#fff8e1;font-weight:700}.bzj .chev{width:18px;height:18px;flex:none}
 .skw{margin:8px 0 4px}.skcap{font-size:.88em;color:var(--mut);margin:4px 0 0}
 .lk{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:center}.lk p{margin:0}
 @media(max-width:420px){.lk{grid-template-columns:1fr}.lkp{max-width:220px}}
@@ -205,12 +212,12 @@ h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margi
  <button class="bbtn" id="bhome" aria-label="Home"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
 </header>
 <main id="view" class="view"><noscript>Fix My Car needs JavaScript to run.</noscript></main>
-<script src="data.js?v=19"></script>
+<script src="data.js?v=20"></script>
 <script src="where.js?v=15"></script>
 <script src="detail.js?v=15"></script>
-<script src="sketch.js?v=15"></script>
-<script src="carspec.js?v=19"></script>
-<script src="app.js?v=19"></script>
+<script src="sketch.js?v=16"></script>
+<script src="carspec.js?v=20"></script>
+<script src="app.js?v=20"></script>
 <script>
 if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 </script>

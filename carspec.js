@@ -13,9 +13,10 @@ const US=["Chevrolet","Jeep","Dodge","Chrysler","Cadillac","RAM","GMC","Lincoln"
 const EV={Tesla:"*",Volkswagen:"ID.3,ID.4,ID.5,ID.7,ID. Buzz,e-Golf,e-Up",Volvo:"C40,EX30,EX40,EX90,ES90,EM90",Ford:"Mustang Mach-E",Honda:"e,e:Ny1",
  BMW:"i4,i5,i7,iX,iX1,iX2,iX3","Mercedes-Benz":"EQA,EQB,EQC,EQE,EQS,EQV",Audi:"Q4 e-tron,e-tron,e-tron GT,Q6 e-tron,Q8 e-tron,A6 e-tron",Kia:"EV3,EV4,EV6,EV9,PV5",
  Hyundai:"Ioniq 5,Ioniq 6,Ioniq 9,Inster",Nissan:"Leaf,Ariya,e-NV200",Skoda:"Enyaq,Elroq,Enyaq Coupe",Peugeot:"e-208,e-2008,iOn,e-308,e-3008,e-5008",
- Renault:"Zoe,Megane E-Tech,Twizy,5 E-Tech,4 E-Tech,Scenic E-Tech",Mazda:"6e",Opel:"Rocks-e",Chevrolet:"Bolt",Cadillac:"Lyriq,Optiq,Vistiq",GMC:"Hummer EV",Toyota:"bZ4X,C-HR+"};
+ Renault:"Zoe,Megane E-Tech,Twizy,5 E-Tech,4 E-Tech,Scenic E-Tech",Mazda:"6e",Opel:"Rocks-e",Chevrolet:"Bolt",Cadillac:"Lyriq,Optiq,Vistiq",GMC:"Hummer EV",Toyota:"bZ4X,C-HR+",
+ Polestar:"*",BYD:"*",Smart:"ForTwo,ForFour,#1,#3,#5",Cupra:"Born,Tavascan",Fiat:"500e",Mini:"Aceman",Citroën:"ë-C3,ë-C4,Ami",Jaguar:"I-Pace",Porsche:"Taycan",Lexus:"RZ",Mitsubishi:"i-MiEV",Subaru:"Solterra",Dacia:"Spring",MG:"MG4,Marvel R,Cyberster,S5"};
 // Models sold only as hybrids.
-const HY={Toyota:"Prius,Prius+",Honda:"Insight,CR-Z",BMW:"i8",Chevrolet:"Volt"};
+const HY={Toyota:"Prius,Prius+",Lexus:"CT,UX,NX,ES,LBX",Suzuki:"Across,Swace",Honda:"Insight,CR-Z",BMW:"i8",Chevrolet:"Volt"};
 const inList=(o,b,m)=>!!o[b]&&(o[b]==="*"||o[b].split(",").includes(m));
 // Models where some versions have air suspension.
 const AIR={Tesla:"Model S,Model X",Audi:"A6,A6 Allroad,A7,A8,Q7,Q8,e-tron,Q8 e-tron,e-tron GT","Mercedes-Benz":"S-Class,E-Class,CLS,GLE,GLS,ML,GL,EQE,EQS,R-Class",

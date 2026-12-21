@@ -48,20 +48,27 @@ body:{h:"Halvkombi",d:"Sedan",e:"Kombi",s:"SUV",v:"Skåpbil",p:"Pickup",c:"Coup�
 const T=k=>I18N[LANG][k]!==undefined?I18N[LANG][k]:I18N.en[k];
 const applyData=()=>{PARTS.forEach(p=>Object.assign(p,p[LANG]));CATS.forEach(c=>c.n=c[LANG]);document.documentElement.lang=LANG};
 
+/* ---------- generations (e.g. BMW 3 Series E46) ---------- */
+const gensOf=(b,m)=>(typeof GENS!=="undefined"&&GENS[b]&&GENS[b][m])||[];
+const genEnd=g=>g[2]||YEAR_MAX;
+const genYears=g=>g?Array.from({length:genEnd(g)-g[1]+1},(_,i)=>String(genEnd(g)-i)):YEARS;
+const genLabel=g=>`${g[0]} · ${g[1]}–${g[2]||""}`;
 /* ---------- state ---------- */
-let st={brand:"",mod:"",year:"",model:"",fuel:"",gear:"",cat:"brakes",job:-1,q:"",paint:""};
+let st={brand:"",mod:"",gen:"",year:"",model:"",fuel:"",gear:"",cat:"brakes",job:-1,q:"",paint:""};
 try{const s=JSON.parse(localStorage.getItem("fixcar")||"{}");
  if(BRANDS.includes(s.brand))st.brand=s.brand;
  if(st.brand&&typeof s.mod==="string"&&MODELS[st.brand].split(",").includes(s.mod))st.mod=s.mod;
- if(YEARS.includes(s.year))st.year=s.year;
+ if(st.mod&&typeof s.gen==="string"&&gensOf(st.brand,st.mod).some(g=>g[0]===s.gen))st.gen=s.gen;
+ if(/^(19[5-9]\d|20\d\d)$/.test(s.year||""))st.year=s.year;
  if(typeof s.model==="string")st.model=s.model.slice(0,60);
  if(["petrol","diesel","hybrid","ev"].includes(s.fuel))st.fuel=s.fuel;
  if(["manual","auto"].includes(s.gear))st.gear=s.gear;
  if(CATS.some(c=>c.id===s.cat))st.cat=s.cat;
  if(typeof s.paint==="string"&&/^(#[0-9a-f]{6})?$/.test(s.paint))st.paint=s.paint}catch(e){}
-const save=()=>{try{localStorage.setItem("fixcar",JSON.stringify({brand:st.brand,mod:st.mod,year:st.year,model:st.model,fuel:st.fuel,gear:st.gear,cat:st.cat,paint:st.paint}))}catch(e){}};
-const carName=()=>[st.brand,st.mod,st.year,st.model.trim()].filter(Boolean).join(" ");
-const carObj=()=>({brand:st.brand,mod:st.mod,year:st.year,eng:st.model,fuel:st.fuel,gear:st.gear});
+const save=()=>{try{localStorage.setItem("fixcar",JSON.stringify({brand:st.brand,mod:st.mod,gen:st.gen,year:st.year,model:st.model,fuel:st.fuel,gear:st.gear,cat:st.cat,paint:st.paint}))}catch(e){}};
+const carName=()=>[st.brand,st.mod,st.gen,st.year,st.model.trim()].filter(Boolean).join(" ");
+const carObj=()=>({brand:st.brand,mod:st.mod,gen:st.gen,year:st.year||String((genObj()||[])[1]||""),eng:st.model,fuel:st.fuel,gear:st.gear});
+const genObj=()=>gensOf(st.brand,st.mod).find(g=>g[0]===st.gen);
 const fuelOf=()=>typeof CARSPEC!=="undefined"&&st.brand?CARSPEC.profile(carObj()).fuel:st.fuel;
 const FUELQ={diesel:"diesel",hybrid:"hybrid",ev:"electric"};
 const yt=p=>{const n=carName(),f=FUELQ[fuelOf()];return "https://www.youtube.com/results?search_query="+encodeURIComponent(n+(f&&!n.toLowerCase().includes(f)?" "+f:"")+" "+p.q)};
@@ -152,7 +159,7 @@ function vHome(){
 function vModels(){
  const list=MODELS[st.brand].split(",");
  return `<div class="wrap"><h1 class="h1">${esc(st.brand)}</h1><p class="lead">${T("modelH")}</p>
- <div class="models">${list.map(m=>`<button class="model${m===st.mod?" on":""}" data-mod="${esc(m)}">${photoBlock(st.brand,m,false)}<span class="mn"><b>${esc(m)}</b><small>${T("body")[typeOf(m)]}</small></span></button>`).join("")}</div></div>`;
+ <div class="models">${list.map(m=>`<button class="model${m===st.mod?" on":""}" data-mod="${esc(m)}">${photoBlock(st.brand,m,false)}<span class="mn"><b>${esc(m)}</b><small>${T("body")[typeOf(m)]}${gensOf(st.brand,m).length>1?` · ${gensOf(st.brand,m).length} ${LANG==="sv"?"generationer":"generations"}`:""}</small></span></button>`).join("")}</div></div>`;
 }
 function chips(){
  const auto=typeof CARSPEC!=="undefined"&&CARSPEC.isEV(st.brand,st.mod)&&!st.fuel?"ev":"";
@@ -163,8 +170,11 @@ function chips(){
 function vYear(){
  return `<div class="wrap"><div class="yhead">${photoBlock(st.brand,st.mod,false)}<div><h1 class="h1">${esc(st.brand+" "+st.mod)}</h1><p class="lead">${T("yearH")}</p></div></div>
  <p class="muted">${T("yearP")}</p>
- <div class="years">${YEARS.map(y=>`<button class="yr${y===st.year?" on":""}" data-year="${y}">${y}</button>`).join("")}</div>
- <p class="muted">${T("older")}</p>
+ ${gensOf(st.brand,st.mod).length?`<h2 class="h2 sm">${LANG==="sv"?"Vilken generation?":"Which generation?"}</h2><p class="muted">${LANG==="sv"?"Generationen står ofta i registreringsbeviset eller i instruktionsboken. Välj året om du inte vet.":"The generation is often in your registration papers or handbook. Pick the year if you are not sure."}</p>
+ <div class="gens">${gensOf(st.brand,st.mod).map(g=>`<button class="chip gen${g[0]===st.gen?" on":""}" data-gen="${esc(g[0])}">${esc(genLabel(g))}</button>`).join("")}</div>
+ <h2 class="h2 sm">${LANG==="sv"?"Årsmodell":"Year"}</h2>`:""}
+ <div class="years">${genYears(genObj()).map(y=>`<button class="yr${y===st.year?" on":""}" data-year="${y}">${y}</button>`).join("")}</div>
+ ${genObj()&&genObj()[1]>=1990||!genObj()?`<p class="muted">${T("older")}</p>`:""}
  ${chips()}
  <label class="fld"><span>${T("engine")}</span><input id="eng" value="${esc(st.model)}" placeholder="${esc(T("enginePh"))}" autocomplete="off" maxlength="60"></label>
  <div class="sticky"><button class="btn" data-go="car">${st.year?T("cont"):T("skip")} ${ic("chev")}</button></div></div>`;
@@ -178,6 +188,7 @@ function vCar(){
  <h2 class="h2">${T("tapCar")}</h2>
  <div class="diagram">${carSVG(typeOf(st.mod),paintOf(),true)}</div>
  <div class="paints" aria-label="${T("paint")}">${sw.map(v=>`<button class="sw${(st.paint||"")===v?" on":""}" data-paint="${v}" style="background:${v||PAINT[st.brand]}" aria-label="${T("paint")} ${v||st.brand}"></button>`).join("")}</div>
+ ${typeof BAYZ!=="undefined"?`<h2 class="h2">${bayT("h")}</h2><div class="card">${(c=>bayMap([],"",-1,c.hide,c.extra,bayT("h")))(bayCar())}</div>`:""}
  <div class="risk">${T("risk")}</div></div>`;
 }
 const jobCard=(p,showCat)=>`<button class="job" data-job="${PARTS.indexOf(p)}"><span class="jt"><b>${esc(p.n)}</b><span class="meta">${lvl(p.l)} ${T("LV")[p.l]} · ${esc(p.t)}${showCat?` · ${esc(CATS.find(c=>c.id===p.c).n)}`:""}</span></span>${ic("chev","chev")}</button>`;
@@ -197,12 +208,36 @@ function whereSVG(k){
  const svg=carSVG(typeOf(st.mod),paintOf(),false).replace("</svg>",`<g class="spot"><circle class="ring" cx="${s[0]}" cy="${s[1]}" r="26"/><circle class="ring r2" cx="${s[0]}" cy="${s[1]}" r="26"/><circle class="d" cx="${s[0]}" cy="${s[1]}" r="22"/><circle class="c" cx="${s[0]}" cy="${s[1]}" r="7"/></g></svg>`);
  return svg;
 }
+/* ---------- engine bay map ---------- */
+const BAYT={en:{h:"Under the bonnet",tap:"Tap a dot to see which parts sit there.",here:"Parts here",none:"No jobs for your car here."},
+ sv:{h:"Under motorhuven",tap:"Tryck på en prick för att se vilka delar som sitter där.",here:"Delar här",none:"Inga jobb för din bil här."}};
+const bayT=k=>BAYT[LANG==="sv"?"sv":"en"][k];
+function bayCar(){const sv=LANG==="sv";return typeof CARSPEC!=="undefined"&&st.brand?CARSPEC.scene("",carObj(),"bay",[],sv):{hide:[],extra:[]}}
+function bayJobs(z){
+ const out=[];
+ PARTS.forEach((p,i)=>{const k=typeof SKJ!=="undefined"&&SKJ[p.en.n];if(!k||k[0]!=="bay"||!k[1].some(id=>z[3].includes(id)))return;
+  if(typeof CARSPEC!=="undefined"&&st.brand){const c=CARSPEC.scene(p.en.n,carObj(),k[0],k[1],LANG==="sv");if(c.key!=="bay")return;if(CARSPEC.notes(p.en.n,carObj()).off)return}
+  out.push(i)});
+ return out;
+}
+function bayZonesFor(){const h=new Set(bayCar().hide);return BAYZ.filter(z=>z[3].some(id=>!h.has(id))&&bayJobs(z).length)}
+function bayList(id,cur){
+ const z=BAYZ.find(x=>x[0]===id);if(!z)return `<p class="muted">${bayT("tap")}</p>`;
+ const js=bayJobs(z);const sv=LANG==="sv";
+ return `<h4>${esc(sv?z[5]:z[4])}</h4>`+(js.length?`<div class="bzl">${js.map(i=>`<button class="bzj${i===cur?" on":""}" data-job="${i}">${esc(PARTS[i].n)}${ic("chev","chev")}</button>`).join("")}</div>`:`<p class="muted">${bayT("none")}</p>`);
+}
+function bayMap(hl,act,cur,hide,extra,label){
+ const sv=LANG==="sv";const zs=bayZonesFor();
+ const dots=zs.map(z=>bayDot(z,BAYZ.indexOf(z),z[0]===act,sv?z[5]:z[4])).join("");
+ return `<div class="baymap" data-cur="${cur}"><div class="skw">${sceneSVG("bay",hl,label,hide,extra,dots)}</div><p class="skcap">${esc(sv?SC.bay.lab[1]:SC.bay.lab[0])} ${bayT("tap")}</p><div class="bzout">${cur>=0?"":bayList(act,cur)}</div></div>`;
+}
 function whereBlock(p){
  const w=WHERE[p.en.n];if(!w)return "";const s=SPOTS[w[0]];const sv=LANG==="sv";
  const k=typeof SKJ!=="undefined"&&SKJ[p.en.n];
  const c=k&&typeof CARSPEC!=="undefined"&&st.brand?CARSPEC.scene(p.en.n,carObj(),k[0],k[1],sv):(k?{key:k[0],hl:k[1],hide:[],extra:[],pill:null,cap:null}:null);
  const pill=c&&c.pill?c.pill:(sv?s[3]:s[2]);
- const pic=c?`<div class="skw">${sceneSVG(c.key,c.hl,p.n,c.hide,c.extra)}</div><p class="skcap">${esc(c.cap||(sv?SC[c.key].lab[1]:SC[c.key].lab[0]))} ${sv?"Delen är markerad med gult.":"The part is marked in yellow."}</p>`:`<div class="diagram">${whereSVG(w[0])}</div>`;
+ const bz=c&&c.key==="bay"&&typeof BAYZ!=="undefined"?(BAYZ.find(z=>c.hl.some(id=>z[3].includes(id)))||[""])[0]:"";
+ const pic=c&&c.key==="bay"&&typeof BAYZ!=="undefined"?bayMap(c.hl,bz,PARTS.indexOf(p),c.hide,c.extra,p.n)+`<p class="skcap">${sv?"Delen är markerad med gult.":"The part is marked in yellow."}</p>`:c?`<div class="skw">${sceneSVG(c.key,c.hl,p.n,c.hide,c.extra)}</div><p class="skcap">${esc(c.cap||(sv?SC[c.key].lab[1]:SC[c.key].lab[0]))} ${sv?"Delen är markerad med gult.":"The part is marked in yellow."}</p>`:`<div class="diagram">${whereSVG(w[0])}</div>`;
  const part=k&&PK[k[2]]?`<div class="lk"><div class="lkp">${partSVG(k[2],p.n)}</div><p>${esc(sv?w[2]:w[1])}</p></div>`:`<p>${esc(sv?w[2]:w[1])}</p>`;
  return `<div class="card where"><h3>${T("whereH")}</h3><p class="pill">${ic("pin")}${esc(pill)}</p>${pic}<h4>${T("looks")}</h4>${part}${realPhoto(p)}<p class="muted small">${sv?"Förenklade skisser. Din bil kan se annorlunda ut, så jämför alltid med videon för just din modell.":"Simplified sketches. Your car may look different, so always compare with a video for your exact model."}</p></div>`;
 }
@@ -232,7 +267,7 @@ function vJob(){
  ${sp.mid}
  <h2 class="h2">${T("steps")}</h2><ol class="steps">${stepsOf(p).map(x=>{const[m,h]=x.split("~");return `<li><span class="sm">${esc(m)}</span>${h?`<span class="hint">${esc(h)}</span>`:""}</li>`}).join("")}</ol>
  ${p.tip?`<div class="tipb"><strong>${T("tip")}:</strong> ${esc(p.tip)}</div>`:""}
- ${st.mod&&(st.year||/\b19[0-8]\d\b/.test(st.model))?"":`<div class="note">${T("pickModel")}</div>`}
+ ${st.mod&&(st.year||st.gen||/\b19[0-8]\d\b/.test(st.model))?"":`<div class="note">${T("pickModel")}</div>`}
  <a class="btn yt" href="${yt(p)}" target="_blank" rel="noopener">${ic("play")} ${T("yt")}</a>
  <p class="muted c">${T("ytAlt").replace("{car}",esc(carName()))}</p>
  <p class="disc">${T("sheetDisc")}</p></div>`;
@@ -260,21 +295,23 @@ function show(){
 }
 
 document.addEventListener("click",e=>{
- const t=e.target.closest("[data-fuel],[data-gear],[data-brand],[data-mod],[data-year],[data-cat],[data-job],[data-go],[data-paint],[data-lang],#bback,#bhome");
+ const t=e.target.closest("[data-bz],[data-gen],[data-fuel],[data-gear],[data-brand],[data-mod],[data-year],[data-cat],[data-job],[data-go],[data-paint],[data-lang],#bback,#bhome");
  if(!t)return;
  if(t.id==="bback")return goBack();
  if(t.id==="bhome")return goHome();
  const d=t.dataset;
+ if(d.bz){const m=t.closest(".baymap");if(m){const on=t.classList.contains("on")?"":d.bz;m.querySelectorAll(".bz").forEach(g=>g.classList.toggle("on",g.dataset.bz===on));m.querySelector(".bzout").innerHTML=bayList(on,+m.dataset.cur)}return}
  if(d.lang){LANG=d.lang;try{localStorage.setItem("fixcar.lang",LANG)}catch(x){}show();return}
- if(d.brand!==undefined){if(st.brand!==d.brand){st.mod="";st.year="";st.model="";st.fuel="";st.gear="";st.paint=""}st.brand=d.brand;save();go("models");return}
- if(d.mod!==undefined){if(st.mod!==d.mod){st.year="";st.model="";st.fuel="";st.gear=""}st.mod=d.mod;save();go("year");return}
+ if(d.brand!==undefined){if(st.brand!==d.brand){st.mod="";st.gen="";st.year="";st.model="";st.fuel="";st.gear="";st.paint=""}st.brand=d.brand;save();go("models");return}
+ if(d.mod!==undefined){if(st.mod!==d.mod){st.gen="";st.year="";st.model="";st.fuel="";st.gear=""}st.mod=d.mod;save();go("year");return}
  if(d.fuel!==undefined||d.gear!==undefined){const k=d.fuel!==undefined?"fuel":"gear";st[k]=st[k]===d[k]?"":d[k];save();const g=t.closest(".chipg");if(g)g.outerHTML=chips().split('</div></div>')[k==="fuel"?0:1]+'</div></div>';return}
- if(d.year!==undefined){st.year=st.year===d.year?"":d.year;save();document.querySelectorAll(".yr").forEach(b=>b.classList.toggle("on",b.dataset.year===st.year));const c=document.querySelector('.sticky [data-go="car"]');if(c)c.innerHTML=(st.year?T("cont"):T("skip"))+" "+ic("chev");return}
+ if(d.gen!==undefined){st.gen=st.gen===d.gen?"":d.gen;const g=genObj();if(g&&st.year&&!genYears(g).includes(st.year))st.year="";save();const y=window.scrollY;show();window.scrollTo(0,y);return}
+ if(d.year!==undefined){st.year=st.year===d.year?"":d.year;if(st.year&&!st.gen){const m=gensOf(st.brand,st.mod).filter(g=>+st.year>=g[1]&&+st.year<=genEnd(g));if(m.length===1){st.gen=m[0][0];save();const y=window.scrollY;show();window.scrollTo(0,y);return}}save();document.querySelectorAll(".yr").forEach(b=>b.classList.toggle("on",b.dataset.year===st.year));const c=document.querySelector('.sticky [data-go="car"]');if(c)c.innerHTML=(st.year?T("cont"):T("skip"))+" "+ic("chev");return}
  if(d.cat!==undefined){st.cat=d.cat;save();go("jobs");return}
  if(d.job!==undefined){st.job=+d.job;go("job");return}
  if(d.paint!==undefined){st.paint=d.paint;save();const dg=document.querySelector(".diagram");if(dg)dg.innerHTML=carSVG(typeOf(st.mod),paintOf(),true);document.querySelectorAll(".sw").forEach(s=>s.classList.toggle("on",s.dataset.paint===st.paint));return}
  if(d.go){go(d.go)}
 });
-document.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest(".hot");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();h.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
+document.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest(".hot,.bz");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();h.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
 show();
 }
