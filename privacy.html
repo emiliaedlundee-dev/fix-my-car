@@ -14,13 +14,13 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#16181b);--ink:light-dark(#17191c,#eef0f2);--mut:light-dark(#5c6168,#a3a9b1);--line:light-dark(#dfe2e6,#2e3237);--card:light-dark(#f4f5f6,#1f2226);--blue:light-dark(#1f5fd1,#6f9bff)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif}
-header{background:#1f5fd1;color:#fff;padding:20px max(5vw,16px)}
-.langs{float:right;display:flex;gap:4px;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}
-.langs button{min-height:40px;padding:6px 14px;border:0;border-radius:999px;background:transparent;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
+header{background:#1f5fd1;color:#fff;padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.langs{display:flex;gap:4px;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}
+.langs button{min-height:40px;padding:6px 11px;border:0;border-radius:999px;background:transparent;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
 .langs button[aria-pressed=true]{background:#fff;color:#133f91}
 [data-l]{display:none}
-html[lang=en] [data-l=en],html[lang=sv] [data-l=sv]{display:block}
-footer [data-l]{display:none}html[lang=en] footer [data-l=en],html[lang=sv] footer [data-l=sv]{display:inline}
+html[lang=en] [data-l=en],html[lang=sv] [data-l=sv],html[lang=ar] [data-l=ar]{display:block}
+footer [data-l]{display:none}html[lang=en] footer [data-l=en],html[lang=sv] footer [data-l=sv],html[lang=ar] footer [data-l=ar]{display:inline}
 header a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:12px;font:700 26px/1 "Barlow Condensed",Barlow,sans-serif}
 header img{width:44px;height:44px;border-radius:22%}
 main{max-width:720px;margin:0 auto;padding:28px max(5vw,16px) 48px}
@@ -33,12 +33,12 @@ a{color:var(--blue)}
 ul{padding-left:22px} li{margin-bottom:6px}
 footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);text-align:center;font-size:15px;color:var(--mut)}
 footer a{margin:0 8px}
-.back [data-l]{display:none}html[lang=en] .back [data-l=en],html[lang=sv] .back [data-l=sv]{display:inline}
+.back [data-l]{display:none}html[lang=en] .back [data-l=en],html[lang=sv] .back [data-l=sv],html[lang=ar] .back [data-l=ar]{display:inline}
 .back{display:inline-block;margin-top:28px;padding:12px 20px;border-radius:10px;background:#1f5fd1;color:#fff;text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
-<header><a href="./"><img src="icon-192.png?v=12" alt="">Fix My Car</a><span class="langs"><button data-lang="sv">Svenska</button><button data-lang="en">English</button></span></header>
+<header><a href="./"><img src="icon-192.png?v=12" alt="">Fix My Car</a><span class="langs"><button data-lang="sv">Svenska</button><button data-lang="en">English</button><button data-lang="ar" lang="ar">العربية</button></span></header>
 <main>
 <div data-l="en"><h1>Privacy policy</h1>
 <p class="upd">Last updated: 10 December 2026</p>
@@ -92,12 +92,38 @@ footer a{margin:0 8px}
 <h2>Kontakt</h2>
 <p class="box">Kontaktmejl: <a href="mailto:edlund1@live.se"><strong>edlund1@live.se</strong></a></p>
 </div>
-<a class="back" href="./"><span data-l="en">Back to the app</span><span data-l="sv">Tillbaka till appen</span></a>
+<div data-l="ar" dir="rtl"><h1>سياسة الخصوصية</h1>
+<p class="upd">آخر تحديث: 10 ديسمبر 2026. النسخة الإنجليزية هي المرجع في حال وجود اختلاف.</p>
+<div class="box"><strong>باختصار:</strong> نحن (صانعو Fix My Car) لا نجمع معلوماتك الشخصية ولا نراها ولا نبيعها أبداً. الموقع بلا إعلانات. تطبيق أندرويد يعرض إعلانات من Google AdMob إلا إذا اشتريت «إزالة الإعلانات». ولهذا الغرض قد تجمع Google معرّف الإعلانات وعنوان IP ومعلومات أساسية عن الجهاز، كما هو موضح أدناه. وتتولى Google أيضاً الدفع مقابل «إزالة الإعلانات».</div>
+<h2>ما يحفظه التطبيق</h2>
+<p>يتذكر التطبيق ماركة السيارة والموديل والسنة ونص المحرك ولون الطلاء ومجال الإصلاح الذي اخترته آخر مرة، كي تبقى مختارة في المرة القادمة. يُحفظ هذا فقط على هاتفك أو حاسوبك ولا يُرسل إلينا أو إلى أي أحد آخر أبداً. يمكنك حذفه في أي وقت بمسح بيانات التطبيق أو المتصفح.</p>
+<h2>ما لا نفعله</h2>
+<ul>
+<li>لا حسابات ولا تسجيل دخول</li>
+<li>لا تحليلات خاصة بنا</li>
+<li>لا نشارك بياناتك ولا نبيعها أبداً</li>
+</ul>
+<h2>الإعلانات في تطبيق أندرويد</h2>
+<p>تطبيق أندرويد المجاني يعرض إعلاناً شريطياً من <strong>Google AdMob</strong>. لعرض الإعلانات وقياسها، قد تستخدم خدمة إعلانات Google معرّف الإعلانات في جهازك وعنوان IP ومعلومات أساسية عن جهازك واستخدامه للإعلان. في الاتحاد الأوروبي والمملكة المتحدة يطلب التطبيق موافقتك أولاً، ويمكنك تغيير اختيارك في أي وقت من «إزالة الإعلانات» ← «إعدادات خصوصية الإعلانات». إذا لم توافق، قد ترى إعلانات، لكنها لن تكون مخصصة لك. اقرأ <a href="https://policies.google.com/technologies/partner-sites">كيف تستخدم Google المعلومات من التطبيقات التي تستخدم خدماتها</a>. يمكنك أيضاً إعادة ضبط معرّف الإعلانات أو حذفه من إعدادات هاتفك تحت Google ← الإعلانات. الموقع بلا إعلانات.</p>
+<h2>المشتريات</h2>
+<p>«إزالة الإعلانات» شراء لمرة واحدة تتولاه Google Play بالكامل. نحن لا نرى أبداً بيانات بطاقتك أو الدفع. يسأل التطبيق Google Play فقط إن كان حساب Google الخاص بك قد اشترى «إزالة الإعلانات»، كي تبقى الإعلانات متوقفة بعد إعادة تثبيت التطبيق.</p>
+<h2>روابط يوتيوب</h2>
+<p>عندما تضغط على زر المشاهدة على يوتيوب، يفتح يوتيوب ببحث عن سيارتك والعمل. ومن تلك اللحظة تنطبق <a href="https://policies.google.com/privacy">سياسة خصوصية يوتيوب و Google</a>.</p>
+<h2>الخطوط والاستضافة</h2>
+<p>يحمّل التطبيق خطوطه من Google Fonts وهو مستضاف على GitHub Pages. مثل أي موقع، يمكن لهذه الخدمات رؤية عنوان IP لجهازك عند تنزيل الملفات. نحن لا نستلم هذه المعلومات ولا نحفظها.</p>
+<h2>الأطفال</h2>
+<p>التطبيق موجّه للبالغين وليس موجهاً للأطفال. نحن لا نجمع عن علم معلومات من الأطفال.</p>
+<h2>التغييرات</h2>
+<p>إذا تغيرت هذه السياسة، سنحدّث هذه الصفحة والتاريخ في الأعلى.</p>
+<h2>التواصل</h2>
+<p class="box">البريد الإلكتروني للتواصل: <a href="mailto:edlund1@live.se"><strong>edlund1@live.se</strong></a></p>
+</div>
+<a class="back" href="./"><span data-l="en">Back to the app</span><span data-l="sv">Tillbaka till appen</span><span data-l="ar">العودة إلى التطبيق</span></a>
 </main>
-<footer><a href="about.html"><span data-l="en">About</span><span data-l="sv">Om appen</span></a><a href="privacy.html"><span data-l="en">Privacy policy</span><span data-l="sv">Integritetspolicy</span></a><a href="terms.html"><span data-l="en">Terms and disclaimer</span><span data-l="sv">Villkor och ansvarsfriskrivning</span></a></footer>
+<footer><a href="about.html"><span data-l="en">About</span><span data-l="sv">Om appen</span><span data-l="ar">عن التطبيق</span></a><a href="privacy.html"><span data-l="en">Privacy policy</span><span data-l="sv">Integritetspolicy</span><span data-l="ar">سياسة الخصوصية</span></a><a href="terms.html"><span data-l="en">Terms and disclaimer</span><span data-l="sv">Villkor och ansvarsfriskrivning</span><span data-l="ar">الشروط وإخلاء المسؤولية</span></a></footer>
 <script>
 {const set=l=>{document.documentElement.lang=l;document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));try{localStorage.setItem("fixcar.lang",l)}catch(e){}};
-let l="en";try{l=localStorage.getItem("fixcar.lang")||((navigator.language||"").toLowerCase().startsWith("sv")?"sv":"en")}catch(e){}
+let l="en";try{const v=localStorage.getItem("fixcar.lang"),n=(navigator.language||"").toLowerCase().slice(0,2);l=["sv","en","ar"].includes(v)?v:(["sv","ar"].includes(n)?n:"en")}catch(e){}
 set(l);document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>set(b.dataset.lang)));}
 </script>
 </body>

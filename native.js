@@ -21,13 +21,15 @@
   const Store = Cap.registerPlugin("NativePurchases");
   const KEY = "fixcar.noads";
 
-  const sv = () => {
+  const L = ["sv", "en", "ar"];
+  const lang = () => {
     const h = document.documentElement.lang;
-    if (h === "sv" || h === "en") return h === "sv";
-    try { const v = localStorage.getItem("fixcar.lang"); if (v === "sv" || v === "en") return v === "sv"; } catch (e) {}
-    return (navigator.language || "").toLowerCase().startsWith("sv");
+    if (L.includes(h)) return h;
+    try { const v = localStorage.getItem("fixcar.lang"); if (L.includes(v)) return v; } catch (e) {}
+    const n = (navigator.language || "").toLowerCase().slice(0, 2);
+    return L.includes(n) ? n : "en";
   };
-  const t = (en, s) => (sv() ? s : en);
+  const t = (en, s, ar) => { const l = lang(); return l === "sv" ? s : l === "ar" && ar ? ar : en; };
 
   let price = FALLBACK_PRICE;
   let bannerOn = false;
@@ -66,16 +68,17 @@
   const $ = s => dlg.querySelector(s);
 
   const draw = () => {
-    bar.textContent = t(`Remove ads for ${price} ›`, `Ta bort reklamen för ${price} ›`);
-    $("h2").textContent = t("Remove ads", "Ta bort reklam");
+    bar.textContent = t(`Remove ads for ${price} ›`, `Ta bort reklamen för ${price} ›`, `إزالة الإعلانات مقابل ${price} ‹`);
+    $("h2").textContent = t("Remove ads", "Ta bort reklam", "إزالة الإعلانات");
     $(".txt").textContent = t(
       `Pay ${price} once and the ads are gone for good, including in future updates. It also helps us add more cars and repair guides.`,
-      `Betala ${price} en gång så försvinner reklamen för alltid, även i framtida uppdateringar. Du hjälper oss också att lägga till fler bilar och guider.`);
-    $(".buy").textContent = t(`Buy for ${price}`, `Köp för ${price}`);
-    $(".rest").textContent = t("Restore purchase", "Återställ köp");
-    $(".priv").textContent = t("Ad privacy settings", "Integritetsval för reklam");
+      `Betala ${price} en gång så försvinner reklamen för alltid, även i framtida uppdateringar. Du hjälper oss också att lägga till fler bilar och guider.`,
+      `ادفع ${price} مرة واحدة فتختفي الإعلانات إلى الأبد، حتى في التحديثات القادمة. وتساعدنا أيضاً على إضافة المزيد من السيارات وأدلة الإصلاح.`);
+    $(".buy").textContent = t(`Buy for ${price}`, `Köp för ${price}`, `اشترِ مقابل ${price}`);
+    $(".rest").textContent = t("Restore purchase", "Återställ köp", "استعادة الشراء");
+    $(".priv").textContent = t("Ad privacy settings", "Integritetsval för reklam", "إعدادات خصوصية الإعلانات");
     $(".priv").style.display = privacyNeeded ? "block" : "none";
-    $(".close").textContent = t("Close", "Stäng");
+    $(".close").textContent = t("Close", "Stäng", "إغلاق");
   };
   const msg = s => { $(".msg").textContent = s || ""; };
   const open = () => { draw(); msg(""); dlg.classList.add("open"); };
@@ -121,25 +124,25 @@
   }
 
   $(".buy").addEventListener("click", async () => {
-    if (busy) return; busy = true; msg(t("Opening Google Play…", "Öppnar Google Play…"));
+    if (busy) return; busy = true; msg(t("Opening Google Play…", "Öppnar Google Play…", "جارٍ فتح Google Play…"));
     try {
       const tr = await Store.purchaseProduct({ productIdentifier: PRODUCT_ID, productType: "inapp" });
       if (tr && (tr.purchaseState === "PENDING" || tr.purchaseState === "2")) {
-        msg(t("Payment is pending. The ads disappear when it is done.", "Betalningen behandlas. Reklamen försvinner när den är klar."));
+        msg(t("Payment is pending. The ads disappear when it is done.", "Betalningen behandlas. Reklamen försvinner när den är klar.", "الدفع قيد المعالجة. ستختفي الإعلانات عند اكتماله."));
       } else {
-        await removeAds(); msg(t("Thank you! The ads are gone.", "Tack! Nu är reklamen borta.")); setTimeout(close, 1500);
+        await removeAds(); msg(t("Thank you! The ads are gone.", "Tack! Nu är reklamen borta.", "شكراً! اختفت الإعلانات الآن.")); setTimeout(close, 1500);
       }
     } catch (e) {
-      msg(t("The purchase was not completed.", "Köpet genomfördes inte."));
+      msg(t("The purchase was not completed.", "Köpet genomfördes inte.", "لم تكتمل عملية الشراء."));
     }
     busy = false;
   });
 
   $(".rest").addEventListener("click", async () => {
-    if (busy) return; busy = true; msg(t("Checking…", "Kontrollerar…"));
+    if (busy) return; busy = true; msg(t("Checking…", "Kontrollerar…", "جارٍ التحقق…"));
     try { await Store.restorePurchases(); } catch (e) {}
-    if (await checkPurchases()) { msg(t("Purchase restored. The ads are gone.", "Köpet är återställt. Reklamen är borta.")); setTimeout(close, 1500); }
-    else msg(t("No purchase found on this Google account.", "Hittade inget köp på det här Google-kontot."));
+    if (await checkPurchases()) { msg(t("Purchase restored. The ads are gone.", "Köpet är återställt. Reklamen är borta.", "تمت استعادة الشراء. اختفت الإعلانات.")); setTimeout(close, 1500); }
+    else msg(t("No purchase found on this Google account.", "Hittade inget köp på det här Google-kontot.", "لم يتم العثور على أي شراء في حساب Google هذا."));
     busy = false;
   });
 

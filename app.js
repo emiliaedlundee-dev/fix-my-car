@@ -46,6 +46,7 @@ disc:"<strong>Ansvarsfriskrivning:</strong> All information i den här appen och
 about:"Om appen",privacy:"Integritetspolicy",terms:"Villkor och ansvarsfriskrivning",photo:"Foto",paint:"Färg",
 LV:["","Lätt","Medel","Svår","Verkstad"],
 body:{h:"Halvkombi",d:"Sedan",e:"Kombi",s:"SUV",v:"Skåpbil",p:"Pickup",c:"Coupé",m:"Familjebil (MPV)"}}};
+if(typeof AR!=="undefined")I18N.ar=AR.ui;
 const T=k=>I18N[LANG]&&I18N[LANG][k]!==undefined?I18N[LANG][k]:I18N.en[k];
 const applyData=()=>{FMC_LANG=LANG;PARTS.forEach(p=>Object.assign(p,p[LANG]||p.en));CATS.forEach(c=>c.n=c[LANG]||c.en);document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr"};
 

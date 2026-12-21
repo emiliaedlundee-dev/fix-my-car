@@ -14,13 +14,13 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#16181b);--ink:light-dark(#17191c,#eef0f2);--mut:light-dark(#5c6168,#a3a9b1);--line:light-dark(#dfe2e6,#2e3237);--card:light-dark(#f4f5f6,#1f2226);--blue:light-dark(#1f5fd1,#6f9bff)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif}
-header{background:#1f5fd1;color:#fff;padding:20px max(5vw,16px)}
-.langs{float:right;display:flex;gap:4px;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}
-.langs button{min-height:40px;padding:6px 14px;border:0;border-radius:999px;background:transparent;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
+header{background:#1f5fd1;color:#fff;padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.langs{display:flex;gap:4px;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}
+.langs button{min-height:40px;padding:6px 11px;border:0;border-radius:999px;background:transparent;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
 .langs button[aria-pressed=true]{background:#fff;color:#133f91}
 [data-l]{display:none}
-html[lang=en] [data-l=en],html[lang=sv] [data-l=sv]{display:block}
-footer [data-l]{display:none}html[lang=en] footer [data-l=en],html[lang=sv] footer [data-l=sv]{display:inline}
+html[lang=en] [data-l=en],html[lang=sv] [data-l=sv],html[lang=ar] [data-l=ar]{display:block}
+footer [data-l]{display:none}html[lang=en] footer [data-l=en],html[lang=sv] footer [data-l=sv],html[lang=ar] footer [data-l=ar]{display:inline}
 header a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:12px;font:700 26px/1 "Barlow Condensed",Barlow,sans-serif}
 header img{width:44px;height:44px;border-radius:22%}
 main{max-width:720px;margin:0 auto;padding:28px max(5vw,16px) 48px}
@@ -33,12 +33,12 @@ a{color:var(--blue)}
 ul{padding-left:22px} li{margin-bottom:6px}
 footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);text-align:center;font-size:15px;color:var(--mut)}
 footer a{margin:0 8px}
-.back [data-l]{display:none}html[lang=en] .back [data-l=en],html[lang=sv] .back [data-l=sv]{display:inline}
+.back [data-l]{display:none}html[lang=en] .back [data-l=en],html[lang=sv] .back [data-l=sv],html[lang=ar] .back [data-l=ar]{display:inline}
 .back{display:inline-block;margin-top:28px;padding:12px 20px;border-radius:10px;background:#1f5fd1;color:#fff;text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
-<header><a href="./"><img src="icon-192.png?v=12" alt="">Fix My Car</a><span class="langs"><button data-lang="sv">Svenska</button><button data-lang="en">English</button></span></header>
+<header><a href="./"><img src="icon-192.png?v=12" alt="">Fix My Car</a><span class="langs"><button data-lang="sv">Svenska</button><button data-lang="en">English</button><button data-lang="ar" lang="ar">العربية</button></span></header>
 <main>
 <div data-l="en"><h1>Terms and disclaimer</h1>
 <p class="upd">Last updated: 10 December 2026</p>
@@ -94,12 +94,39 @@ footer a{margin:0 8px}
 <h2>Kontakt</h2>
 <p class="box">Kontaktmejl: <a href="mailto:edlund1@live.se"><strong>edlund1@live.se</strong></a></p>
 </div>
-<a class="back" href="./"><span data-l="en">Back to the app</span><span data-l="sv">Tillbaka till appen</span></a>
+<div data-l="ar" dir="rtl"><h1>الشروط وإخلاء المسؤولية</h1>
+<p class="upd">آخر تحديث: 10 ديسمبر 2026. النسخة الإنجليزية هي المرجع في حال وجود اختلاف.</p>
+<div class="box"><strong>كل الإصلاحات تتم على مسؤوليتك الخاصة.</strong> إن لم تكن متأكداً أو لم تكن لديك خبرة أو كنت جديداً في عالم السيارات، فخذ سيارتك دائماً إلى ورشة أو ميكانيكي مؤهل.</div>
+<h2>إرشادات عامة فقط</h2>
+<p>كل المعلومات في Fix My Car، بما فيها الأدلة خطوة بخطوة ومستويات الصعوبة والأوقات وقوائم الأدوات والنصائح، إرشادات عامة لكثير من السيارات. لم تُكتب لسيارتك بالتحديد وقد لا تطابقها. التطبيق لا يرى سيارتك ولا يستطيع تقييم حالتها.</p>
+<h2>الفيديوهات</h2>
+<p>الفيديوهات التي يربط إليها التطبيق صنعها أشخاص آخرون، لا Fix My Car. نحن لا نراجعها ولا نضمن أنها صحيحة أو آمنة أو مناسبة لسيارتك.</p>
+<h2>تحقق قبل أن تبدأ</h2>
+<p>قبل أن تبدأ أي عمل، من مسؤوليتك التأكد أن الدليل والفيديو والقطع تطابق ماركة سيارتك وموديلها وسنتها ومحركها بالضبط. اتبع دائماً دليل مالك سيارتك وتعليمات صانع القطعة حيث تختلف عن هذا التطبيق.</p>
+<h2>لا مسؤولية</h2>
+<p>لا نضمن أن المعلومات في التطبيق صحيحة أو كاملة، ولا نتحمل أي مسؤولية عن الأخطاء أو الإصابات أو الأضرار بسيارتك أو بممتلكات أخرى أو التكاليف التي قد تنتج عن استخدام التطبيق أو الفيديوهات التي يربط إليها.</p>
+<h2>السلامة</h2>
+<ul>
+<li>اركن على أرض مستوية وفرامل اليد مشدودة والمحرك مطفأ وبارد.</li>
+<li>لا تدخل أبداً تحت سيارة محمولة على الرافعة وحدها. استخدم حوامل المحاور.</li>
+<li>الفرامل والتوجيه والتعليق والإطارات أساسية للسلامة. اطلب من ورشة فحص عملك إن لم تكن متأكداً.</li>
+<li>لا تلمس أبداً الوسائد الهوائية أو شادّات أحزمة الأمان أو قطع الجهد العالي في السيارات الكهربائية والهجينة (غالباً كابلات برتقالية).</li>
+<li>البس قفازات وواقياً للعينين، وأعد تدوير الزيت وسائل التبريد والبطاريات القديمة بالطريقة الصحيحة.</li>
+<li>الأعمال المعلّمة بـ<strong>ورشة</strong> يجب أن يقوم بها مختص.</li>
+</ul>
+<h2>الضمان والقانون</h2>
+<p>قيامك بإصلاحاتك بنفسك قد يؤثر على ضمان سيارتك. بعض الأعمال، مثل غاز المكيف، قد لا يُسمح بها إلا للورش المعتمدة في بلدك. تحقق من القوانين حيث تعيش.</p>
+<h2>التغييرات</h2>
+<p>قد نحدّث هذه الشروط. التاريخ في الأعلى يبيّن أحدث نسخة.</p>
+<h2>التواصل</h2>
+<p class="box">البريد الإلكتروني للتواصل: <a href="mailto:edlund1@live.se"><strong>edlund1@live.se</strong></a></p>
+</div>
+<a class="back" href="./"><span data-l="en">Back to the app</span><span data-l="sv">Tillbaka till appen</span><span data-l="ar">العودة إلى التطبيق</span></a>
 </main>
-<footer><a href="about.html"><span data-l="en">About</span><span data-l="sv">Om appen</span></a><a href="privacy.html"><span data-l="en">Privacy policy</span><span data-l="sv">Integritetspolicy</span></a><a href="terms.html"><span data-l="en">Terms and disclaimer</span><span data-l="sv">Villkor och ansvarsfriskrivning</span></a></footer>
+<footer><a href="about.html"><span data-l="en">About</span><span data-l="sv">Om appen</span><span data-l="ar">عن التطبيق</span></a><a href="privacy.html"><span data-l="en">Privacy policy</span><span data-l="sv">Integritetspolicy</span><span data-l="ar">سياسة الخصوصية</span></a><a href="terms.html"><span data-l="en">Terms and disclaimer</span><span data-l="sv">Villkor och ansvarsfriskrivning</span><span data-l="ar">الشروط وإخلاء المسؤولية</span></a></footer>
 <script>
 {const set=l=>{document.documentElement.lang=l;document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));try{localStorage.setItem("fixcar.lang",l)}catch(e){}};
-let l="en";try{l=localStorage.getItem("fixcar.lang")||((navigator.language||"").toLowerCase().startsWith("sv")?"sv":"en")}catch(e){}
+let l="en";try{const v=localStorage.getItem("fixcar.lang"),n=(navigator.language||"").toLowerCase().slice(0,2);l=["sv","en","ar"].includes(v)?v:(["sv","ar"].includes(n)?n:"en")}catch(e){}
 set(l);document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>set(b.dataset.lang)));}
 </script>
 </body>

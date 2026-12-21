@@ -340,11 +340,11 @@ function scene(job,car,key,hl,sv){
 function notes(job,car){
  const p=profile(car);
  const name=[p.b,p.m].filter(Boolean).join(" ");
- const fill=(s,sv)=>s.replace(/\{car\}/g,name||p.b).replace(/\{brand\}/g,p.b).replace(/\{oil\}/g,(OIL[p.b]||["",""])[0]).replace(/\{oilsv\}/g,(OIL[p.b]||["",""])[1]).replace(/\{cool\}/g,COOL[p.b]||"");
+ const fill=(s,ar)=>s.replace(/\{car\}/g,name||p.b).replace(/\{brand\}/g,p.b).replace(/\{oil\}/g,(ar?ART:String)((OIL[p.b]||["",""])[0])).replace(/\{oilsv\}/g,(OIL[p.b]||["",""])[1]).replace(/\{cool\}/g,COOL[p.b]||"");
  const hit=(jobs)=>jobs==="*"||jobs.includes(job);
  const off=NOT.find(r=>hit(r[0])&&r[1](p));
- const list=off?[]:R.filter(r=>hit(r[0])&&r[1](p)).map(r=>({en:fill(r[2]),sv:fill(r[3]),ar:fill(ART(r[2]))}));
- return{p,off:off?{en:fill(off[2]),sv:fill(off[3]),ar:fill(ART(off[2]))}:null,list};
+ const list=off?[]:R.filter(r=>hit(r[0])&&r[1](p)).map(r=>({en:fill(r[2]),sv:fill(r[3]),ar:fill(ART(r[2]),1)}));
+ return{p,off:off?{en:fill(off[2]),sv:fill(off[3]),ar:fill(ART(off[2]),1)}:null,list};
 }
 return{notes,scene,profile,detect,isEV:(b,m)=>inList(EV,b,m)};
 })();
