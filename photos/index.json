@@ -1,4 +1,10 @@
 {
+"Alfa Romeo|147": {
+"a": "Rudolf Stricker",
+"f": "photos/alfa-romeo-147.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Alfa_Romeo_147_front_20071007.jpg"
+},
 "Alfa Romeo|156": {
 "a": "Harvey Bold",
 "f": "photos/alfa-romeo-156.jpg",
@@ -959,11 +965,29 @@
 "l": "CC BY 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_C3_Aircross_front_-_2012_Montevideo_Motor_Show.jpg"
 },
+"Citroën|C4": {
+"a": "M 93",
+"f": "photos/citro-n-c4.jpg",
+"l": "CC BY-SA 3.0 de",
+"u": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_C4_Exclusive_(II)_%E2%80%93_Frontansicht,_11._November_2015,_D%C3%BCsseldorf.jpg"
+},
 "Citroën|C4 Cactus": {
 "a": "Kickaffe (Mario von Berg)",
 "f": "photos/citro-n-c4-cactus.jpg",
 "l": "CC BY-SA 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:2014_Citro%C3%ABn_C4_Cactus_Feel_Edition_PureTech_e-THP_110_Vorderansicht_Hello_Yellow_Amsterdam_(cropped).JPG"
+},
+"Citroën|C4 Picasso": {
+"a": "M 93",
+"f": "photos/citro-n-c4-picasso.jpg",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_Grand_C4_Picasso_Exclusive_front.jpg"
+},
+"Citroën|C4 X": {
+"a": "Alexander-93",
+"f": "photos/citro-n-c4-x.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_C4_X_front.jpg"
 },
 "Citroën|C5": {
 "a": "Monettt",
@@ -977,11 +1001,23 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2017_Dongfeng-Citro%C3%ABn_C5_Aircross_(front).jpg"
 },
+"Citroën|C5 X": {
+"a": "Navigator84",
+"f": "photos/citro-n-c5-x.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Citro%C3%ABn_C5_X_02_China_2023-04-18.jpg"
+},
 "Citroën|Jumper": {
 "a": "BarnCas",
 "f": "photos/citro-n-jumper.jpg",
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2014_Citro%C3%ABn_Jumper_(L2H2_body;_fl).jpg"
+},
+"Citroën|Jumpy": {
+"a": "Anthony Levrot",
+"f": "photos/citro-n-jumpy.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:La_Grande-Motte_-_34280_-_2026.07.13_-_Transp%E2%80%99Or_-_GIHP_Occitanie_-_Citro%C3%ABn_%C3%AB-Jumpy_%C2%A9_Anthony_Levrot.jpg"
 },
 "Citroën|Saxo": {
 "a": "Calreyn88",
@@ -1013,6 +1049,12 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Cupra_Formentor_Frontansicht.jpg"
 },
+"Cupra|Tavascan": {
+"a": "Alexander-93",
+"f": "photos/cupra-tavascan.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Cupra_Tavascan_Auto_Zuerich_2023_1X7A0994.jpg"
+},
 "Cupra|Terramar": {
 "a": "Matti Blume",
 "f": "photos/cupra-terramar.jpg",
@@ -1036,6 +1078,12 @@
 "f": "photos/ds-ds-4.jpg",
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2016_DS_DS4_Elegance_BlueHDi_1.6_Front.jpg"
+},
+"DS|DS 5": {
+"a": "Navigator84",
+"f": "photos/ds-ds-5.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:DS_5_facelift_02_China_2016-04-16.jpg"
 },
 "DS|DS 7": {
 "a": "Vauxford",
@@ -1201,11 +1249,23 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Fiat_500L_Canada_LeftFront.jpg"
 },
+"Fiat|500e": {
+"a": "Elise240SX",
+"f": "photos/fiat-500e.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2026_Fiat_500e_Pop_in_Tuxedo_Black,_front_left,_2026-07-31.jpg"
+},
 "Fiat|600": {
 "a": "Silvio Durante",
 "f": "photos/fiat-600.jpg",
 "l": "Public domain",
 "u": "https://commons.wikimedia.org/wiki/File:1955-04-20_Salone_Torino_Fiat_600_Einaudi_Agnelli.jpg"
+},
+"Fiat|Ducato": {
+"a": "Retired electrician",
+"f": "photos/fiat-ducato.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Moscow,_Fiat_Ducato_(2014)_Sept_2025_02.jpg"
 },
 "Fiat|Fiorino": {
 "a": "Corvettec6r",
@@ -1219,11 +1279,23 @@
 "l": "CC BY-SA 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:Fiat_Freemont_(front_quarter).jpg"
 },
+"Fiat|Grande Punto": {
+"a": "Vauxford",
+"f": "photos/fiat-grande-punto.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2006_Fiat_Grande_Punto_Sporting_T-J_1.4_Front.jpg"
+},
 "Fiat|Multipla": {
 "a": "crash71100",
 "f": "photos/fiat-multipla.jpg",
 "l": "CC0",
 "u": "https://commons.wikimedia.org/wiki/File:Fiat_Multipla_(1998-2001)_front.jpg"
+},
+"Fiat|Panda": {
+"a": "MoCars",
+"f": "photos/fiat-panda.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:2011_Fiat_Panda_1.2i_MyLife_(Front).jpg"
 },
 "Fiat|Punto": {
 "a": "Vauxford",
@@ -1248,6 +1320,12 @@
 "f": "photos/fiat-talento.jpg",
 "l": "CC BY-SA 3.0 pl",
 "u": "https://commons.wikimedia.org/wiki/File:Fiat_Talento_II_IAA_2016_(1)_Travelarz.JPG"
+},
+"Fiat|Tipo": {
+"a": "Vauxford",
+"f": "photos/fiat-tipo.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:1993_Fiat_Tipo_Sedicivalvole_16V_2.0_Front.jpg"
 },
 "Fiat|Uno": {
 "a": "Cauã Bassin",
@@ -1842,6 +1920,12 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Jaguar_XE_2016_front_three-quarter.jpg"
 },
+"Jaguar|XF": {
+"a": "DieselFordMondeo",
+"f": "photos/jaguar-xf.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2013_Jaguar_XF_SE_Business_-_2.2_D_(165PS)_diesel_automatic_-_2025-31-07,_front_right.jpg"
+},
 "Jaguar|XJ": {
 "a": "IFCAR",
 "f": "photos/jaguar-xj.jpg",
@@ -2196,6 +2280,12 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2013_Land_Rover_Freelander_Dynamic_SD4_Automatic_2.2_Front.jpg"
 },
+"Land Rover|Range Rover": {
+"a": "Aos.1905",
+"f": "photos/land-rover-range-rover.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Land_Rover_Range_Rover_Velar_Dynamic_SE_(front_three-quarter_view)_at_EV_LIFE_KOBE_2026.jpg"
+},
 "Land Rover|Range Rover Evoque": {
 "a": "DeFacto",
 "f": "photos/land-rover-range-rover-evoque.jpg",
@@ -2346,6 +2436,12 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:MG_Cyberster,_GIMS_2024,_Le_Grand-Saconnex_(GIMS0135).jpg"
 },
+"MG|EHS": {
+"a": "Rutger van der Maar",
+"f": "photos/mg-ehs.jpg",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:2021_MG_EHS_1.5T_PHEV_front_view.jpg"
+},
 "MG|MG3": {
 "a": "User3204",
 "f": "photos/mg-mg3.jpg",
@@ -2363,6 +2459,12 @@
 "f": "photos/mg-mg5.jpg",
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2020_MG5_300_TGI_(front).jpg"
+},
+"MG|Marvel R": {
+"a": "Ethan Llamas",
+"f": "photos/mg-marvel-r.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2024_MG_Marvel_R_EV,_front_right,_06-27-2024.jpg"
 },
 "MG|S5": {
 "a": "Hdbdp4",
@@ -2726,11 +2828,23 @@
 "u": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Vito_Kastenwagen_Lang_122_CDI_Effect_(V_639,_Facelift)_%E2%80%93_Frontansicht,_8._September_2013,_B%C3%B6sensell.jpg"
 },
 "Mercedes-Benz|X-Class#tried": "Mercedes-Benz X-Class pickup front||x[ _-]?(class|klasse)",
+"Mini|Aceman": {
+"a": "Aos.1905",
+"f": "photos/mini-aceman.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:MINI_John_Cooper_Works_Aceman_(front_three-quarter_view)_at_Japan_Mobility_Show_Kansai_2025.jpg"
+},
 "Mini|Clubman": {
 "a": "Ethan Llamas",
 "f": "photos/mini-clubman.jpg",
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2024_Mini_Clubman_Final_Edition_in_Melting_Silver,_front_right,_07-04-2024.jpg"
+},
+"Mini|Convertible": {
+"a": "Brian Snelson from Hockley, Essex, England",
+"f": "photos/mini-convertible.jpg",
+"l": "CC BY 2.0",
+"u": "https://commons.wikimedia.org/wiki/File:Custom_Mini_Convertible_-_Flickr_-_exfordy_(1).jpg"
 },
 "Mini|Countryman": {
 "a": "Alexander Migl",
@@ -2743,6 +2857,12 @@
 "f": "photos/mini-coupe.jpg",
 "l": "CC BY-SA 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:Mini_Coupe_College_Park.JPG"
+},
+"Mini|Hatch": {
+"a": "BWard 1997",
+"f": "photos/mini-hatch.jpg",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Alex_Denning_33_Mini_Challenge_UK_Brands_Hatch_2022.jpg"
 },
 "Mini|Paceman": {
 "a": "Vauxford",
@@ -2761,6 +2881,12 @@
 "f": "photos/mitsubishi-asx.jpg",
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Mitsubishi_ASX_(dragon)_Saratov.jpg"
+},
+"Mitsubishi|Carisma": {
+"a": "Rudolf Stricker",
+"f": "photos/mitsubishi-carisma.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Carisma_front_20071205.jpg"
 },
 "Mitsubishi|Colt": {
 "a": "Rutger van der Maar",
@@ -2786,6 +2912,12 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Lancer_EX_facelift_Xiamen_02_2019-10-30.jpg"
 },
+"Mitsubishi|Outlander": {
+"a": "MercurySable99",
+"f": "photos/mitsubishi-outlander.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2022_Mitsubishi_Outlander.jpg"
+},
 "Mitsubishi|Pajero": {
 "a": "ITakePhotosOfCars",
 "f": "photos/mitsubishi-pajero.jpg",
@@ -2803,6 +2935,12 @@
 "f": "photos/mitsubishi-space-wagon.jpg",
 "l": "CC BY-SA 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:Mitsubishi_Space_Wagon_front_20071025.jpg"
+},
+"Mitsubishi|i-MiEV": {
+"a": "Tokumeigakarinoaoshima",
+"f": "photos/mitsubishi-i-miev.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Mitsubishi_i-MiEV_M_(HA4W)_front.JPG"
 },
 "Nissan|350Z": {
 "a": "Ethan Llamas",
@@ -3382,6 +3520,12 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Polestar_2_Genf_2019_1Y7A6000.jpg"
 },
+"Polestar|3": {
+"a": "Mliu92",
+"f": "photos/polestar-3.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Polestar_3,_San_Mateo,_Calif.,_front_qtr.jpg"
+},
 "Polestar|4": {
 "a": "Calreyn88",
 "f": "photos/polestar-4.jpg",
@@ -3472,6 +3616,12 @@
 "l": "Public domain",
 "u": "https://commons.wikimedia.org/wiki/File:Porsche_928_S_front_left_silver.jpg"
 },
+"Porsche|944": {
+"a": "Mr.choppers",
+"f": "photos/porsche-944.jpg",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:1985_Porsche_944_(US_model),_front_left,_Hershey_2019.jpg"
+},
 "Porsche|Boxster": {
 "a": "Alexander Migl",
 "f": "photos/porsche-boxster.jpg",
@@ -3489,6 +3639,12 @@
 "f": "photos/porsche-cayman.jpg",
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Porsche_718_Cayman_GT4_Solitude_Revival_2022_1X7A0107.jpg"
+},
+"Porsche|Macan": {
+"a": "Aos.1905",
+"f": "photos/porsche-macan.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Porsche_Macan_(2020)_(front_three-quarter_view)_in_Osaka.jpg"
 },
 "Porsche|Taycan": {
 "a": "Aos.1905",
@@ -3753,6 +3909,12 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Saab_9-5_BioPower_State_Street_downtown_Montpelier_VT_November_2017.jpg"
 },
+"Saab|90": {
+"a": "Grunherz",
+"f": "photos/saab-90.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:1987_Saab_90.jpg"
+},
 "Saab|900": {
 "a": "Renée Kools",
 "f": "photos/saab-900.jpg",
@@ -3953,6 +4115,12 @@
 "l": "CC0",
 "u": "https://commons.wikimedia.org/wiki/File:1994_Subaru_Impreza_WRX_STi.jpg"
 },
+"Subaru|XV": {
+"a": "Ethan Llamas",
+"f": "photos/subaru-xv.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Subaru_XV_2.0i-S_EyeSight_2022.jpg"
+},
 "Suzuki|Across": {
 "a": "Ernos5",
 "f": "photos/suzuki-across.jpg",
@@ -4006,6 +4174,18 @@
 "f": "photos/suzuki-splash.jpg",
 "l": "CC BY-SA 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:Geneva_MotorShow_2013_-_Suzuki_Splash.jpg"
+},
+"Suzuki|Swace": {
+"a": "Matti Blume",
+"f": "photos/suzuki-swace.jpg",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Suzuki_Swace_(LRM_20210814_100507).jpg"
+},
+"Suzuki|Swift": {
+"a": "ITakePhotosOfCars",
+"f": "photos/suzuki-swift.jpg",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:1999_Suzuki_Swift_in_Victory_Red,_Left_Front.jpg"
 },
 "Suzuki|Vitara": {
 "a": "Vauxford",
