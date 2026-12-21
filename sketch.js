@@ -328,5 +328,5 @@ const BAYZ=[
 ["belt",326,150,["alternator","belt","pspump","psfluid","coolant"],"Belt side and coolant tank","Remsidan och expansionskärlet"],
 ["brake",252,197,["brakefluid"],"Brake fluid","Bromsvätska"],
 ["scuttle",170,222,["scuttle","wipermotor","wipers","windscreen"],"Wipers and windscreen","Torkare och vindruta"]];
-const bayDot=(z,i,on,lab)=>{const x=400-z[1],y=260-z[2];return `<g class="bz${on?" on":""}" data-bz="${z[0]}" tabindex="0" role="button" aria-label="${String(lab).replace(/[<>"&]/g,"")}"><circle class="hit" cx="${x}" cy="${y}" r="24" fill="transparent"/><circle class="d" cx="${x}" cy="${y}" r="14"/><text x="${x}" y="${y}">${i+1}</text></g>`};
+const bayDot=(z,i,on,lab)=>{const x=400-z[1],y=260-z[2];return `<g class="bz${on?" on":""}" data-bz="${z[0]}" tabindex="0" role="button" aria-label="${String(lab).replace(/[<>"&]/g,"")}"><circle class="hit" cx="${x}" cy="${y}" r="28" fill="transparent"/><circle class="d" cx="${x}" cy="${y}" r="14"/><text x="${x}" y="${y}">${i+1}</text></g>`};
 function partSVG(k,label){const m=PK[k];return m?`<svg viewBox="0 0 160 120" class="sk pk" role="img" aria-label="${String(label||"").replace(/[<>"&]/g,"")}"><g class="hl">${m}</g></svg>`:""}
