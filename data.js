@@ -2,8 +2,8 @@
 // lang/<code>.js, are loaded only when chosen, and translate from the English text
 // (falling back to English when something is missing).
 var FMC_LANG="en";
-const LANGS=["sv","en","ar"];
-const LNAME={sv:"Svenska",en:"English",ar:"العربية"};
+const LANGS=["sv","en","es","ar"];
+const LNAME={sv:"Svenska",en:"English",es:"Español",ar:"العربية"};
 const LP={};
 const ART=en=>{const P=LP[FMC_LANG];return (P&&P.t&&P.t[en])||en};
 const L3=(en,sv)=>FMC_LANG==="sv"?sv:FMC_LANG==="en"?en:ART(en);
