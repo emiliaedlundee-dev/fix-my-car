@@ -2,7 +2,7 @@
 // Scenes are drawn in grey; the part you are working on is drawn in yellow with a label.
 const SC={
 // ---------- Engine bay seen from above (front of car at the top) ----------
-bay:{lab:["Engine bay seen from above. The front of the car is at the top.","Motorrummet sett ovanifrån. Bilens front är upptill."],parts:[
+bay:{lab:["Engine bay as you see it standing in front of the car with the bonnet open. The front of the car is at the bottom, nearest you.","Motorrummet som du ser det när du står framför bilen med motorhuven öppen. Bilens front är nertill, närmast dig."],parts:[
 ["shell",'<path d="M14 18 Q14 8 30 8 H370 Q386 8 386 18 V226 H14 Z" class="bg"/>'],
 ["headlight",'<path d="M22 14 H78 Q84 14 82 24 L78 40 H24 Q18 40 18 32 V20 Q18 14 22 14Z"/><path d="M322 14 H378 Q382 14 382 20 V32 Q382 40 376 40 H322 L318 24 Q316 14 322 14Z"/>'],
 ["radiator",'<rect x="96" y="16" width="208" height="22" rx="3"/><path d="M104 20 V34 M114 20 V34 M124 20 V34 M134 20 V34 M144 20 V34 M154 20 V34 M164 20 V34 M174 20 V34 M184 20 V34 M194 20 V34 M204 20 V34 M214 20 V34 M224 20 V34 M234 20 V34 M244 20 V34 M254 20 V34 M264 20 V34 M274 20 V34 M284 20 V34 M294 20 V34" class="thin"/>'],
@@ -305,11 +305,28 @@ const SKJ={
 "Change a flat tyre":["under",["jackpoints"],"wheel"],"Puncture repair kit":["side",["wheels"],"tyre"],"Tyre pressure":["side",["wheels"],"gauge"],"Tyre pressure warning reset":["dash",["cluster"],"tyre"],"Check tyre tread":["side",["wheels"],"tread"],"Swap summer and winter wheels":["side",["wheels"],"wheel"],"Rotate tyres":["side",["wheels"],"wheel"],"Wheel balancing":["side",["wheels"],"balance"],"Wheel trims and hubcaps":["side",["wheels"],"trim"],
 "Wing mirror glass":["door",["mirror"],"mirrorglass"],"Whole wing mirror":["door",["mirror"],"mirror"],"Door card (inner door panel)":["door",["doorcard"],"doorpanel"],"Window regulator and motor":["door",["regulator","winmotor"],"regulator"],"Door handle":["door",["handle"],"handle"],"Door lock actuator":["door",["lock"],"lockunit"],"Door and window seals":["door",["seal"],"seal"],"Tailgate gas struts":["rear",["struts"],"strut"],"Bonnet release cable":["dash",["bonnetrelease"],"cable"],"Bumper removal":["front",["bumper"],"bumper"],"Small scratches and chips":["side",["panel"],"paint"],"Small dents":["side",["panel"],"dent"],"Rust spots":["side",["panel"],"rust"],"Mud flaps":["side",["mudflap"],"mudflap"],"Number plate":["rear",["plate"],"plate"],"Sunroof drains":["roof",["drains"],"drainline"],"Seats and seat belts":["dash",["floor"],"seatbelt"]
 };
-function sceneSVG(key,hl,label,hide,extra){
+// The engine bay is drawn with the front of the car at the top, but people look at it
+// standing in front of the car. So it is turned 180 degrees (text kept upright).
+const FLIP={bay:1};
+const flipText=h=>h.replace(/<text([^>]*)>/g,(t,a)=>{const x=(a.match(/\bx="([\d.]+)"/)||[])[1],y=(a.match(/\by="([\d.]+)"/)||[])[1];return x&&y?`<text${a} transform="rotate(180 ${x} ${y})">`:t});
+function sceneSVG(key,hl,label,hide,extra,dots){
  const s=SC[key];if(!s)return "";
  const H=new Set(hl),X=new Set(hide||[]);let body="",mark="";
  for(const[id,m]of s.parts.concat(extra||[])){if(X.has(id))continue;if(H.has(id)){mark+=`<g class="hl">${m}</g>`}else body+=`<g class="p-${id}">${m}</g>`}
-
- return `<svg viewBox="0 0 400 260" class="sk" role="img" aria-label="${String(label||"").replace(/[<>"&]/g,"")}">${body}${mark}</svg>`;
+ let inner=body+mark;
+ if(FLIP[key])inner=`<g transform="rotate(180 200 130)">${flipText(inner)}</g>`;
+ return `<svg viewBox="0 0 400 260" class="sk${dots?" map":""}" role="${dots?"group":"img"}" aria-label="${String(label||"").replace(/[<>"&]/g,"")}">${inner}${dots||""}</svg>`;
 }
+/* ---------- engine bay map: a few dots, each lists the parts that sit there ---------- */
+// [id, x, y (drawing coordinates before turning), parts in the bay drawing, en, sv]
+const BAYZ=[
+["front",200,40,["headlight","radiator","fan","hoses","washer"],"Front: radiator, fan, headlights and washer bottle","Fronten: kylare, fläkt, strålkastare och spolarvätska"],
+["battery",70,190,["battery","fusebox"],"Battery and fuse box","Batteri och säkringsdosa"],
+["gearbox",104,126,["gearbox","starter","clutchslave"],"Gearbox side","Växellådssidan"],
+["engine",275,165,["engine","valvecover","coils","oilcap","injectors","egr","turbo","thermostat","dipstick"],"Top of the engine","Ovanpå motorn"],
+["air",338,78,["airbox","maf","throttle"],"Air intake","Luftintaget"],
+["belt",326,150,["alternator","belt","pspump","psfluid","coolant"],"Belt side and coolant tank","Remsidan och expansionskärlet"],
+["brake",252,197,["brakefluid"],"Brake fluid","Bromsvätska"],
+["scuttle",170,222,["scuttle","wipermotor","wipers","windscreen"],"Wipers and windscreen","Torkare och vindruta"]];
+const bayDot=(z,i,on,lab)=>{const x=400-z[1],y=260-z[2];return `<g class="bz${on?" on":""}" data-bz="${z[0]}" tabindex="0" role="button" aria-label="${String(lab).replace(/[<>"&]/g,"")}"><circle class="hit" cx="${x}" cy="${y}" r="24" fill="transparent"/><circle class="d" cx="${x}" cy="${y}" r="14"/><text x="${x}" y="${y}">${i+1}</text></g>`};
 function partSVG(k,label){const m=PK[k];return m?`<svg viewBox="0 0 160 120" class="sk pk" role="img" aria-label="${String(label||"").replace(/[<>"&]/g,"")}"><g class="hl">${m}</g></svg>`:""}
