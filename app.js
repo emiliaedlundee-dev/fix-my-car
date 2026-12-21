@@ -7,7 +7,9 @@ const YEARS=Array.from({length:YEAR_MAX-1989},(_,i)=>String(YEAR_MAX-i));
 // Search: light stemming so "bromsar", "torkare", "lampor" or "brakes" find "broms", "torkar", "lamp", "brake".
 const SUFFIX=["arna","erna","orna","are","ar","er","or","en","et","na","es","s"];
 const stem=w=>{for(const x of SUFFIX)if(w.endsWith(x)&&w.length-x.length>=4)return w.slice(0,-x.length);return w};
-const matches=(p,q)=>{const hay=(p.en.n+" "+p.sv.n+" "+(p.ar?p.ar.n:"")+" "+p.q).toLowerCase();return q.split(/\s+/).filter(Boolean).every(w=>hay.includes(stem(w)))};
+// Arabic: ignore vowel marks and unify letter variants, since people rarely type them.
+const norm=s=>String(s).toLowerCase().normalize("NFKD").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+const matches=(p,q)=>{const c=CATS.find(x=>x.id===p.c);const hay=norm(p.en.n+" "+p.sv.n+" "+(p.ar?p.ar.n+" "+(c&&c.ar||""):"")+" "+p.q);return norm(q).split(/\s+/).filter(Boolean).every(w=>hay.includes(stem(w)))};
 
 /* ---------- language ---------- */
 let LANG="en";
