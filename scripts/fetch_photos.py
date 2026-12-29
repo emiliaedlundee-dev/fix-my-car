@@ -24,10 +24,16 @@ def req(url, tries=6):
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 def search(q, mt, bn, brand=""):
     u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrsearch": q, "gsrnamespace": "6", "gsrlimit": "50", "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": "960", "iiextmetadatafilter": "LicenseShortName|Artist"})
-    b = req(u)
-    if not b: return []
+    for i in range(5):
+        b = req(u)
+        if not b: return []
+        d = json.loads(b)
+        if "error" not in d: break
+        print("  api error", d["error"].get("code"), flush=True); time.sleep(20 * (i + 1))
+    pages = d.get("query", {}).get("pages", {})
+    print("  search", repr(q), len(pages), "results", flush=True)
     L = []
-    for p in json.loads(b).get("query", {}).get("pages", {}).values():
+    for p in pages.values():
         t = p["title"]; tl = t.lower(); flat = re.sub(r"[-_ ,()]", "", tl)
         ii = (p.get("imageinfo") or [{}])[0]; md = ii.get("extmetadata", {})
         lic = html.unescape(md.get("LicenseShortName", {}).get("value", ""))
@@ -57,7 +63,7 @@ for b, ms in BR:
             L = [x for x in L if re.search(r"front|vorne|3/4|\bfl\b|avant", x[1].lower())] or L
         elif old: continue
         else: L = search(f'"{b}" "{m}"', mt, bn, b) or search(f"{b} {m}", mt, bn, b)
-        time.sleep(1)
+        time.sleep(3)
         for sc, t, tu, page, lic, art in L[:3]:
             data = req(tu)
             if not data: continue
@@ -79,5 +85,5 @@ for b, ms in BR:
                 if os.path.exists(old["f"]): os.remove(old["f"])
                 idx[k + "#tried"] = REDO[k]
         json.dump(idx, open(IDX, "w", encoding="utf8"), ensure_ascii=False, indent=0, sort_keys=True)
-        time.sleep(1)
+        time.sleep(3)
 print("found", found, "total", len(idx))

@@ -279,7 +279,6 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:BMW_3_SERIES_GRAN_TURISMO_(F34)_China.jpg"
 },
-"BMW|3 Series#tried": "BMW 3 Series G20 320d front||(3er|3 series|3-series|g20)",
 "BMW|4 Series": {
 "a": "Dinkun Chen",
 "f": "photos/bmw-4-series.jpg",
@@ -719,7 +718,6 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2019_Chevrolet_Blazer_RS_3.6L,_front_8.18.19.jpg"
 },
-"Chevrolet|Bolt#tried": "2017 Chevrolet Bolt EV LT||(chevrolet|chevy)[ _]bolt(?!.*(brake|rotor|wheel|interior|dash))",
 "Chevrolet|Camaro": {
 "a": "Kevauto",
 "f": "photos/chevrolet-camaro.jpg",
@@ -894,7 +892,6 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2002_Chrysler_300M,_Front_Left,_02-18-2021.jpg"
 },
-"Chrysler|Crossfire#tried": "Chrysler Crossfire coupe front||crossfire",
 "Chrysler|Grand Voyager": {
 "a": "Overlaet",
 "f": "photos/chrysler-grand-voyager.jpg",
@@ -1048,7 +1045,6 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:La_Grande-Motte_-_34280_-_2026.07.13_-_Transp%E2%80%99Or_-_GIHP_Occitanie_-_Citro%C3%ABn_%C3%AB-Jumpy_%C2%A9_Anthony_Levrot.jpg"
 },
-"Citroën|Saxo#tried": "Citroën Saxo front||saxo",
 "Citroën|Xsara": {
 "a": "Rudolf Stricker",
 "f": "photos/citro-n-xsara.jpg",
@@ -1146,7 +1142,6 @@
 "l": "CC BY-SA 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:Dacia_Dokker_(front_quarter).JPG"
 },
-"Dacia|Duster#tried": "Dacia Duster 2024 front||duster",
 "Dacia|Jogger": {
 "a": "DieselFordMondeo",
 "f": "photos/dacia-jogger.jpg",
@@ -1208,7 +1203,6 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:1995_Dodge_Dakota_Sport_Club_Cab_4x2,_front_right,_01-01-2023.jpg"
 },
-"Dodge|Dart#tried": "Dodge Dart 2013 front||dart",
 "Dodge|Durango": {
 "a": "IFCAR",
 "f": "photos/dodge-durango.jpg",
@@ -1234,7 +1228,6 @@
 "q": "Dodge Journey front||journey",
 "u": "https://commons.wikimedia.org/wiki/File:2015_Dodge_Journey_SE,_Front_Right,_10-02-2020.jpg"
 },
-"Dodge|Magnum#tried": "Dodge Magnum front||magnum",
 "Dodge|Neon": {
 "a": "Cutlass",
 "f": "photos/dodge-neon.jpg",
@@ -1284,7 +1277,6 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2026_Fiat_500e_Pop_in_Tuxedo_Black,_front_left,_2026-07-31.jpg"
 },
-"Fiat|600#tried": "Fiat 600 2024 front||fiat[ _]600",
 "Fiat|Bravo": {
 "a": "M 93",
 "f": "photos/fiat-bravo.jpg",
@@ -1812,7 +1804,6 @@
 "l": "CC BY 2.0",
 "u": "https://commons.wikimedia.org/wiki/File:Hyundai_H-1_branco_visto_de_frente_na_Madeira_em_2025_(54273079736).jpg"
 },
-"Hyundai|Inster#tried": "Hyundai Inster front||inster",
 "Hyundai|Ioniq": {
 "a": "Alexander Migl",
 "f": "photos/hyundai-ioniq.jpg",
@@ -2191,14 +2182,12 @@
 "l": "CC BY 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2022_KIA_XCeed_2_T-GDi_-_998cc_1.0_(118PS)_Petrol_-_Silver_-_05-2024,_Front.jpg"
 },
-"Lancia|Beta#tried": "Lancia Beta front||beta",
 "Lancia|Dedra": {
 "a": "Rudolf Stricker",
 "f": "photos/lancia-dedra.jpg",
 "l": "CC BY-SA 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:Lancia_Dedra_Kombi_front_20080520.jpg"
 },
-"Lancia|Delta#tried": "Lancia Delta front||delta",
 "Lancia|Flavia": {
 "a": "Koreller",
 "f": "photos/lancia-flavia.jpg",
@@ -2272,7 +2261,6 @@
 "q": "Lancia Voyager front||voyager",
 "u": "https://commons.wikimedia.org/wiki/File:Lancia_Voyager_front.jpg"
 },
-"Lancia|Y#tried": "Lancia Y 1996 front||lancia[ _]y[ _(]",
 "Lancia|Y10": {
 "a": "Rudolf Stricker",
 "f": "photos/lancia-y10.jpg",
@@ -2340,7 +2328,6 @@
 "l": "CC BY 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Land_Rover_Range_Rover_Velar_Dynamic_SE_(front_three-quarter_view)_at_EV_LIFE_KOBE_2026.jpg"
 },
-"Lexus|CT#tried": "Lexus CT 200h front||ct[ _]?200",
 "Lexus|ES": {
 "a": "Kevauto",
 "f": "photos/lexus-es.jpg",
@@ -2504,7 +2491,6 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2024_MG_Marvel_R_EV,_front_right,_06-27-2024.jpg"
 },
-"MG|S5#tried": "MG S5 EV front||s5",
 "MG|ZS": {
 "a": "Cannonball walk",
 "f": "photos/mg-zs.jpg",
@@ -2649,7 +2635,6 @@
 "l": "CC BY 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2006_Mercedes-Benz_A-Class_A150_Classic_SE_-_1.5_(95PS)_petrol_manual_-_04-05-2026,_front_right.jpg"
 },
-"Mercedes-Benz|AMG GT#tried": "Mercedes-AMG GT front||amg[ _]gt",
 "Mercedes-Benz|B-Class": {
 "a": "Overlaet",
 "f": "photos/mercedes-benz-b-class.jpg",
@@ -2820,7 +2805,6 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_R172_FL_SLC_250_AMG_Line_Obsidian_Black_Metallic_(3).jpg"
 },
-"Mercedes-Benz|SLK#tried": "Mercedes-Benz SLK front||slk",
 "Mercedes-Benz|Sprinter": {
 "a": "Retired electrician",
 "f": "photos/mercedes-benz-sprinter.jpg",
@@ -2851,7 +2835,6 @@
 "l": "CC BY-SA 3.0 de",
 "u": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Vito_Kastenwagen_Lang_122_CDI_Effect_(V_639,_Facelift)_%E2%80%93_Frontansicht,_8._September_2013,_B%C3%B6sensell.jpg"
 },
-"Mercedes-Benz|X-Class#tried": "Mercedes-Benz X-Class pickup front||x[ _-]?(class|klasse)",
 "Mini|Aceman": {
 "a": "Aos.1905",
 "f": "photos/mini-aceman.jpg",
@@ -2876,7 +2859,6 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Mini_Countryman_(F60)_FL_IMG_4974.jpg"
 },
-"Mini|Coupe#tried": "Mini Coupe R58 front||coup",
 "Mini|Hatch": {
 "a": "Wikisympathisant",
 "f": "photos/mini-hatch.jpg",
@@ -2992,7 +2974,6 @@
 "l": "CC BY 2.0",
 "u": "https://commons.wikimedia.org/wiki/File:A_box_too_far_Nissan_Cube_(front)_-_Flickr_-_mick_-_Lumix.jpg"
 },
-"Nissan|GT-R#tried": "Nissan GT-R R35 front||gt-?r",
 "Nissan|Interstar": {
 "a": "Vauxford",
 "f": "photos/nissan-interstar.jpg",
@@ -3066,7 +3047,6 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2012_Nissan_Primastar_SE_LWB_DCi_2.0_Front.jpg"
 },
-"Nissan|Primera#tried": "Nissan Primera front||primera",
 "Nissan|Pulsar": {
 "a": "PlotagonNoah",
 "f": "photos/nissan-pulsar.jpg",
@@ -3085,7 +3065,6 @@
 "l": "CC BY-SA 3.0 de",
 "u": "https://commons.wikimedia.org/wiki/File:Nissan_Qashqai%2B2_dCi_(Facelift)_%E2%80%93_Frontansicht,_16._April_2011,_D%C3%BCsseldorf.jpg"
 },
-"Nissan|Sunny#tried": "Nissan Sunny front||sunny",
 "Nissan|Terrano": {
 "a": "Vauxford",
 "f": "photos/nissan-terrano.jpg",
@@ -3507,7 +3486,6 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Peugeot_e-308_Auto_Zuerich_2023_1X7A1207.jpg"
 },
-"Peugeot|e-5008#tried": "Peugeot E-5008 front||5008",
 "Peugeot|iOn": {
 "a": "M 93",
 "f": "photos/peugeot-ion.jpg",
@@ -3752,7 +3730,6 @@
 "l": "CC BY-SA 3.0",
 "u": "https://commons.wikimedia.org/wiki/File:Renault_Espace_front_20080222.jpg"
 },
-"Renault|Fluence#tried": "Renault Fluence sedan front||fluence",
 "Renault|Grand Scenic": {
 "a": "Vauxford",
 "f": "photos/renault-grand-scenic.jpg",
@@ -3956,7 +3933,6 @@
 "q": "SEAT Altea front||altea",
 "u": "https://commons.wikimedia.org/wiki/File:Seat_Altea_front_20080215.jpg"
 },
-"Seat|Arona#tried": "SEAT Arona front||arona",
 "Seat|Cordoba": {
 "a": "Bull-Doser",
 "f": "photos/seat-cordoba.jpg",
@@ -3975,7 +3951,6 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2018_SEAT_Leon_FR_Technology_TSi_S-A_1.4_Front.jpg"
 },
-"Seat|Mii#tried": "SEAT Mii front||mii",
 "Seat|Tarraco": {
 "a": "Vauxford",
 "f": "photos/seat-tarraco.jpg",
@@ -4129,7 +4104,6 @@
 "l": "CC BY-SA 3.0 de",
 "u": "https://commons.wikimedia.org/wiki/File:Subaru_Legacy_2.0i_Comfort_(V)_%E2%80%93_Frontansicht,_26._Juni_2011,_D%C3%BCsseldorf.jpg"
 },
-"Subaru|Levorg#tried": "Subaru Levorg front||levorg",
 "Subaru|Outback": {
 "a": "Vauxford",
 "f": "photos/subaru-outback.jpg",
@@ -4155,7 +4129,6 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Subaru_XV_2.0i-S_EyeSight_2022.jpg"
 },
-"Suzuki|Across#tried": "Suzuki Across SUV front||across",
 "Suzuki|Alto": {
 "a": "RL GNZLZ",
 "f": "photos/suzuki-alto.jpg",
@@ -4340,7 +4313,6 @@
 "l": "CC BY 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2008_Toyota_Corolla_Verso_SR_VVTi_-_1794cc_1.8_(128PS)_Petrol_-_Silver_-_01-2024,_Front.jpg"
 },
-"Toyota|GR Yaris#tried": "Toyota GR Yaris front||gr[ _]yaris",
 "Toyota|GR86": {
 "a": "Nathan Dimartino",
 "f": "photos/toyota-gr86.jpg",
@@ -4371,7 +4343,6 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2016_Toyota_HiLux_Invincible_D-4D_4WD_2.4_Front.jpg"
 },
-"Toyota|Land Cruiser#tried": "Toyota Land Cruiser 150 Prado front||land[ _]cruiser",
 "Toyota|MR2": {
 "a": "No machine-readable author provided. Milkmandan~commonswiki assumed (based on copyright claims).",
 "f": "photos/toyota-mr2.jpg",
@@ -4475,7 +4446,6 @@
 "l": "CC BY-SA 3.0 de",
 "u": "https://commons.wikimedia.org/wiki/File:Toyota_iQ_%E2%80%93_Frontansicht,_11._Juni_2011,_W%C3%BClfrath.jpg"
 },
-"Volkswagen|Amarok#tried": "Volkswagen Amarok front||amarok",
 "Volkswagen|Arteon": {
 "a": "Vauxford",
 "f": "photos/volkswagen-arteon.jpg",
@@ -4501,7 +4471,6 @@
 "l": "CC BY 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2007_Volkswagen_Caddy_SDI_-_1968cc_2.0_(69PS)_Diesel_-_White_-_03-2024,_Front.jpg"
 },
-"Volkswagen|California#tried": "Volkswagen California T6 camper front||california",
 "Volkswagen|Caravelle": {
 "a": "Hugo LUC",
 "f": "photos/volkswagen-caravelle.jpg",
