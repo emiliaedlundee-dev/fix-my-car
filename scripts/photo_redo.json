@@ -67,7 +67,7 @@
 "Lancia|Voyager": "Lancia Voyager front||voyager",
 "Lancia|Y": "Lancia Y front||lancia[ _]y\\b",
 "Lexus|CT": "Lexus CT 200h F Sport||ct[ _]?200(?!.*(show|salon))",
-"MG|S5": "MG S5 EV||s5",
+"MG|S5": "MG S5 EV front||s5(?!.*(show|salon|auto|motor))",
 "Mercedes-Benz|AMG GT": "Mercedes-AMG GT front||amg[ _]gt",
 "Mercedes-Benz|CLE": "Mercedes-Benz CLE coupe front||cle",
 "Mercedes-Benz|SLK": "Mercedes-Benz SLK front||slk",
