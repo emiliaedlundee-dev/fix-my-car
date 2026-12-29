@@ -13,23 +13,25 @@ OK = re.compile(r"^(CC BY(-SA)? [0-9.]+|CC0|Public domain)", re.I)
 os.makedirs("photos", exist_ok=True)
 IDX = "photos/index.json"
 idx = json.load(open(IDX)) if os.path.exists(IDX) else {}
-def req(url, tries=6):
+START = time.time()
+def req(url, tries=3):
     for i in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
                 return r.read()
         except Exception as e:
-            print("  retry", getattr(e, "code", e), flush=True); time.sleep(10 * (i + 1))
+            print("  retry", getattr(e, "code", e), flush=True); time.sleep(15 * (i + 1))
     return None
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 def search(q, mt, bn, brand=""):
     u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrsearch": q, "gsrnamespace": "6", "gsrlimit": "50", "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": "960", "iiextmetadatafilter": "LicenseShortName|Artist"})
-    for i in range(5):
+    for i in range(3):
         b = req(u)
         if not b: return []
         d = json.loads(b)
         if "error" not in d: break
-        print("  api error", d["error"].get("code"), flush=True); time.sleep(20 * (i + 1))
+        print("  api error", d["error"].get("code"), flush=True); time.sleep(15 * (i + 1))
+    else: return []
     pages = d.get("query", {}).get("pages", {})
     print("  search", repr(q), len(pages), "results", flush=True)
     L = []
@@ -53,6 +55,7 @@ found = 0
 for b, ms in BR:
     bn = re.sub(r"[-_ ]", "", b.lower())
     for m in ms:
+        if time.time() - START > 1500: break
         k = f"{b}|{m}"
         mt = re.sub(r"[-_ ]", "", m.lower())
         old = idx.get(k)
