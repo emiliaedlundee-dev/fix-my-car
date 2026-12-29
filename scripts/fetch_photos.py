@@ -7,7 +7,7 @@ UA = "FixMyCarBot/1.0 (https://github.com/emiliaedlundee-dev/fix-my-car)"
 src = open("data.js", encoding="utf8").read()
 M = re.search(r"const MODELS=\{(.*?)\};", src, re.S).group(1)
 BR = [(b, v.split(",")) for b, v in re.findall(r'"([^"]+)":"([^"]+)"', M)]
-BADW = "buttons button console switches interior innen engine motorraum rear heck back badge dash logo emblem wheel wheels felge detail cockpit inside seat seats trunk boot light lights lamp grille crash wreck damage damaged race racing rally police polizei taxi toy lego diecast miniature concept prototype limo limousine tuning rust interieur steering ambulance fire camper advert brochure drawing sketch map hinten heckansicht rückansicht tail engine bay dashboard key".split()
+BADW = "buttons button console switches interior innen engine motorraum rear heck back badge dash logo emblem wheel wheels felge detail cockpit inside seat seats trunk boot light lights lamp grille crash wreck damage damaged race racing rally police polizei taxi toy lego diecast miniature concept prototype limo limousine tuning rust interieur steering ambulance fire camper advert brochure drawing sketch map hinten heckansicht rückansicht tail engine bay dashboard key crowd people spectators parade festival airplane aircraft plane motorcycle motorbike scooter bike".split()
 BAD = re.compile(r"\b(" + "|".join(BADW) + r")\b|model car|\.svg|\.tif|\.png", re.I)
 OK = re.compile(r"^(CC BY(-SA)? [0-9.]+|CC0|Public domain)", re.I)
 os.makedirs("photos", exist_ok=True)
@@ -22,7 +22,7 @@ def req(url, tries=6):
             print("  retry", getattr(e, "code", e), flush=True); time.sleep(10 * (i + 1))
     return None
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
-def search(q, mt, bn):
+def search(q, mt, bn, b=""):
     u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrsearch": q, "gsrnamespace": "6", "gsrlimit": "50", "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": "960", "iiextmetadatafilter": "LicenseShortName|Artist"})
     b = req(u)
     if not b: return []
@@ -31,7 +31,7 @@ def search(q, mt, bn):
         t = p["title"]; tl = t.lower(); flat = re.sub(r"[-_ ,()]", "", tl)
         ii = (p.get("imageinfo") or [{}])[0]; md = ii.get("extmetadata", {})
         lic = html.unescape(md.get("LicenseShortName", {}).get("value", ""))
-        if not tl.endswith((".jpg", ".jpeg")) or mt not in flat or BAD.search(t[5:]) or not OK.search(lic): continue
+        if not tl.endswith((".jpg", ".jpeg")) or mt not in flat or BAD.search(re.sub(re.escape(b), "", t[5:], flags=re.I) if b else t[5:]) or not OK.search(lic): continue
         w, h = ii.get("width", 0), ii.get("height", 1)
         if w < 1000 or w < h * 1.25 or w > h * 2.2: continue
         sc = -p.get("index", 50) * 0.1
@@ -53,10 +53,10 @@ for b, ms in BR:
         if k in REDO and idx.get(k + "#tried") == REDO[k]: continue
         if k in REDO and (not old or old.get("q") != REDO[k]):
             q, _, rx = REDO[k].partition("||")
-            L = [x for x in search(q, mt, bn) if (not old or x[3] != old.get("u")) and (not rx or re.search(rx, x[1].lower()))]
+            L = [x for x in search(q, mt, bn, b) if (not old or x[3] != old.get("u")) and (not rx or re.search(rx, x[1].lower()))]
             L = [x for x in L if re.search(r"front|vorne|3/4|\bfl\b|avant", x[1].lower())] or L
         elif old: continue
-        else: L = search(f'"{b}" "{m}"', mt, bn) or search(f"{b} {m}", mt, bn)
+        else: L = search(f'"{b}" "{m}"', mt, bn, b) or search(f"{b} {m}", mt, bn, b)
         time.sleep(1)
         for sc, t, tu, page, lic, art in L[:3]:
             data = req(tu)
