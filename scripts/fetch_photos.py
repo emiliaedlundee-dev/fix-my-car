@@ -27,11 +27,11 @@ def search(q, mt, bn, brand=""):
     u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrsearch": q, "gsrnamespace": "6", "gsrlimit": "50", "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": "960", "iiextmetadatafilter": "LicenseShortName|Artist"})
     for i in range(3):
         b = req(u)
-        if not b: return []
+        if not b: return None
         d = json.loads(b)
         if "error" not in d: break
         print("  api error", d["error"].get("code"), flush=True); time.sleep(15 * (i + 1))
-    else: return []
+    else: return None
     pages = d.get("query", {}).get("pages", {})
     print("  search", repr(q), len(pages), "results", flush=True)
     L = []
@@ -62,10 +62,12 @@ for b, ms in BR:
         if k in REDO and idx.get(k + "#tried") == REDO[k]: continue
         if k in REDO and (not old or old.get("q") != REDO[k]):
             q, _, rx = REDO[k].partition("||")
-            L = [x for x in search(q, mt, bn, b) if (not old or x[3] != old.get("u")) and (not rx or re.search(rx, x[1].lower()))]
+            L = search(q, mt, bn, b)
+            if L is None: print("-- ", k, "search busy, try later", flush=True); continue
+            L = [x for x in L if (not old or x[3] != old.get("u")) and (not rx or re.search(rx, x[1].lower()))]
             L = [x for x in L if re.search(r"front|vorne|3/4|\bfl\b|avant", x[1].lower())] or L
         elif old: continue
-        else: L = search(f'"{b}" "{m}"', mt, bn, b) or search(f"{b} {m}", mt, bn, b)
+        else: L = search(f'"{b}" "{m}"', mt, bn, b) or search(f"{b} {m}", mt, bn, b) or []
         time.sleep(3)
         for sc, t, tu, page, lic, art in L[:3]:
             data = req(tu)
