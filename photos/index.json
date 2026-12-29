@@ -1980,6 +1980,13 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:HYUNDAI_iX35_(NU)_China_(18).jpg"
 },
+"Jaguar|E-Pace": {
+"a": "MercurySable99",
+"f": "photos/jaguar-e-pace.jpg",
+"l": "CC BY-SA 4.0",
+"q": "Jaguar E-Pace front||e-pace",
+"u": "https://commons.wikimedia.org/wiki/File:2022_Jaguar_E-Pace_P250_SE_front_left.jpg"
+},
 "Jaguar|F-Pace": {
 "a": "Vauxford",
 "f": "photos/jaguar-f-pace.jpg",
@@ -2403,6 +2410,13 @@
 "f": "photos/land-rover-range-rover-velar.jpg",
 "l": "CC BY 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Land_Rover_Range_Rover_Velar_Dynamic_SE_(front_three-quarter_view)_at_EV_LIFE_KOBE_2026.jpg"
+},
+"Lexus|CT": {
+"a": "Loadbeta",
+"f": "photos/lexus-ct.jpg",
+"l": "CC0",
+"q": "Lexus CT 200h front||ct[ _]?200",
+"u": "https://commons.wikimedia.org/wiki/File:Lexus_CT_200h_front_-_Tokyo_Motor_Show_2013.jpg"
 },
 "Lexus|ES": {
 "a": "Kevauto",
@@ -2992,6 +3006,13 @@
 "f": "photos/mitsubishi-colt.jpg",
 "l": "CC BY 2.0",
 "u": "https://commons.wikimedia.org/wiki/File:1990_Mitsubishi_Colt_1.5_GLXi_front.jpg"
+},
+"Mitsubishi|Eclipse Cross": {
+"a": "MercurySable99",
+"f": "photos/mitsubishi-eclipse-cross.jpg",
+"l": "CC BY-SA 4.0",
+"q": "Mitsubishi Eclipse Cross front||eclipse[ _]cross",
+"u": "https://commons.wikimedia.org/wiki/File:2023_Mitsubishi_Eclipse_Cross_SEL_Touring,_front_left,_03-15-2024.jpg"
 },
 "Mitsubishi|Galant": {
 "a": "Aos.1905",
@@ -3609,6 +3630,13 @@
 "f": "photos/peugeot-ion.jpg",
 "l": "CC BY-SA 3.0 de",
 "u": "https://commons.wikimedia.org/wiki/File:Peugeot_iOn_%E2%80%93_Frontansicht,_17._Juli_2011,_D%C3%BCsseldorf.jpg"
+},
+"Polestar|1": {
+"a": "Dylan Johnson",
+"f": "photos/polestar-1.jpg",
+"l": "CC BY-SA 4.0",
+"q": "Polestar 1 front||polestar[ _]1",
+"u": "https://commons.wikimedia.org/wiki/File:2020_Polestar_1_Front.jpg"
 },
 "Polestar|2": {
 "a": "Alexander Migl",
@@ -4237,6 +4265,13 @@
 "q": "Subaru Crosstrek front||crosstrek",
 "u": "https://commons.wikimedia.org/wiki/File:2019_Subaru_Crosstrek_2.0_USDM_front_view.jpg"
 },
+"Subaru|Forester": {
+"a": "Charles",
+"f": "photos/subaru-forester.jpg",
+"l": "CC BY 2.0",
+"q": "Subaru Forester front||forester",
+"u": "https://commons.wikimedia.org/wiki/File:2025_Subaru_Forester_Limited_(United_States)_front_view.jpg"
+},
 "Subaru|Impreza": {
 "a": "MercurySable99",
 "f": "photos/subaru-impreza.jpg",
@@ -4255,11 +4290,25 @@
 "l": "CC BY-SA 3.0 de",
 "u": "https://commons.wikimedia.org/wiki/File:Subaru_Legacy_2.0i_Comfort_(V)_%E2%80%93_Frontansicht,_26._Juni_2011,_D%C3%BCsseldorf.jpg"
 },
+"Subaru|Levorg": {
+"a": "Vauxford",
+"f": "photos/subaru-levorg.jpg",
+"l": "CC BY-SA 4.0",
+"q": "Subaru Levorg front||levorg",
+"u": "https://commons.wikimedia.org/wiki/File:2021_Subaru_Levorg_GT_Symmetrical_AWD_2.0_Front_(1).jpg"
+},
 "Subaru|Outback": {
 "a": "Vauxford",
 "f": "photos/subaru-outback.jpg",
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:2018_Subaru_Outback_SE_Premium_Symmetrical_CVT_2.5_Front.jpg"
+},
+"Subaru|Solterra": {
+"a": "MercurySable99",
+"f": "photos/subaru-solterra.jpg",
+"l": "CC BY-SA 4.0",
+"q": "Subaru Solterra front||solterra",
+"u": "https://commons.wikimedia.org/wiki/File:2026_Subaru_Solterra_Premium,_front_left,_03-15-2026.jpg"
 },
 "Subaru|Tribeca": {
 "a": "2000chevymontecarlo",
