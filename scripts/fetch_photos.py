@@ -22,7 +22,7 @@ def req(url, tries=6):
             print("  retry", getattr(e, "code", e), flush=True); time.sleep(10 * (i + 1))
     return None
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
-def search(q, mt, bn, b=""):
+def search(q, mt, bn, brand=""):
     u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrsearch": q, "gsrnamespace": "6", "gsrlimit": "50", "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": "960", "iiextmetadatafilter": "LicenseShortName|Artist"})
     b = req(u)
     if not b: return []
@@ -31,7 +31,7 @@ def search(q, mt, bn, b=""):
         t = p["title"]; tl = t.lower(); flat = re.sub(r"[-_ ,()]", "", tl)
         ii = (p.get("imageinfo") or [{}])[0]; md = ii.get("extmetadata", {})
         lic = html.unescape(md.get("LicenseShortName", {}).get("value", ""))
-        if not tl.endswith((".jpg", ".jpeg")) or mt not in flat or BAD.search(re.sub(re.escape(b), "", t[5:], flags=re.I) if b else t[5:]) or not OK.search(lic): continue
+        if not tl.endswith((".jpg", ".jpeg")) or mt not in flat or BAD.search(re.sub(re.escape(brand), "", t[5:], flags=re.I) if brand else t[5:]) or not OK.search(lic): continue
         w, h = ii.get("width", 0), ii.get("height", 1)
         if w < 1000 or w < h * 1.25 or w > h * 2.2: continue
         sc = -p.get("index", 50) * 0.1
