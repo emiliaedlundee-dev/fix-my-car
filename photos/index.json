@@ -2441,11 +2441,11 @@
 "u": "https://commons.wikimedia.org/wiki/File:Land_Rover_Range_Rover_Velar_Dynamic_SE_(front_three-quarter_view)_at_EV_LIFE_KOBE_2026.jpg"
 },
 "Lexus|CT": {
-"a": "Loadbeta",
+"a": "Vauxford",
 "f": "photos/lexus-ct.jpg",
-"l": "CC0",
-"q": "Lexus CT 200h front||ct[ _]?200",
-"u": "https://commons.wikimedia.org/wiki/File:Lexus_CT_200h_front_-_Tokyo_Motor_Show_2013.jpg"
+"l": "CC BY-SA 4.0",
+"q": "Lexus CT 200h F Sport||ct[ _]?200(?!.*(show|salon))",
+"u": "https://commons.wikimedia.org/wiki/File:2018_Lexus_CT_200h_Premier_CVT_1.8_Front.jpg"
 },
 "Lexus|ES": {
 "a": "Kevauto",
