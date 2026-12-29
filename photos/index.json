@@ -48,6 +48,13 @@
 "l": "CC BY-SA 3.0 de",
 "u": "https://commons.wikimedia.org/wiki/File:Alfa_Romeo_Giulietta_1.8_TBi_16V_Quadrifoglio_Verde_(940)_%E2%80%93_Frontansicht,_30._Juli_2012,_D%C3%BCsseldorf.jpg"
 },
+"Alfa Romeo|Junior": {
+"a": "Alexander-93",
+"f": "photos/alfa-romeo-junior.jpg",
+"l": "CC BY-SA 4.0",
+"q": "Alfa Romeo Junior 2024||junior(?!.*(gt|1300|1600|zagato))",
+"u": "https://commons.wikimedia.org/wiki/File:Alfa_Romeo_Junior_Auto_Zuerich_2024_DSC_6376.jpg"
+},
 "Alfa Romeo|Junior#tried": "Alfa Romeo Junior Elettrica||junior.*(elettrica|ibrida|veloce|2024|2025)",
 "Alfa Romeo|MiTo": {
 "a": "M 93",
@@ -4299,11 +4306,11 @@
 "u": "https://commons.wikimedia.org/wiki/File:2019_Subaru_Crosstrek_2.0_USDM_front_view.jpg"
 },
 "Subaru|Forester": {
-"a": "Charles",
+"a": "MTSRider18",
 "f": "photos/subaru-forester.jpg",
-"l": "CC BY 2.0",
-"q": "Subaru Forester front||forester",
-"u": "https://commons.wikimedia.org/wiki/File:2025_Subaru_Forester_Limited_(United_States)_front_view.jpg"
+"l": "CC BY-SA 3.0",
+"q": "Subaru Forester SK front||forester(?!.*(show|salon|auto))",
+"u": "https://commons.wikimedia.org/wiki/File:Subaru_Forester_2018_(SK)_CUV_Front_Quarter.jpg"
 },
 "Subaru|Impreza": {
 "a": "MercurySable99",
@@ -4361,6 +4368,13 @@
 "f": "photos/subaru-xv.jpg",
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Subaru_XV_2.0i-S_EyeSight_2022.jpg"
+},
+"Suzuki|Across": {
+"a": "Vauxford",
+"f": "photos/suzuki-across.jpg",
+"l": "CC BY-SA 4.0",
+"q": "Suzuki Across||across",
+"u": "https://commons.wikimedia.org/wiki/File:2020_Suzuki_Across_E-Four_2.5.jpg"
 },
 "Suzuki|Alto": {
 "a": "RL GNZLZ",
