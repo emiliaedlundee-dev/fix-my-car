@@ -34,7 +34,7 @@ console.log(lang,'symptom paths',ok,'/',paths.length);await q.close()}// every t
 for(const lang of ["sv","en"]){const q=await b.newPage();q.on('pageerror',e=>errs.push("tg "+lang+": "+e.message));
 await q.addInitScript(l=>{try{localStorage.setItem('fixcar.lang',l)}catch(e){}},lang);await q.goto(BASE+'/#checks');await q.waitForTimeout(500);
 const ids=await q.$$eval('[data-mx="tg"][data-a="open"]',x=>x.map(e=>e.dataset.id));let n=0;
-for(const id of ids){await q.evaluate(()=>{location.hash="#checks"});await q.waitForTimeout(60);await q.click(`[data-a="open"][data-id="${id}"]`);const t=await q.textContent('.wrap');if(t.includes(lang==="sv"?"egen risk":"own risk")&&(await q.$$('.steps li')).length>=3)n++;else errs.push("tg page "+id)}
+for(const id of ids){await q.evaluate(()=>{location.hash="#checks"});await q.waitForTimeout(60);await q.click(`[data-a="open"][data-id="${id}"]`);await q.waitForTimeout(80);const t=await q.textContent('.wrap');if(t.includes(lang==="sv"?"egen risk":"own risk")&&(await q.$$('.steps li')).length>=3)n++;else errs.push("tg page "+id)}
 console.log(lang,'troubleshooting guides',n,'/',ids.length);await q.close()}
 // My car: save a car, add history and a reminder, survive a reload
 {const q=await b.newPage({viewport:{width:390,height:844}});q.on('pageerror',e=>errs.push("garage: "+e.message));
