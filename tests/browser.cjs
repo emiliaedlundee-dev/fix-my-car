@@ -30,7 +30,13 @@ const paths=await q.evaluate(()=>{const out=[];const w=(n,p)=>{if(n.q){w(n.y,p+"
 let ok=0;for(const pth of paths){const [i,ans]=pth.split(":");await q.evaluate(()=>{location.hash="#symptoms"});await q.waitForTimeout(80);
 await q.click(`[data-a="pick"][data-i="${i}"]`);for(const a of ans){await q.click(`[data-mx="sym"][data-a="${a}"]`)}
 const t=await q.textContent('.wrap');if(t.includes(lang==="sv"?"ingen diagnos":"not a diagnosis"))ok++;else errs.push("no result "+lang+" "+pth)}
-console.log(lang,'symptom paths',ok,'/',paths.length);await q.close()}// My car: save a car, add history and a reminder, survive a reload
+console.log(lang,'symptom paths',ok,'/',paths.length);await q.close()}// every troubleshooting guide opens in sv and en
+for(const lang of ["sv","en"]){const q=await b.newPage();q.on('pageerror',e=>errs.push("tg "+lang+": "+e.message));
+await q.addInitScript(l=>{try{localStorage.setItem('fixcar.lang',l)}catch(e){}},lang);await q.goto(BASE+'/#checks');await q.waitForTimeout(500);
+const ids=await q.$$eval('[data-mx="tg"][data-a="open"]',x=>x.map(e=>e.dataset.id));let n=0;
+for(const id of ids){await q.evaluate(()=>{location.hash="#checks"});await q.waitForTimeout(60);await q.click(`[data-a="open"][data-id="${id}"]`);const t=await q.textContent('.wrap');if(t.includes(lang==="sv"?"egen risk":"own risk")&&(await q.$$('.steps li')).length>=3)n++;else errs.push("tg page "+id)}
+console.log(lang,'troubleshooting guides',n,'/',ids.length);await q.close()}
+// My car: save a car, add history and a reminder, survive a reload
 {const q=await b.newPage({viewport:{width:390,height:844}});q.on('pageerror',e=>errs.push("garage: "+e.message));
 await q.addInitScript(()=>{try{if(!localStorage.getItem('fixcar.lang')){localStorage.setItem('fixcar.lang','sv');localStorage.setItem('fixcar',JSON.stringify({brand:"Volvo",mod:"V70",year:"2008"}))}}catch(e){}});
 await q.goto(BASE+'/');await q.waitForTimeout(600);

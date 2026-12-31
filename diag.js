@@ -12,6 +12,7 @@ const ICON = {
  chev: '<path d="M9 5l7 7-7 7"/>',
  sym: '<path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17h.01"/>',
  obd: '<path d="M7 7l10 10-5 5V2l5 5L7 17"/>',
+ check: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
 };
 
@@ -120,6 +121,7 @@ function vHub() {
   <button class="area" data-mx="diag" data-a="codes">${svgI(ICON.code)}<b>${L("Fault codes", "Felkoder")}</b><small>${L("Type or search a code", "Skriv eller sök en kod")}</small></button>
   <button class="area" data-mx="obd" data-a="open">${svgI(ICON.obd)}<b>${L("Read the car", "Läs av bilen")}</b><small>${L("With a Bluetooth OBD2 reader", "Med en OBD2-läsare via Bluetooth")}</small></button>
   <button class="area" data-mx="sym" data-a="list">${svgI(ICON.sym)}<b>${L("Symptoms", "Symptom")}</b><small>${L("Describe what the car does", "Beskriv vad bilen gör")}</small></button>
+  <button class="area" data-mx="tg" data-a="list">${svgI(ICON.check)}<b>${L("Troubleshooting", "Felsökning")}</b><small>${L("Check before you replace", "Kontrollera innan du byter")}</small></button>
  </div>
  <div class="risk">${L("<strong>A fault code is a clue, not a verdict.</strong> It points to a system or problem area and does not prove which part is broken. If you are unsure, take the car to a workshop.", "<strong>En felkod är en ledtråd, inte ett facit.</strong> Den pekar på ett system eller problemområde och bevisar inte vilken del som är trasig. Om du är osäker, lämna bilen till en verkstad.")}</div></div>`;
 }
@@ -176,6 +178,7 @@ function vCode() {
  <h2 class="h2">${L("Troubleshoot step by step", "Felsök steg för steg")}</h2><ol class="steps">${steps.map(x => `<li><span class="sm">${E(x)}</span></li>`).join("")}</ol>
  <div class="facts"><div><small>${L("Repair difficulty", "Svårighet att laga")}</small><b>${d ? F().lvl(d[0]) + " " + E(F().T("LV")[d[0]]) : "–"}</b></div><div><small>${L("Do it yourself?", "Göra själv?")}</small><b>${e.diy && e.df !== "shop_only" ? L("Often possible", "Ofta möjligt") : L("Workshop recommended", "Verkstad rekommenderas")}</b></div></div>
  ${g.length ? `<h2 class="h2">${L("Repair guides in the app", "Reparationsguider i appen")}</h2><div class="jobs">${g.map(i => `<button class="job" data-mx="diag" data-a="job" data-i="${i}"><span class="jt"><b>${E(P[i].n)}</b><span class="meta">${F().lvl(P[i].l)} ${E(F().T("LV")[P[i].l])}</span></span>${svgI(ICON.chev)}</button>`).join("")}</div><p class="muted small">${L("Only fix what your checks point to.", "Laga bara det som dina kontroller pekar på.")}</p>` : ""}
+ ${window.FMC_TG ? window.FMC_TG.block(g) : ""}
  <div class="card"><h3>${L("Repair cost", "Reparationskostnad")}</h3><p>${L("We do not show prices, because they vary a lot between cars and workshops and we have no reliable source. Ask a workshop for a quote.", "Vi visar inga priser, eftersom de skiljer sig mycket mellan bilar och verkstäder och vi saknar en pålitlig källa. Be en verkstad om en offert.")}</p></div>
  ${window.FMC_HIST && window.FMC_HIST.hasCar() ? `<button class="btn ghost" data-mx="diag" data-a="save">${savedNow === c ? L("Saved in My car ✓", "Sparad i Min bil ✓") : L("Save the code in my car's history", "Spara koden i bilens historik")}</button>` : ""}
  ${e.rel.length ? `<h2 class="h2 sm">${L("Related codes", "Relaterade koder")}</h2><p class="drel">${e.rel.map(r => `<button class="chip" data-mx="diag" data-a="code" data-c="${E(r)}">${E(r)}</button>`).join("")}</p>` : ""}

@@ -145,3 +145,19 @@ test("My car: saved data is protected", () => {
   assert.throws(() => G.importText("hello", d2));
   assert.throws(() => G.importText("{}", d2));
 });
+
+test("troubleshooting guides are complete in both languages and link to real guides", () => {
+  const ctx = { window: {} };
+  vm.runInNewContext(fs.readFileSync("checks.js", "utf8"), ctx);
+  const raw = fs.readFileSync("data.js", "utf8");
+  const { TG } = ctx.window.FMC_TG;
+  const two = (x, w) => assert.ok(Array.isArray(x) && x.length === 2 && x[0].trim() && x[1].trim(), w);
+  const ids = new Set();
+  for (const g of TG) {
+    assert.ok(!ids.has(g.id)); ids.add(g.id);
+    two(g.n, g.id); two(g.warn, g.id); [...g.need, ...g.steps, ...g.read].forEach(x => two(x, g.id));
+    assert.ok(g.steps.length >= 3 && g.read.length >= 2, g.id);
+    for (const j of g.jobs) assert.ok(raw.includes(`,"${j}",`), "unknown guide " + j);
+  }
+  for (const id of ["battery", "alternator", "starter", "brakes", "exhaust", "lambda", "egr", "coils", "plugs", "cooling", "oil", "sensors"]) assert.ok(ids.has(id), id);
+});
