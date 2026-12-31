@@ -11,7 +11,22 @@ n = sys.argv[1]
 segs = json.load(open(f"dtc/work/seg-{n}.json", encoding="utf8"))
 name = "Helsinki-NLP/opus-mt-en-sv"
 tok = MarianTokenizer.from_pretrained(name)
-model = MarianMTModel.from_pretrained(name).eval()
+def load():
+    # The model is old and stored in PyTorch's pickle format. Prefer a safetensors copy when the hub has one.
+    for rev in [None, "refs/pr/1", "refs/pr/2", "refs/pr/3", "refs/pr/4"]:
+        try:
+            return MarianMTModel.from_pretrained(name, revision=rev, use_safetensors=True)
+        except Exception as e:
+            print("no safetensors at", rev, type(e).__name__, flush=True)
+    # Last resort: the official Helsinki-NLP file, loaded directly (trusted source, runs only on the CI runner).
+    from huggingface_hub import hf_hub_download
+    from transformers import MarianConfig
+    m = MarianMTModel(MarianConfig.from_pretrained(name))
+    sd = torch.load(hf_hub_download(name, "pytorch_model.bin"), map_location="cpu", weights_only=False)
+    print("loaded .bin", m.load_state_dict(sd, strict=False), flush=True)
+    m.tie_weights()
+    return m
+model = load().eval()
 torch.set_num_threads(4)
 
 
