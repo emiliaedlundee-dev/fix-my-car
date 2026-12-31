@@ -177,7 +177,7 @@ function vHome(){
  <div class="brands">${BRANDS.map(b=>`<button class="brand${brandPic(b)?" hasimg":""}" data-brand="${esc(b)}" style="--bc:${PAINT[b]}">${brandPic(b)?`<span class="bimg"><img src="${esc(brandPic(b).f)}" alt="" loading="lazy" decoding="async"></span>`:`<span class="bdot"></span>`}<b>${esc(b)}</b><small>${MODELS[b].split(",").length} ${T("models")}</small></button>`).join("")}</div>
  <div class="risk">${T("risk")}</div>
  <h2 class="h2">${T("beforeH")}</h2><ul class="before">${T("beforeL").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
- <p class="disc">${T("disc")}</p>${footLinks()}<p class="ver">Version 21 (test)</p></div>`;
+ <p class="disc">${T("disc")}</p>${footLinks()}<p class="ver">Version 21</p></div>`;
 }
 function vModels(){
  const list=MODELS[st.brand].split(",").sort((a,b)=>a.localeCompare(b,"sv",{numeric:true}));

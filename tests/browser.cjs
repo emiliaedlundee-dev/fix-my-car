@@ -59,6 +59,14 @@ await q.click('[data-a="report"]');await q.waitForTimeout(900);
 const r=await q.textContent('.report');console.log('shop report:',/#1/.test(r),/P0420/.test(r),/Anna/.test(r));
 if(!(/P0420/.test(r)&&/Anna Andersson/.test(r)&&/Bytt lambdasond/.test(r)&&/Catalyst|Katalysator/.test(r)))errs.push("shop report incomplete");
 await q.screenshot({path:'tests/shop.png',fullPage:true});await q.close()}
+// every new screen in all six languages, on a phone and a wide screen
+for(const lang of ["sv","en","es","de","fr","ar"]){for(const w of [390,1280]){const q=await b.newPage({viewport:{width:w,height:900}});q.on('pageerror',e=>errs.push("all "+lang+": "+e.message));
+await q.addInitScript(l=>{try{localStorage.setItem('fixcar.lang',l);sessionStorage.setItem('fixcar.dtc','P0300')}catch(e){}},lang);
+for(const r of ["home","diag","codes","code","symptoms","checks","mot","obd","garage","shop"]){await q.goto(BASE+'/#'+r);await q.waitForTimeout(r==="code"?900:250);
+ const t=(await q.textContent('#app,main,body')).trim();if(t.length<40)errs.push("empty "+lang+" "+r);
+ const over=await q.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2);if(over)errs.push("too wide "+lang+" "+r+" "+w)}
+await q.close()}}
+console.log('all screens checked in 6 languages');
 // My car: save a car, add history and a reminder, survive a reload
 {const q=await b.newPage({viewport:{width:390,height:844}});q.on('pageerror',e=>errs.push("garage: "+e.message));
 await q.addInitScript(()=>{try{if(!localStorage.getItem('fixcar.lang')){localStorage.setItem('fixcar.lang','sv');localStorage.setItem('fixcar',JSON.stringify({brand:"Volvo",mod:"V70",year:"2008"}))}}catch(e){}});
