@@ -36,6 +36,16 @@ await q.addInitScript(l=>{try{localStorage.setItem('fixcar.lang',l)}catch(e){}},
 const ids=await q.$$eval('[data-mx="tg"][data-a="open"]',x=>x.map(e=>e.dataset.id));let n=0;
 for(const id of ids){await q.evaluate(()=>{location.hash="#checks"});await q.waitForTimeout(60);await q.click(`[data-a="open"][data-id="${id}"]`);await q.waitForTimeout(80);const t=await q.textContent('.wrap');if(t.includes(lang==="sv"?"egen risk":"own risk")&&(await q.$$('.steps li')).length>=3)n++;else errs.push("tg page "+id)}
 console.log(lang,'troubleshooting guides',n,'/',ids.length);await q.close()}
+// MOT check list: tick an item, set the due date, survive a reload
+{const q=await b.newPage({viewport:{width:390,height:844}});q.on('pageerror',e=>errs.push("mot: "+e.message));
+await q.addInitScript(()=>{try{localStorage.setItem('fixcar.lang','sv')}catch(e){}});
+await q.goto(BASE+'/#mot');await q.waitForTimeout(500);
+await q.check('[data-a="tick"][data-id="horn"]');await q.waitForTimeout(100);
+await q.fill('#mym','2026-03');await q.dispatchEvent('#mym','change');await q.waitForTimeout(150);
+await q.goto('about:blank');await q.goto(BASE+'/#mot');await q.waitForTimeout(500);
+const t=await q.textContent('.wrap');console.log('mot:',/maj 2027/.test(t),await q.isChecked('[data-id="horn"]'));
+if(!/maj 2027/.test(t)||!(await q.isChecked('[data-id="horn"]')))errs.push("mot state lost");
+await q.screenshot({path:'tests/mot.png',fullPage:true});await q.close()}
 // My car: save a car, add history and a reminder, survive a reload
 {const q=await b.newPage({viewport:{width:390,height:844}});q.on('pageerror',e=>errs.push("garage: "+e.message));
 await q.addInitScript(()=>{try{if(!localStorage.getItem('fixcar.lang')){localStorage.setItem('fixcar.lang','sv');localStorage.setItem('fixcar',JSON.stringify({brand:"Volvo",mod:"V70",year:"2008"}))}}catch(e){}});

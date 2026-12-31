@@ -161,3 +161,15 @@ test("troubleshooting guides are complete in both languages and link to real gui
   }
   for (const id of ["battery", "alternator", "starter", "brakes", "exhaust", "lambda", "egr", "coils", "plugs", "cooling", "oil", "sensors"]) assert.ok(ids.has(id), id);
 });
+
+test("MOT: due dates follow Transportstyrelsen's 36/24/14 month rule and the list links to real guides", () => {
+  const ctx = { window: {}, localStorage: { getItem: () => null, setItem() {} } };
+  vm.runInNewContext(fs.readFileSync("mot.js", "utf8"), ctx);
+  const M = ctx.window.FMC_MOT, raw = fs.readFileSync("data.js", "utf8");
+  assert.equal(M.dueMonth("first", "2024-05"), "2027-05");
+  assert.equal(M.dueMonth("last", "2026-11", 1), "2028-11");
+  assert.equal(M.dueMonth("last", "2026-11", 2), "2028-01");
+  assert.equal(M.dueMonth("last", "2026-12", 2), "2028-02");
+  assert.equal(M.dueMonth("last", "", 2), "");
+  for (const [id, t, g] of M.ITEMS) { assert.ok(t[0] && t[1], id); for (const j of g) assert.ok(raw.includes(`,"${j}",`), "unknown guide " + j); }
+});

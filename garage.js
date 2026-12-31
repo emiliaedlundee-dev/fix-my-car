@@ -154,6 +154,7 @@ function vCar() {
  <div class="facts"><div><small>${L("Mileage", "Mätarställning")}</small><b>${c.km != null ? c.km.toLocaleString("sv") + " km" : "–"}</b></div><div><small>${L("Reg. number", "Reg.nummer")}</small><b>${E(c.reg || "–")}</b></div></div>
  ${view.edit ? edit : `<div class="yn"><button class="btn ghost" data-mx="gar" data-a="edit">${L("Edit details", "Ändra uppgifter")}</button>${c.brand ? `<button class="btn ghost" data-mx="gar" data-a="guides">${L("Guides for this car", "Guider för bilen")}</button>` : ""}</div>`}
  ${G.cur !== c.id ? `<button class="link" data-mx="gar" data-a="use" data-id="${c.id}">${L("Make this my current car", "Gör detta till min aktuella bil")}</button>` : `<p class="muted small">${L("Current car. Fault codes read with a reader are saved here.", "Aktuell bil. Felkoder som läses med en läsare sparas här.")}</p>`}
+ <button class="btn ghost" data-mx="mot" data-a="open">${L("Get ready for the MOT (besiktning)", "Inför besiktningen")}</button>
  <h2 class="h2">${L("Reminders", "Påminnelser")}</h2>
  ${rem.length ? `<div class="jobs">${rem.map(r => `<div class="job grem${due(r, c) ? " due" : ""}"><span class="jt"><b>${E(r.title)}</b><span class="meta">${E([r.date, r.km != null ? r.km.toLocaleString("sv") + " km" : ""].filter(Boolean).join(" · "))}${due(r, c) ? " · " + L("due soon", "snart dags") : ""}</span></span><button class="chip" data-mx="gar" data-a="done" data-id="${r.id}">${L("Done", "Klar")}</button></div>`).join("")}</div>` : `<p class="muted small">${L("No reminders.", "Inga påminnelser.")}</p>`}
  ${view.add === "rem" ? add : `<button class="btn ghost" data-mx="gar" data-a="addrem">${L("Add reminder", "Lägg till påminnelse")}</button>`}
@@ -230,4 +231,5 @@ const val = id => { const el = document.getElementById(id); return el ? el.value
  },
 });
 window.FMC_GARAGE = LOGIC;
+window.FMC_GARAGE_CUR = () => G.cur;
 })();

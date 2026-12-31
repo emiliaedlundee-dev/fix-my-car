@@ -13,6 +13,7 @@ const ICON = {
  sym: '<path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17h.01"/>',
  obd: '<path d="M7 7l10 10-5 5V2l5 5L7 17"/>',
  check: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
+ mot: '<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/>',
  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
 };
 
@@ -121,6 +122,7 @@ function vHub() {
   <button class="area" data-mx="diag" data-a="codes">${svgI(ICON.code)}<b>${L("Fault codes", "Felkoder")}</b><small>${L("Type or search a code", "Skriv eller sök en kod")}</small></button>
   <button class="area" data-mx="obd" data-a="open">${svgI(ICON.obd)}<b>${L("Read the car", "Läs av bilen")}</b><small>${L("With a Bluetooth OBD2 reader", "Med en OBD2-läsare via Bluetooth")}</small></button>
   <button class="area" data-mx="sym" data-a="list">${svgI(ICON.sym)}<b>${L("Symptoms", "Symptom")}</b><small>${L("Describe what the car does", "Beskriv vad bilen gör")}</small></button>
+  <button class="area" data-mx="mot" data-a="open">${svgI(ICON.mot)}<b>${L("MOT", "Besiktning")}</b><small>${L("Check list and due date", "Checklista och när den ska göras")}</small></button>
   <button class="area" data-mx="tg" data-a="list">${svgI(ICON.check)}<b>${L("Troubleshooting", "Felsökning")}</b><small>${L("Check before you replace", "Kontrollera innan du byter")}</small></button>
  </div>
  <div class="risk">${L("<strong>A fault code is a clue, not a verdict.</strong> It points to a system or problem area and does not prove which part is broken. If you are unsure, take the car to a workshop.", "<strong>En felkod är en ledtråd, inte ett facit.</strong> Den pekar på ett system eller problemområde och bevisar inte vilken del som är trasig. Om du är osäker, lämna bilen till en verkstad.")}</div></div>`;
