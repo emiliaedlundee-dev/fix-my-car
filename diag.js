@@ -135,7 +135,7 @@ function vCodes() {
  }
  return `<div class="wrap"><h1 class="h1">${L("Fault codes", "Felkoder")}</h1><p class="lead">${L("Type the code your reader shows, or search with words.", "Skriv koden som din läsare visar, eller sök med ord.")}</p>${searchBox(phCode())}<div id="dres">${body}</div></div>`;
 }
-const row = x => `<button class="job" data-mx="diag" data-a="code" data-c="${x[0]}"><span class="dsev s${x[3]}" aria-hidden="true"></span><span class="jt"><b>${x[0]}</b><span class="meta">${E(isSv() && x[2] ? x[2] : x[1])}</span></span>${svgI(ICON.chev)}</button>`;
+const row = x => `<button class="job" data-mx="diag" data-a="code" data-c="${x[0]}"><span class="dsev s${x[3]}" aria-hidden="true"></span><span class="jt"><b>${x[0]}</b><span class="meta">${E(x[1])}${isSv() && x[2] ? `<br><i>${E(x[2])}</i>` : ""}</span></span>${svgI(ICON.chev)}</button>`;
 function unknown(c) {
  const k = classify(c), s = SYS[c[0]];
  return `<div class="card"><h3>${c}</h3><p>${E(L(s[0], s[1]))}.</p><p>${k === "maker" ? L("This is a <strong>manufacturer specific</strong> code. What it means depends on the make, and sometimes the model and year. It is not in the list of generic codes yet. Search for the code together with your car's make, or ask a workshop.", "Det här är en <strong>tillverkarspecifik</strong> kod. Vad den betyder beror på märket, ibland också på modell och årsmodell. Den finns inte i listan över generiska koder än. Sök på koden tillsammans med bilens märke, eller fråga en verkstad.") : L("This code is not in the list. Check that you typed it correctly.", "Koden finns inte i listan. Kontrollera att du skrev rätt.")}</p></div>`;
@@ -162,7 +162,7 @@ function vCode() {
  ].filter(Boolean);
  const g = guidesFor(e), P = F().PARTS;
  return `<div class="wrap dcode"><p class="lead">${E(L(sys[0], sys[1]))} · ${L(classify(c) === "generic" ? "Generic code" : "Manufacturer code", classify(c) === "generic" ? "Generisk kod" : "Tillverkarkod")}</p>
- <h1 class="h1">${E(c)}</h1><p class="dtitle">${E(tx(e.t))}</p>
+ <h1 class="h1">${E(c)}</h1><p class="dtitle">${E(e.t.en)}</p>${isSv() && e.t.sv ? `<p class="dtsv">Ungefär på svenska: ${E(e.t.sv)}</p>` : ""}
  <div class="dsevb ${s.cls}"><strong>${E(L(s.h[0], s.h[1]))}</strong><p>${E(L(w[0], w[1]))}</p><p class="small">${L("General advice based on the kind of code. If a warning light is red or flashing, the car behaves strangely or you are unsure, stop and contact a workshop.", "Allmänt råd utifrån vilken sorts kod det är. Om en varningslampa lyser rött eller blinkar, bilen beter sig konstigt eller du är osäker, stanna och kontakta en verkstad.")}</p></div>
  <div class="note">${L("<strong>A fault code points to a system or problem area.</strong> It does not prove which part is broken.", "<strong>En felkod pekar på ett system eller problemområde.</strong> Den bevisar inte vilken del som är trasig.")}</div>
  <div class="card"><h3>${L("What it means", "Vad det betyder")}</h3><p>${E(tx(e.d))}</p>${mtNote(e)}</div>
