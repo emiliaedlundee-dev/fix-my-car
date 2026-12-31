@@ -15,12 +15,12 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif}
 header{background:#1f5fd1;color:#fff;padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.langs{display:flex;gap:4px;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}
+.langs{display:flex;flex-wrap:wrap;gap:4px;background:rgba(255,255,255,.15);border-radius:22px;padding:3px}
 .langs button{min-height:40px;padding:6px 11px;border:0;border-radius:999px;background:transparent;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
 .langs button[aria-pressed=true]{background:#fff;color:#133f91}
 [data-l]{display:none}
-html[lang=en] [data-l=en],html[lang=sv] [data-l=sv],html[lang=ar] [data-l=ar]{display:block}
-footer [data-l]{display:none}html[lang=en] footer [data-l=en],html[lang=sv] footer [data-l=sv],html[lang=ar] footer [data-l=ar]{display:inline}
+html[lang=en] [data-l=en],html[lang=sv] [data-l=sv],html[lang=ar] [data-l=ar],html[lang=es] [data-l=es],html[lang=de] [data-l=de],html[lang=fr] [data-l=fr]{display:block}
+footer [data-l]{display:none}html[lang=en] footer [data-l=en],html[lang=sv] footer [data-l=sv],html[lang=ar] footer [data-l=ar],html[lang=es] footer [data-l=es],html[lang=de] footer [data-l=de],html[lang=fr] footer [data-l=fr]{display:inline}
 header a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:12px;font:700 26px/1 "Barlow Condensed",Barlow,sans-serif}
 header img{width:44px;height:44px;border-radius:22%}
 main{max-width:720px;margin:0 auto;padding:28px max(5vw,16px) 48px}
@@ -33,12 +33,12 @@ a{color:var(--blue)}
 ul{padding-left:22px} li{margin-bottom:6px}
 footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);text-align:center;font-size:15px;color:var(--mut)}
 footer a{margin:0 8px}
-.back [data-l]{display:none}html[lang=en] .back [data-l=en],html[lang=sv] .back [data-l=sv],html[lang=ar] .back [data-l=ar]{display:inline}
+.back [data-l]{display:none}html[lang=en] .back [data-l=en],html[lang=sv] .back [data-l=sv],html[lang=ar] .back [data-l=ar],html[lang=es] .back [data-l=es],html[lang=de] .back [data-l=de],html[lang=fr] .back [data-l=fr]{display:inline}
 .back{display:inline-block;margin-top:28px;padding:12px 20px;border-radius:10px;background:#1f5fd1;color:#fff;text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
-<header><a href="./"><img src="icon-192.png?v=12" alt="">Fix My Car</a><span class="langs"><button data-lang="sv">Svenska</button><button data-lang="en">English</button><button data-lang="ar" lang="ar">العربية</button></span></header>
+<header><a href="./"><img src="icon-192.png?v=12" alt="">Fix My Car</a><span class="langs"><button data-lang="sv">Svenska</button><button data-lang="en">English</button><button data-lang="es">Español</button><button data-lang="de">Deutsch</button><button data-lang="fr">Français</button><button data-lang="ar" lang="ar">العربية</button></span></header>
 <main>
 <div data-l="en"><h1>Privacy policy</h1>
 <p class="upd">Last updated: 10 December 2026</p>
@@ -118,12 +118,90 @@ footer a{margin:0 8px}
 <h2>التواصل</h2>
 <p class="box">البريد الإلكتروني للتواصل: <a href="mailto:edlund1@live.se"><strong>edlund1@live.se</strong></a></p>
 </div>
-<a class="back" href="./"><span data-l="en">Back to the app</span><span data-l="sv">Tillbaka till appen</span><span data-l="ar">العودة إلى التطبيق</span></a>
+<div data-l="es"><h1>Política de privacidad</h1>
+<p class="upd">Última actualización: 10 de diciembre de 2026</p>
+<div class="box"><strong>En resumen:</strong> Nosotros (los creadores de Fix My Car) nunca recopilamos, vemos ni vendemos tus datos personales. El sitio web no tiene anuncios. La app de Android muestra anuncios de Google AdMob, salvo que compres «Quitar anuncios». Para ello, Google puede recopilar tu ID de publicidad, tu dirección IP e información básica del dispositivo, como se describe abajo. Google también gestiona el pago de «Quitar anuncios».</div>
+<h2>Qué guarda la app</h2>
+<p>La app recuerda la marca, el modelo, el año, el texto del motor, el color de la pintura y la zona de reparación que elegiste por última vez, para que sigan seleccionados la próxima vez. Esto se guarda solo en tu propio móvil u ordenador y nunca se envía a nosotros ni a nadie más. Puedes borrarlo en cualquier momento borrando los datos de la app o del navegador.</p>
+<h2>Qué no hacemos</h2>
+<ul>
+<li>Sin cuentas ni inicio de sesión</li>
+<li>Sin análisis estadístico propio</li>
+<li>Nunca compartimos ni vendemos tus datos</li>
+</ul>
+<h2>Anuncios en la app de Android</h2>
+<p>La app gratuita de Android muestra un anuncio de banner de <strong>Google AdMob</strong>. Para mostrar y medir los anuncios, el servicio de anuncios de Google puede usar el ID de publicidad de tu dispositivo, tu dirección IP e información básica sobre tu dispositivo y su uso del anuncio. En la UE y el Reino Unido, la app te pide primero tu consentimiento, y puedes cambiar tu elección en cualquier momento en «Quitar anuncios» → «Ajustes de privacidad de anuncios». Si no aceptas, puede que sigas viendo anuncios, pero no serán personalizados. Lee <a href="https://policies.google.com/technologies/partner-sites">cómo usa Google la información de las apps que utilizan sus servicios</a>. También puedes restablecer o eliminar tu ID de publicidad en los ajustes del móvil, en Google → Anuncios. El sitio web no tiene anuncios.</p>
+<h2>Compras</h2>
+<p>«Quitar anuncios» es una compra única gestionada íntegramente por Google Play. Nunca vemos los datos de tu tarjeta ni de pago. La app solo pregunta a Google Play si tu cuenta de Google ha comprado «Quitar anuncios», para que los anuncios sigan desactivados si reinstalas la app.</p>
+<h2>Enlaces a YouTube</h2>
+<p>Cuando tocas para ver el vídeo en YouTube, YouTube se abre con una búsqueda de tu coche y del trabajo. A partir de ahí se aplica la <a href="https://policies.google.com/privacy">política de privacidad de YouTube y Google</a>.</p>
+<h2>Fuentes y alojamiento</h2>
+<p>La app carga sus fuentes desde Google Fonts y está alojada en GitHub Pages. Como cualquier sitio web, estos servicios pueden ver la dirección IP de tu dispositivo cuando se descargan archivos. Nosotros no recibimos ni guardamos esta información.</p>
+<h2>Menores</h2>
+<p>La app está pensada para adultos y no está dirigida a menores. No recopilamos a sabiendas información de menores.</p>
+<h2>Cambios</h2>
+<p>Si esta política cambia, actualizaremos esta página y la fecha de arriba.</p>
+<h2>Contacto</h2>
+<p class="box">Correo de contacto: <a href="mailto:edlund1@live.se"><strong>edlund1@live.se</strong></a></p>
+</div>
+<div data-l="de"><h1>Datenschutzerklärung</h1>
+<p class="upd">Zuletzt aktualisiert: 10. Dezember 2026</p>
+<div class="box"><strong>Kurz gesagt:</strong> Wir (die Macher von Fix My Car) erfassen, sehen oder verkaufen nie deine persönlichen Daten. Die Website hat keine Werbung. Die Android-App zeigt Werbung von Google AdMob, sofern du nicht „Werbung entfernen“ kaufst. Dafür kann Google deine Werbe-ID, IP-Adresse und grundlegende Geräteinformationen erfassen, wie unten beschrieben. Google wickelt auch die Zahlung für „Werbung entfernen“ ab.</div>
+<h2>Was die App speichert</h2>
+<p>Die App merkt sich die Automarke, das Modell, das Baujahr, den Motortext, die Lackfarbe und den Reparaturbereich, die du zuletzt gewählt hast, damit sie beim nächsten Mal noch ausgewählt sind. Das wird nur auf deinem eigenen Handy oder Computer gespeichert und nie an uns oder andere gesendet. Du kannst es jederzeit löschen, indem du die Daten der App oder des Browsers löschst.</p>
+<h2>Was wir nicht tun</h2>
+<ul>
+<li>Keine Konten und keine Anmeldung</li>
+<li>Keine eigene Analyse oder Statistik</li>
+<li>Wir geben deine Daten nie weiter und verkaufen sie nie</li>
+</ul>
+<h2>Werbung in der Android-App</h2>
+<p>Die kostenlose Android-App zeigt ein Werbebanner von <strong>Google AdMob</strong>. Um Werbung anzuzeigen und zu messen, kann der Werbedienst von Google die Werbe-ID deines Geräts, deine IP-Adresse und grundlegende Informationen über dein Gerät und dessen Nutzung der Werbung verwenden. In der EU und im Vereinigten Königreich fragt die App zuerst nach deiner Einwilligung, und du kannst deine Wahl jederzeit unter „Werbung entfernen“ → „Datenschutzeinstellungen für Werbung“ ändern. Wenn du nicht zustimmst, siehst du eventuell trotzdem Werbung, aber sie ist nicht personalisiert. Lies, <a href="https://policies.google.com/technologies/partner-sites">wie Google Informationen aus Apps nutzt, die seine Dienste verwenden</a>. Du kannst deine Werbe-ID auch in den Einstellungen deines Handys unter Google → Werbung zurücksetzen oder löschen. Die Website hat keine Werbung.</p>
+<h2>Käufe</h2>
+<p>„Werbung entfernen“ ist ein einmaliger Kauf, der vollständig über Google Play abgewickelt wird. Wir sehen nie deine Karten- oder Zahlungsdaten. Die App fragt Google Play nur, ob dein Google-Konto „Werbung entfernen“ gekauft hat, damit die Werbung auch nach einer Neuinstallation ausgeschaltet bleibt.</p>
+<h2>Links zu YouTube</h2>
+<p>Wenn du tippst, um das Video auf YouTube anzusehen, öffnet sich YouTube mit einer Suche nach deinem Auto und der Arbeit. Ab dann gilt die <a href="https://policies.google.com/privacy">Datenschutzerklärung von YouTube und Google</a>.</p>
+<h2>Schriftarten und Hosting</h2>
+<p>Die App lädt ihre Schriftarten von Google Fonts und wird auf GitHub Pages gehostet. Wie jede Website können diese Dienste die IP-Adresse deines Geräts sehen, wenn Dateien heruntergeladen werden. Wir erhalten oder speichern diese Informationen nicht.</p>
+<h2>Kinder</h2>
+<p>Die App ist für Erwachsene gedacht und richtet sich nicht an Kinder. Wir erfassen nicht wissentlich Informationen von Kindern.</p>
+<h2>Änderungen</h2>
+<p>Wenn sich diese Erklärung ändert, aktualisieren wir diese Seite und das Datum oben.</p>
+<h2>Kontakt</h2>
+<p class="box">Kontakt-E-Mail: <a href="mailto:edlund1@live.se"><strong>edlund1@live.se</strong></a></p>
+</div>
+<div data-l="fr"><h1>Politique de confidentialité</h1>
+<p class="upd">Dernière mise à jour : 10 décembre 2026</p>
+<div class="box"><strong>En bref :</strong> Nous (les créateurs de Fix My Car) ne collectons, ne voyons et ne vendons jamais vos données personnelles. Le site web n'a pas de publicité. L'application Android affiche des publicités Google AdMob, sauf si vous achetez « Supprimer les publicités ». Pour cela, Google peut collecter votre identifiant publicitaire, votre adresse IP et des informations de base sur votre appareil, comme décrit ci-dessous. Google gère aussi le paiement de « Supprimer les publicités ».</div>
+<h2>Ce que l'application enregistre</h2>
+<p>L'application mémorise la marque, le modèle, l'année, le texte du moteur, la couleur de peinture et la zone de réparation que vous avez choisis en dernier, pour qu'ils restent sélectionnés la prochaine fois. Ces données sont enregistrées uniquement sur votre téléphone ou ordinateur et ne nous sont jamais envoyées, ni à personne d'autre. Vous pouvez les effacer à tout moment en effaçant les données de l'application ou du navigateur.</p>
+<h2>Ce que nous ne faisons pas</h2>
+<ul>
+<li>Pas de compte ni d'inscription</li>
+<li>Pas de statistiques de notre côté</li>
+<li>Nous ne partageons ni ne vendons jamais vos données</li>
+</ul>
+<h2>Publicités dans l'application Android</h2>
+<p>L'application Android gratuite affiche une bannière publicitaire <strong>Google AdMob</strong>. Pour afficher et mesurer les publicités, le service publicitaire de Google peut utiliser l'identifiant publicitaire de votre appareil, votre adresse IP et des informations de base sur votre appareil et son utilisation de la publicité. Dans l'UE et au Royaume-Uni, l'application vous demande d'abord votre consentement, et vous pouvez modifier votre choix à tout moment sous « Supprimer les publicités » → « Paramètres de confidentialité des publicités ». Si vous refusez, vous pouvez quand même voir des publicités, mais elles ne sont pas personnalisées. Lisez <a href="https://policies.google.com/technologies/partner-sites">comment Google utilise les informations des applications qui utilisent ses services</a>. Vous pouvez aussi réinitialiser ou supprimer votre identifiant publicitaire dans les paramètres du téléphone, sous Google → Annonces. Le site web n'a pas de publicité.</p>
+<h2>Achats</h2>
+<p>« Supprimer les publicités » est un achat unique géré entièrement par Google Play. Nous ne voyons jamais les données de votre carte ou de paiement. L'application demande seulement à Google Play si votre compte Google a acheté « Supprimer les publicités », pour que les publicités restent désactivées si vous réinstallez l'application.</p>
+<h2>Liens vers YouTube</h2>
+<p>Quand vous touchez le bouton pour regarder sur YouTube, YouTube s'ouvre avec une recherche pour votre voiture et l'intervention. À partir de là, c'est la <a href="https://policies.google.com/privacy">politique de confidentialité de YouTube et de Google</a> qui s'applique.</p>
+<h2>Polices et hébergement</h2>
+<p>L'application charge ses polices depuis Google Fonts et est hébergée sur GitHub Pages. Comme tout site web, ces services peuvent voir l'adresse IP de votre appareil quand des fichiers sont téléchargés. Nous ne recevons ni n'enregistrons ces informations.</p>
+<h2>Enfants</h2>
+<p>L'application est destinée aux adultes et ne s'adresse pas aux enfants. Nous ne collectons pas sciemment d'informations sur des enfants.</p>
+<h2>Modifications</h2>
+<p>Si cette politique change, nous mettrons à jour cette page et la date en haut.</p>
+<h2>Contact</h2>
+<p class="box">E-mail de contact : <a href="mailto:edlund1@live.se"><strong>edlund1@live.se</strong></a></p>
+</div>
+<a class="back" href="./"><span data-l="en">Back to the app</span><span data-l="sv">Tillbaka till appen</span><span data-l="ar">العودة إلى التطبيق</span><span data-l="fr">Retour à l’application</span><span data-l="de">Zurück zur App</span><span data-l="es">Volver a la app</span></a>
 </main>
-<footer><a href="about.html"><span data-l="en">About</span><span data-l="sv">Om appen</span><span data-l="ar">عن التطبيق</span></a><a href="privacy.html"><span data-l="en">Privacy policy</span><span data-l="sv">Integritetspolicy</span><span data-l="ar">سياسة الخصوصية</span></a><a href="terms.html"><span data-l="en">Terms and disclaimer</span><span data-l="sv">Villkor och ansvarsfriskrivning</span><span data-l="ar">الشروط وإخلاء المسؤولية</span></a></footer>
+<footer><a href="about.html"><span data-l="en">About</span><span data-l="sv">Om appen</span><span data-l="ar">عن التطبيق</span><span data-l="fr">À propos</span><span data-l="de">Über die App</span><span data-l="es">Acerca de</span></a><a href="privacy.html"><span data-l="en">Privacy policy</span><span data-l="sv">Integritetspolicy</span><span data-l="ar">سياسة الخصوصية</span><span data-l="fr">Politique de confidentialité</span><span data-l="de">Datenschutzerklärung</span><span data-l="es">Política de privacidad</span></a><a href="terms.html"><span data-l="en">Terms and disclaimer</span><span data-l="sv">Villkor och ansvarsfriskrivning</span><span data-l="ar">الشروط وإخلاء المسؤولية</span><span data-l="fr">Conditions et avertissement</span><span data-l="de">Bedingungen und Haftungsausschluss</span><span data-l="es">Términos y exención de responsabilidad</span></a></footer>
 <script>
 {const T0=document.title;const set=l=>{document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";const h1=document.querySelector('div[data-l="'+l+'"] h1');document.title=h1?h1.textContent+" | Fix My Car":T0;document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));try{localStorage.setItem("fixcar.lang",l)}catch(e){}};
-let l="en";try{const v=localStorage.getItem("fixcar.lang"),n=(navigator.language||"").toLowerCase().slice(0,2);l=["sv","en","ar"].includes(v)?v:(["sv","ar"].includes(n)?n:"en")}catch(e){}
+let l="en";try{const v=localStorage.getItem("fixcar.lang"),n=(navigator.language||"").toLowerCase().slice(0,2);l=["sv","en","ar","es","de","fr"].includes(v)?v:(["sv","ar","es","de","fr"].includes(n)?n:"en")}catch(e){}
 set(l);document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>set(b.dataset.lang)));}
 </script>
 </body>

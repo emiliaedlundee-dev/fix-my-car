@@ -179,7 +179,7 @@ function vHome(){
  <p class="disc">${T("disc")}</p>${footLinks()}<p class="ver">Version 20</p></div>`;
 }
 function vModels(){
- const list=MODELS[st.brand].split(",");
+ const list=MODELS[st.brand].split(",").sort((a,b)=>a.localeCompare(b,"sv",{numeric:true}));
  return `<div class="wrap"><h1 class="h1">${esc(st.brand)}</h1><p class="lead">${T("modelH")}</p>
  <div class="models">${list.map(m=>`<button class="model${m===st.mod?" on":""}" data-mod="${esc(m)}">${photoBlock(st.brand,m,false)}<span class="mn"><b>${esc(m)}</b><small>${T("body")[typeOf(m)]}${gensOf(st.brand,m).length>1?` · ${gensOf(st.brand,m).length} ${L3("generations","generationer")}`:""}</small></span></button>`).join("")}</div></div>`;
 }

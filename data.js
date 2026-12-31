@@ -2,13 +2,13 @@
 // lang/<code>.js, are loaded only when chosen, and translate from the English text
 // (falling back to English when something is missing).
 var FMC_LANG="en";
-const LANGS=["sv","en","es","ar"];
-const LNAME={sv:"Svenska",en:"English",es:"Español",ar:"العربية"};
+const LANGS=["sv","en","es","de","fr","ar"];
+const LNAME={sv:"Svenska",en:"English",es:"Español",de:"Deutsch",fr:"Français",ar:"العربية"};
 const LP={};
 const ART=en=>{const P=LP[FMC_LANG];return (P&&P.t&&P.t[en])||en};
 const L3=(en,sv)=>FMC_LANG==="sv"?sv:FMC_LANG==="en"?en:ART(en);
 // Fix My Car data: brands, areas, jobs, guides (English + Swedish), models
-const BRANDS=["Toyota","Volkswagen","Volvo","Ford","Honda","BMW","Mercedes-Benz","Audi","Kia","Hyundai","Nissan","Skoda","Peugeot","Renault","Mazda","Opel","Tesla","Chevrolet","Jeep","Dodge","Chrysler","Cadillac","Lancia","RAM","GMC","Lincoln","Buick","Pontiac","Hummer","Saab","Seat","Cupra","Citroën","Fiat","Alfa Romeo","Mini","Dacia","Suzuki","Mitsubishi","Subaru","Lexus","Land Rover","Jaguar","Porsche","Polestar","Smart","DS","MG","BYD"];
+const BRANDS=["Toyota","Volkswagen","Volvo","Ford","Honda","BMW","Mercedes-Benz","Audi","Kia","Hyundai","Nissan","Skoda","Peugeot","Renault","Mazda","Opel","Tesla","Chevrolet","Jeep","Dodge","Chrysler","Cadillac","Lancia","RAM","GMC","Lincoln","Buick","Pontiac","Hummer","Saab","Seat","Cupra","Citroën","Fiat","Alfa Romeo","Mini","Dacia","Suzuki","Mitsubishi","Subaru","Lexus","Land Rover","Jaguar","Porsche","Polestar","Smart","DS","MG","BYD"].sort((a,b)=>a.localeCompare(b,"sv"));
 const CATS=[
  {id:"brakes",n:"Brakes",x:200,y:300},
  {id:"elec",n:"Battery and electrics",x:150,y:188},

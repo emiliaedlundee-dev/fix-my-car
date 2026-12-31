@@ -15,12 +15,12 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif}
 header{background:#1f5fd1;color:#fff;padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.langs{display:flex;gap:4px;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}
+.langs{display:flex;flex-wrap:wrap;gap:4px;background:rgba(255,255,255,.15);border-radius:22px;padding:3px}
 .langs button{min-height:40px;padding:6px 11px;border:0;border-radius:999px;background:transparent;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
 .langs button[aria-pressed=true]{background:#fff;color:#133f91}
 [data-l]{display:none}
-html[lang=en] [data-l=en],html[lang=sv] [data-l=sv],html[lang=ar] [data-l=ar]{display:block}
-footer [data-l]{display:none}html[lang=en] footer [data-l=en],html[lang=sv] footer [data-l=sv],html[lang=ar] footer [data-l=ar]{display:inline}
+html[lang=en] [data-l=en],html[lang=sv] [data-l=sv],html[lang=ar] [data-l=ar],html[lang=es] [data-l=es],html[lang=de] [data-l=de],html[lang=fr] [data-l=fr]{display:block}
+footer [data-l]{display:none}html[lang=en] footer [data-l=en],html[lang=sv] footer [data-l=sv],html[lang=ar] footer [data-l=ar],html[lang=es] footer [data-l=es],html[lang=de] footer [data-l=de],html[lang=fr] footer [data-l=fr]{display:inline}
 header a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:12px;font:700 26px/1 "Barlow Condensed",Barlow,sans-serif}
 header img{width:44px;height:44px;border-radius:22%}
 main{max-width:720px;margin:0 auto;padding:28px max(5vw,16px) 48px}
@@ -33,12 +33,12 @@ a{color:var(--blue)}
 ul{padding-left:22px} li{margin-bottom:6px}
 footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);text-align:center;font-size:15px;color:var(--mut)}
 footer a{margin:0 8px}
-.back [data-l]{display:none}html[lang=en] .back [data-l=en],html[lang=sv] .back [data-l=sv],html[lang=ar] .back [data-l=ar]{display:inline}
+.back [data-l]{display:none}html[lang=en] .back [data-l=en],html[lang=sv] .back [data-l=sv],html[lang=ar] .back [data-l=ar],html[lang=es] .back [data-l=es],html[lang=de] .back [data-l=de],html[lang=fr] .back [data-l=fr]{display:inline}
 .back{display:inline-block;margin-top:28px;padding:12px 20px;border-radius:10px;background:#1f5fd1;color:#fff;text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
-<header><a href="./"><img src="icon-192.png?v=12" alt="">Fix My Car</a><span class="langs"><button data-lang="sv">Svenska</button><button data-lang="en">English</button><button data-lang="ar" lang="ar">العربية</button></span></header>
+<header><a href="./"><img src="icon-192.png?v=12" alt="">Fix My Car</a><span class="langs"><button data-lang="sv">Svenska</button><button data-lang="en">English</button><button data-lang="es">Español</button><button data-lang="de">Deutsch</button><button data-lang="fr">Français</button><button data-lang="ar" lang="ar">العربية</button></span></header>
 <main>
 <div data-l="en"><h1>About Fix My Car</h1>
 <p class="upd">Free step-by-step help for fixing your own car.</p>
@@ -120,12 +120,90 @@ footer a{margin:0 8px}
 <p><strong>ينقصك شيء؟</strong> هل سيارتك أو قطعة أو عمل إصلاح غير موجود في التطبيق بعد؟ أرسل لنا أفكارك على <a href="mailto:edlund1@live.se?subject=Fix%20My%20Car%20idea">edlund1@live.se</a> وسنحاول إضافته.</p>
 <p class="upd">الترجمة العربية جديدة. إذا وجدت خطأً، أخبرنا من فضلك.</p>
 </div>
-<a class="back" href="./"><span data-l="en">Back to the app</span><span data-l="sv">Tillbaka till appen</span><span data-l="ar">العودة إلى التطبيق</span></a>
+<div data-l="es"><h1>Acerca de Fix My Car</h1>
+<p class="upd">Ayuda gratuita, paso a paso, para reparar tu propio coche.</p>
+<p>Fix My Car ayuda a cualquier persona a aprender a hacer reparaciones y mantenimiento sencillos en su propio coche, para no tener que ir siempre al taller por trabajos pequeños como cambiar una bombilla, las escobillas o la batería.</p>
+<h2>Cómo funciona</h2>
+<ul>
+<li>Elige la marca, el modelo, el año y el motor de tu coche.</li>
+<li>Toca la zona del coche que hay que reparar, o busca una pieza.</li>
+<li>Lee en qué consiste el trabajo: dificultad, tiempo, herramientas y avisos de seguridad.</li>
+<li>Sigue la guía numerada paso a paso.</li>
+<li>Abre vídeos explicativos en YouTube para tu coche exacto.</li>
+</ul>
+<h2>Qué incluye la app</h2>
+<ul>
+<li>49 marcas de coches y sus modelos más comunes, con generaciones para BMW</li>
+<li>141 trabajos de reparación en 14 áreas, desde escobillas hasta embragues</li>
+<li>Trabajos marcados como <strong>Taller</strong>, que recomendamos dejar en manos de un profesional</li>
+<li>Funciona sin internet una vez abierta, y se puede añadir a la pantalla de inicio del móvil</li>
+</ul>
+<h2>La seguridad es lo primero</h2>
+<p>Todas las reparaciones se hacen bajo tu propia responsabilidad. Si no estás seguro o tienes poca experiencia con coches, lleva tu coche a un taller. Lee nuestros <a href="terms.html">términos y exención de responsabilidad</a> antes de empezar.</p>
+<h2>Gratis, anuncios y privacidad</h2>
+<p>La app es gratuita, no requiere iniciar sesión y nunca recopilamos tus datos personales. El sitio web no tiene anuncios. La app gratuita de Android muestra un anuncio de banner de Google AdMob, salvo que compres «Quitar anuncios», y Google puede usar tu ID de publicidad y tu dirección IP para mostrar y medir esos anuncios. Consulta nuestra <a href="privacy.html">política de privacidad</a>.</p>
+<h2>Contacto</h2>
+<p class="box">Correo de contacto: <a href="mailto:edlund1@live.se"><strong>edlund1@live.se</strong></a></p>
+<p><strong>¿Echas algo de menos?</strong> ¿Tu coche, una pieza o un trabajo de reparación no está todavía en la app? Envíanos tus ideas a <a href="mailto:edlund1@live.se?subject=Fix%20My%20Car%20idea">edlund1@live.se</a> e intentaremos añadirlo.</p>
+</div>
+<div data-l="de"><h1>Über Fix My Car</h1>
+<p class="upd">Kostenlose Schritt-für-Schritt-Hilfe, um dein Auto selbst zu reparieren.</p>
+<p>Fix My Car hilft ganz normalen Menschen, einfache Reparaturen und Wartung an ihrem eigenen Auto zu lernen, damit sie für kleine Arbeiten wie den Wechsel einer Lampe, der Wischerblätter oder der Batterie nicht immer in die Werkstatt müssen.</p>
+<h2>So funktioniert es</h2>
+<ul>
+<li>Wähle Marke, Modell, Baujahr und Motor deines Autos.</li>
+<li>Tippe auf den Bereich des Autos, der repariert werden muss, oder suche nach einem Teil.</li>
+<li>Lies, was die Arbeit umfasst: Schwierigkeit, Zeit, Werkzeug und Sicherheitshinweise.</li>
+<li>Folge der nummerierten Schritt-für-Schritt-Anleitung.</li>
+<li>Öffne Anleitungsvideos auf YouTube für genau dein Auto.</li>
+</ul>
+<h2>Was die App enthält</h2>
+<ul>
+<li>49 Automarken und ihre häufigsten Modelle, bei BMW mit Generationen</li>
+<li>141 Reparaturarbeiten in 14 Bereichen, von Wischerblättern bis zur Kupplung</li>
+<li>Arbeiten mit der Markierung <strong>Werkstatt</strong>, die wir Fachleuten überlassen würden</li>
+<li>Funktioniert nach dem ersten Öffnen ohne Internet und lässt sich zum Startbildschirm des Handys hinzufügen</li>
+</ul>
+<h2>Sicherheit zuerst</h2>
+<p>Alle Reparaturen erfolgen auf eigene Gefahr. Wenn du unsicher bist oder wenig Erfahrung mit Autos hast, bring dein Auto in eine Werkstatt. Lies vor dem Start unsere <a href="terms.html">Bedingungen und den Haftungsausschluss</a>.</p>
+<h2>Kostenlos, Werbung und Datenschutz</h2>
+<p>Die App ist kostenlos, braucht keine Anmeldung, und wir erfassen nie deine persönlichen Daten. Die Website hat keine Werbung. Die kostenlose Android-App zeigt ein Werbebanner von Google AdMob, sofern du nicht „Werbung entfernen“ kaufst, und Google kann deine Werbe-ID und IP-Adresse nutzen, um diese Werbung anzuzeigen und zu messen. Siehe unsere <a href="privacy.html">Datenschutzerklärung</a>.</p>
+<h2>Kontakt</h2>
+<p class="box">Kontakt-E-Mail: <a href="mailto:edlund1@live.se"><strong>edlund1@live.se</strong></a></p>
+<p><strong>Fehlt dir etwas?</strong> Ist dein Auto, ein Teil oder eine Reparatur noch nicht in der App? Schick uns deine Ideen an <a href="mailto:edlund1@live.se?subject=Fix%20My%20Car%20idea">edlund1@live.se</a>, und wir versuchen, es hinzuzufügen.</p>
+</div>
+<div data-l="fr"><h1>À propos de Fix My Car</h1>
+<p class="upd">Une aide gratuite, étape par étape, pour réparer votre voiture vous-même.</p>
+<p>Fix My Car aide tout le monde à apprendre à faire des réparations et un entretien simples sur sa propre voiture, pour ne pas toujours aller au garage pour de petits travaux comme changer une ampoule, les balais d'essuie-glace ou la batterie.</p>
+<h2>Comment ça marche</h2>
+<ul>
+<li>Choisissez la marque, le modèle, l'année et le moteur de votre voiture.</li>
+<li>Touchez la zone de la voiture à réparer, ou recherchez une pièce.</li>
+<li>Lisez en quoi consiste l'intervention : difficulté, durée, outils et consignes de sécurité.</li>
+<li>Suivez le guide numéroté étape par étape.</li>
+<li>Ouvrez des vidéos explicatives sur YouTube pour votre voiture exacte.</li>
+</ul>
+<h2>Ce que contient l'application</h2>
+<ul>
+<li>49 marques de voitures et leurs modèles les plus courants, avec les générations pour BMW</li>
+<li>141 interventions dans 14 domaines, des balais d'essuie-glace à l'embrayage</li>
+<li>Des interventions marquées <strong>Garage</strong>, que nous conseillons de confier à un professionnel</li>
+<li>Fonctionne sans internet une fois ouverte, et peut être ajoutée à l'écran d'accueil du téléphone</li>
+</ul>
+<h2>La sécurité d'abord</h2>
+<p>Toutes les réparations se font à vos propres risques. Si vous avez un doute ou peu d'expérience, confiez votre voiture à un garage. Lisez nos <a href="terms.html">conditions et avertissement</a> avant de commencer.</p>
+<h2>Gratuit, publicités et confidentialité</h2>
+<p>L'application est gratuite, sans inscription, et nous ne collectons jamais vos données personnelles. Le site web n'a pas de publicité. L'application Android gratuite affiche une bannière publicitaire Google AdMob, sauf si vous achetez « Supprimer les publicités », et Google peut utiliser votre identifiant publicitaire et votre adresse IP pour afficher et mesurer ces publicités. Voir notre <a href="privacy.html">politique de confidentialité</a>.</p>
+<h2>Contact</h2>
+<p class="box">E-mail de contact : <a href="mailto:edlund1@live.se"><strong>edlund1@live.se</strong></a></p>
+<p><strong>Il manque quelque chose ?</strong> Votre voiture, une pièce ou une réparation n'est pas encore dans l'application ? Envoyez-nous vos idées à <a href="mailto:edlund1@live.se?subject=Fix%20My%20Car%20idea">edlund1@live.se</a> et nous essaierons de l'ajouter.</p>
+</div>
+<a class="back" href="./"><span data-l="en">Back to the app</span><span data-l="sv">Tillbaka till appen</span><span data-l="ar">العودة إلى التطبيق</span><span data-l="fr">Retour à l’application</span><span data-l="de">Zurück zur App</span><span data-l="es">Volver a la app</span></a>
 </main>
-<footer><a href="about.html"><span data-l="en">About</span><span data-l="sv">Om appen</span><span data-l="ar">عن التطبيق</span></a><a href="privacy.html"><span data-l="en">Privacy policy</span><span data-l="sv">Integritetspolicy</span><span data-l="ar">سياسة الخصوصية</span></a><a href="terms.html"><span data-l="en">Terms and disclaimer</span><span data-l="sv">Villkor och ansvarsfriskrivning</span><span data-l="ar">الشروط وإخلاء المسؤولية</span></a></footer>
+<footer><a href="about.html"><span data-l="en">About</span><span data-l="sv">Om appen</span><span data-l="ar">عن التطبيق</span><span data-l="fr">À propos</span><span data-l="de">Über die App</span><span data-l="es">Acerca de</span></a><a href="privacy.html"><span data-l="en">Privacy policy</span><span data-l="sv">Integritetspolicy</span><span data-l="ar">سياسة الخصوصية</span><span data-l="fr">Politique de confidentialité</span><span data-l="de">Datenschutzerklärung</span><span data-l="es">Política de privacidad</span></a><a href="terms.html"><span data-l="en">Terms and disclaimer</span><span data-l="sv">Villkor och ansvarsfriskrivning</span><span data-l="ar">الشروط وإخلاء المسؤولية</span><span data-l="fr">Conditions et avertissement</span><span data-l="de">Bedingungen und Haftungsausschluss</span><span data-l="es">Términos y exención de responsabilidad</span></a></footer>
 <script>
 {const T0=document.title;const set=l=>{document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";const h1=document.querySelector('div[data-l="'+l+'"] h1');document.title=h1?h1.textContent+" | Fix My Car":T0;document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));try{localStorage.setItem("fixcar.lang",l)}catch(e){}};
-let l="en";try{const v=localStorage.getItem("fixcar.lang"),n=(navigator.language||"").toLowerCase().slice(0,2);l=["sv","en","ar"].includes(v)?v:(["sv","ar"].includes(n)?n:"en")}catch(e){}
+let l="en";try{const v=localStorage.getItem("fixcar.lang"),n=(navigator.language||"").toLowerCase().slice(0,2);l=["sv","en","ar","es","de","fr"].includes(v)?v:(["sv","ar","es","de","fr"].includes(n)?n:"en")}catch(e){}
 set(l);document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>set(b.dataset.lang)));}
 </script>
 </body>
