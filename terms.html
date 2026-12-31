@@ -15,12 +15,12 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif}
 header{background:#1f5fd1;color:#fff;padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.langs{display:flex;gap:4px;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}
+.langs{display:flex;flex-wrap:wrap;gap:4px;background:rgba(255,255,255,.15);border-radius:22px;padding:3px}
 .langs button{min-height:40px;padding:6px 11px;border:0;border-radius:999px;background:transparent;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
 .langs button[aria-pressed=true]{background:#fff;color:#133f91}
 [data-l]{display:none}
-html[lang=en] [data-l=en],html[lang=sv] [data-l=sv],html[lang=ar] [data-l=ar]{display:block}
-footer [data-l]{display:none}html[lang=en] footer [data-l=en],html[lang=sv] footer [data-l=sv],html[lang=ar] footer [data-l=ar]{display:inline}
+html[lang=en] [data-l=en],html[lang=sv] [data-l=sv],html[lang=ar] [data-l=ar],html[lang=es] [data-l=es],html[lang=de] [data-l=de]{display:block}
+footer [data-l]{display:none}html[lang=en] footer [data-l=en],html[lang=sv] footer [data-l=sv],html[lang=ar] footer [data-l=ar],html[lang=es] footer [data-l=es],html[lang=de] footer [data-l=de]{display:inline}
 header a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:12px;font:700 26px/1 "Barlow Condensed",Barlow,sans-serif}
 header img{width:44px;height:44px;border-radius:22%}
 main{max-width:720px;margin:0 auto;padding:28px max(5vw,16px) 48px}
@@ -33,12 +33,12 @@ a{color:var(--blue)}
 ul{padding-left:22px} li{margin-bottom:6px}
 footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);text-align:center;font-size:15px;color:var(--mut)}
 footer a{margin:0 8px}
-.back [data-l]{display:none}html[lang=en] .back [data-l=en],html[lang=sv] .back [data-l=sv],html[lang=ar] .back [data-l=ar]{display:inline}
+.back [data-l]{display:none}html[lang=en] .back [data-l=en],html[lang=sv] .back [data-l=sv],html[lang=ar] .back [data-l=ar],html[lang=es] .back [data-l=es],html[lang=de] .back [data-l=de]{display:inline}
 .back{display:inline-block;margin-top:28px;padding:12px 20px;border-radius:10px;background:#1f5fd1;color:#fff;text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
-<header><a href="./"><img src="icon-192.png?v=12" alt="">Fix My Car</a><span class="langs"><button data-lang="sv">Svenska</button><button data-lang="en">English</button><button data-lang="ar" lang="ar">العربية</button></span></header>
+<header><a href="./"><img src="icon-192.png?v=12" alt="">Fix My Car</a><span class="langs"><button data-lang="sv">Svenska</button><button data-lang="en">English</button><button data-lang="es">Español</button><button data-lang="de">Deutsch</button><button data-lang="ar" lang="ar">العربية</button></span></header>
 <main>
 <div data-l="en"><h1>Terms and disclaimer</h1>
 <p class="upd">Last updated: 10 December 2026</p>
@@ -121,12 +121,66 @@ footer a{margin:0 8px}
 <h2>التواصل</h2>
 <p class="box">البريد الإلكتروني للتواصل: <a href="mailto:edlund1@live.se"><strong>edlund1@live.se</strong></a></p>
 </div>
-<a class="back" href="./"><span data-l="en">Back to the app</span><span data-l="sv">Tillbaka till appen</span><span data-l="ar">العودة إلى التطبيق</span></a>
+<div data-l="es"><h1>Términos y exención de responsabilidad</h1>
+<p class="upd">Última actualización: 10 de diciembre de 2026</p>
+<div class="box"><strong>Todas las reparaciones se hacen bajo tu propia responsabilidad.</strong> Si no estás seguro, no tienes experiencia o eres nuevo en esto de los coches, lleva siempre tu coche a un taller o a un mecánico cualificado.</div>
+<h2>Solo orientación general</h2>
+<p>Toda la información de Fix My Car, incluidas las guías paso a paso, los niveles de dificultad, los tiempos, las listas de herramientas y los consejos, es orientación general para muchos coches. No está escrita para tu coche concreto y puede que no coincida con él. La app no puede ver tu coche ni valorar su estado.</p>
+<h2>Vídeos</h2>
+<p>Los vídeos a los que enlaza la app los hacen otras personas, no Fix My Car. No los revisamos y no podemos garantizar que sean correctos, seguros o adecuados para tu coche.</p>
+<h2>Comprueba antes de empezar</h2>
+<p>Antes de empezar cualquier trabajo, es tu responsabilidad asegurarte de que la guía, el vídeo y las piezas coinciden exactamente con la marca, el modelo, el año y el motor de tu coche. Sigue siempre el manual de tu coche y las instrucciones del fabricante de la pieza cuando difieran de esta app.</p>
+<h2>Sin responsabilidad</h2>
+<p>No podemos garantizar que la información de la app sea correcta o completa, y no aceptamos ninguna responsabilidad por errores, lesiones, daños a tu coche u otros bienes, ni por costes que puedan derivarse del uso de la app o de los vídeos que enlaza.</p>
+<h2>Seguridad</h2>
+<ul>
+<li>Aparca en suelo llano con el freno de mano puesto y el motor apagado y frío.</li>
+<li>Nunca te metas debajo de un coche sostenido solo por un gato. Usa borriquetas.</li>
+<li>Los frenos, la dirección, la suspensión y los neumáticos son críticos para la seguridad. Haz que un taller revise tu trabajo si no estás seguro.</li>
+<li>Nunca toques los airbags, los pretensores de los cinturones ni las piezas de alta tensión de los coches eléctricos e híbridos (a menudo cables naranjas).</li>
+<li>Usa guantes y gafas de protección, y recicla correctamente el aceite usado, el refrigerante y las baterías.</li>
+<li>Los trabajos marcados como <strong>Taller</strong> debe hacerlos un profesional.</li>
+</ul>
+<h2>Garantía y legislación</h2>
+<p>Hacer tus propias reparaciones puede afectar a la garantía de tu coche. Algunos trabajos, como el gas del aire acondicionado, solo pueden hacerlos talleres certificados en tu país. Consulta las normas de donde vives.</p>
+<h2>Cambios</h2>
+<p>Podemos actualizar estos términos. La fecha de arriba indica la versión más reciente.</p>
+<h2>Contacto</h2>
+<p class="box">Correo de contacto: <a href="mailto:edlund1@live.se"><strong>edlund1@live.se</strong></a></p>
+</div>
+<div data-l="de"><h1>Bedingungen und Haftungsausschluss</h1>
+<p class="upd">Zuletzt aktualisiert: 10. Dezember 2026</p>
+<div class="box"><strong>Alle Reparaturen erfolgen auf eigene Gefahr.</strong> Wenn du unsicher, unerfahren oder neu bei Autos bist, bring dein Auto immer in eine Werkstatt oder zu einem qualifizierten Mechaniker.</div>
+<h2>Nur allgemeine Hinweise</h2>
+<p>Alle Informationen in Fix My Car, einschließlich Schritt-für-Schritt-Anleitungen, Schwierigkeitsgraden, Zeiten, Werkzeuglisten und Tipps, sind allgemeine Hinweise für viele Autos. Sie sind nicht für dein bestimmtes Auto geschrieben und passen vielleicht nicht dazu. Die App kann dein Auto nicht sehen und seinen Zustand nicht beurteilen.</p>
+<h2>Videos</h2>
+<p>Die Videos, auf die die App verlinkt, stammen von anderen Leuten, nicht von Fix My Car. Wir prüfen sie nicht und können nicht garantieren, dass sie richtig, sicher oder für dein Auto geeignet sind.</p>
+<h2>Vor dem Start prüfen</h2>
+<p>Bevor du mit einer Arbeit beginnst, liegt es in deiner Verantwortung sicherzustellen, dass Anleitung, Video und Teile genau zu Marke, Modell, Baujahr und Motor deines Autos passen. Folge immer der Betriebsanleitung deines Autos und den Anweisungen des Teileherstellers, wenn sie von dieser App abweichen.</p>
+<h2>Keine Haftung</h2>
+<p>Wir können nicht garantieren, dass die Informationen in der App richtig oder vollständig sind, und übernehmen keine Haftung für Fehler, Verletzungen, Schäden an deinem Auto oder anderem Eigentum oder Kosten, die durch die Nutzung der App oder der verlinkten Videos entstehen können.</p>
+<h2>Sicherheit</h2>
+<ul>
+<li>Auf ebenem Boden parken, Handbremse an, Motor aus und abgekühlt.</li>
+<li>Leg dich nie unter ein Auto, das nur von einem Wagenheber gehalten wird. Benutze Unterstellböcke.</li>
+<li>Bremsen, Lenkung, Fahrwerk und Reifen sind sicherheitskritisch. Lass deine Arbeit von einer Werkstatt prüfen, wenn du unsicher bist.</li>
+<li>Fass nie Airbags, Gurtstraffer oder Hochvoltteile an Elektro- und Hybridautos an (oft orangefarbene Kabel).</li>
+<li>Trage Handschuhe und Schutzbrille, und entsorge Altöl, Kühlmittel und Batterien richtig.</li>
+<li>Arbeiten mit der Markierung <strong>Werkstatt</strong> sollten von Fachleuten gemacht werden.</li>
+</ul>
+<h2>Garantie und Gesetz</h2>
+<p>Eigene Reparaturen können die Garantie deines Autos beeinflussen. Manche Arbeiten, etwa am Kältemittel der Klimaanlage, dürfen in deinem Land eventuell nur zertifizierte Werkstätten machen. Prüf die Regeln dort, wo du wohnst.</p>
+<h2>Änderungen</h2>
+<p>Wir können diese Bedingungen aktualisieren. Das Datum oben zeigt die neueste Version.</p>
+<h2>Kontakt</h2>
+<p class="box">Kontakt-E-Mail: <a href="mailto:edlund1@live.se"><strong>edlund1@live.se</strong></a></p>
+</div>
+<a class="back" href="./"><span data-l="en">Back to the app</span><span data-l="sv">Tillbaka till appen</span><span data-l="ar">العودة إلى التطبيق</span><span data-l="de">Zurück zur App</span><span data-l="es">Volver a la app</span></a>
 </main>
-<footer><a href="about.html"><span data-l="en">About</span><span data-l="sv">Om appen</span><span data-l="ar">عن التطبيق</span></a><a href="privacy.html"><span data-l="en">Privacy policy</span><span data-l="sv">Integritetspolicy</span><span data-l="ar">سياسة الخصوصية</span></a><a href="terms.html"><span data-l="en">Terms and disclaimer</span><span data-l="sv">Villkor och ansvarsfriskrivning</span><span data-l="ar">الشروط وإخلاء المسؤولية</span></a></footer>
+<footer><a href="about.html"><span data-l="en">About</span><span data-l="sv">Om appen</span><span data-l="ar">عن التطبيق</span><span data-l="de">Über die App</span><span data-l="es">Acerca de</span></a><a href="privacy.html"><span data-l="en">Privacy policy</span><span data-l="sv">Integritetspolicy</span><span data-l="ar">سياسة الخصوصية</span><span data-l="de">Datenschutzerklärung</span><span data-l="es">Política de privacidad</span></a><a href="terms.html"><span data-l="en">Terms and disclaimer</span><span data-l="sv">Villkor och ansvarsfriskrivning</span><span data-l="ar">الشروط وإخلاء المسؤولية</span><span data-l="de">Bedingungen und Haftungsausschluss</span><span data-l="es">Términos y exención de responsabilidad</span></a></footer>
 <script>
 {const T0=document.title;const set=l=>{document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";const h1=document.querySelector('div[data-l="'+l+'"] h1');document.title=h1?h1.textContent+" | Fix My Car":T0;document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));try{localStorage.setItem("fixcar.lang",l)}catch(e){}};
-let l="en";try{const v=localStorage.getItem("fixcar.lang"),n=(navigator.language||"").toLowerCase().slice(0,2);l=["sv","en","ar"].includes(v)?v:(["sv","ar"].includes(n)?n:"en")}catch(e){}
+let l="en";try{const v=localStorage.getItem("fixcar.lang"),n=(navigator.language||"").toLowerCase().slice(0,2);l=["sv","en","ar","es","de"].includes(v)?v:(["sv","ar","es","de"].includes(n)?n:"en")}catch(e){}
 set(l);document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>set(b.dataset.lang)));}
 </script>
 </body>
