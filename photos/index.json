@@ -3800,6 +3800,13 @@
 "l": "CC BY-SA 4.0",
 "u": "https://commons.wikimedia.org/wiki/File:Porsche_Macan_(2020)_(front_three-quarter_view)_in_Osaka.jpg"
 },
+"Porsche|Panamera": {
+"a": "Peżot",
+"f": "photos/porsche-panamera.jpg",
+"l": "CC0",
+"q": "Porsche Panamera front||panamera(?!.*(show|salon|auto))",
+"u": "https://commons.wikimedia.org/wiki/File:Porsche_Panamera_front_Poznan_2011.jpg"
+},
 "Porsche|Panamera#tried": "Porsche Panamera 971 front||panamera",
 "Porsche|Taycan": {
 "a": "Aos.1905",
