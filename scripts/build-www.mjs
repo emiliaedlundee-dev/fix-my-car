@@ -3,7 +3,7 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 const OUT = "www";
-const SKIP_DIRS = new Set(["www", "android", "node_modules", "scripts", "store", "assets", ".git", ".github"]);
+const SKIP_DIRS = new Set(["www", "android", "node_modules", "scripts", "store", "assets", ".git", ".github", "tests"]);
 const WEB_FILE = /\.(html|js|css|json|webmanifest|png|jpe?g|webp|svg|ico)$/i;
 const SKIP_FILES = new Set(["package.json", "package-lock.json", "capacitor.config.json"]);
 

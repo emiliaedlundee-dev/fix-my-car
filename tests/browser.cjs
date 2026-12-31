@@ -30,4 +30,22 @@ const paths=await q.evaluate(()=>{const out=[];const w=(n,p)=>{if(n.q){w(n.y,p+"
 let ok=0;for(const pth of paths){const [i,ans]=pth.split(":");await q.evaluate(()=>{location.hash="#symptoms"});await q.waitForTimeout(80);
 await q.click(`[data-a="pick"][data-i="${i}"]`);for(const a of ans){await q.click(`[data-mx="sym"][data-a="${a}"]`)}
 const t=await q.textContent('.wrap');if(t.includes(lang==="sv"?"ingen diagnos":"not a diagnosis"))ok++;else errs.push("no result "+lang+" "+pth)}
-console.log(lang,'symptom paths',ok,'/',paths.length);await q.close()}console.log('errors',errs.length,errs.slice(0,5));await b.close();if(errs.length)process.exit(1)})();
+console.log(lang,'symptom paths',ok,'/',paths.length);await q.close()}// OBD2 reader flow with a simulated reader (as in the Android app)
+{const q=await b.newPage({viewport:{width:390,height:844}});q.on('pageerror',e=>errs.push("obd: "+e.message));
+await q.addInitScript(()=>{localStorage.setItem('fixcar.lang','sv');
+ const R={ATZ:"ELM327 v1.5",ATDPN:"A6",ATRV:"12.4V","0100":"SEARCHING...\r41 00 BE 3E B8 11","0101":"41 01 82 07 65 04","03":"43 02 04 20 01 71","07":"47 00","0A":"4A 00","04":"44","0105":"41 05 7B","010C":"41 0C 1A F8","010D":"41 0D 00"};
+ window.__sent=[];
+ const serial={paired:async()=>({devices:[{name:"OBDII",address:"00:11:22:33:44:55"}]}),connect:async()=>{},disconnect:async()=>{},
+  send:async({cmd})=>{window.__sent.push(cmd);if(cmd==="04"){R["03"]="43 00";R["0101"]="41 01 00 07 65 25"}return{text:(R[cmd]||"OK")+"\r\r",prompt:true}}};
+ window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>"android",registerPlugin:n=>n==="ObdSerial"?serial:{}};});
+await q.goto(BASE+'/#obd');await q.waitForTimeout(600);
+await q.click('[data-a="classic"]');await q.waitForTimeout(300);await q.click('[data-a="dev"]');await q.waitForTimeout(1500);
+const codes=await q.$$eval('[data-a="code"]',x=>x.map(e=>e.dataset.c));console.log('obd codes',codes.join(","));
+if(codes.join()!=="P0420,P0171")errs.push("obd codes "+codes);
+await q.click('[data-a="ask"]');await q.click('[data-a="clear"]');
+if((await q.evaluate(()=>window.__sent.includes("04"))))errs.push("cleared without confirmation");
+await q.check('#obdok');await q.click('[data-a="clear"]');await q.waitForTimeout(1000);
+const after=await q.$$eval('[data-a="code"]',x=>x.length);console.log('obd after clear',after,await q.evaluate(()=>window.__sent.includes("04")));
+if(after!==0)errs.push("codes left after clear");
+await q.screenshot({path:'tests/obd.png',fullPage:true});await q.close()}
+console.log('errors',errs.length,errs.slice(0,5));await b.close();if(errs.length)process.exit(1)})();

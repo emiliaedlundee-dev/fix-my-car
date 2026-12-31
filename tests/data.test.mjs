@@ -78,3 +78,35 @@ test("symptom guide: every path ends in a result, both languages, real guides", 
   for (const s of SYM) { two(s.n, s.id); walk(s.t, s.id); }
   assert.ok(results >= 25, "results " + results);
 });
+
+test("OBD2 reader replies are parsed correctly", () => {
+  const ctx = { window: {}, setTimeout };
+  vm.runInNewContext(fs.readFileSync("obd.js", "utf8"), ctx);
+  const P = ctx.window.FMC_OBD.PARSE;
+  assert.equal(P.decodeDTC("0133"), "P0133");
+  assert.equal(P.decodeDTC("4123"), "C0123");
+  assert.equal(P.decodeDTC("9234"), "B1234");
+  assert.equal(P.decodeDTC("C100"), "U0100");
+  // CAN, one control unit, one frame
+  assert.deepEqual([...P.parseDTCs("43 02 01 33 04 20 \r\r>", "03", true)], ["P0133", "P0420"]);
+  // CAN, no codes
+  assert.deepEqual([...P.parseDTCs("43 00\r", "03", true)], []);
+  // CAN, multi frame
+  assert.deepEqual([...P.parseDTCs("00A\r0: 43 04 01 33 01 71\r1: 04 20 03 00 00 00 00\r", "03", true)], ["P0133", "P0171", "P0420", "P0300"]);
+  // older protocols: three codes per line, zero padded
+  assert.deepEqual([...P.parseDTCs("43 01 33 00 00 00 00\r43 03 00 00 00 00 00\r", "03", false)], ["P0133", "P0300"]);
+  // pending codes, NO DATA, searching
+  assert.deepEqual([...P.parseDTCs("SEARCHING...\rNO DATA\r", "07", true)], []);
+  assert.deepEqual([...P.parseDTCs("47 01 01 71", "07", true)], ["P0171"]);
+  assert.equal(P.errorIn("SEARCHING...\rUNABLE TO CONNECT\r"), "UNABLE TO CONNECT");
+  assert.equal(P.errorIn("41 00 BE 3E B8 11"), "");
+  assert.equal(P.isCanProtocol("A6"), true);
+  assert.equal(P.isCanProtocol("3"), false);
+  // status: engine light on, 2 codes, petrol, catalyst not ready
+  const s = P.parseStatus("41 01 82 07 65 04");
+  assert.equal(s.mil, true); assert.equal(s.count, 2); assert.equal(s.diesel, false);
+  const cat = s.monitors.find(m => m.n === "catalyst"); assert.equal(cat.ok, true);
+  const evap = s.monitors.find(m => m.n === "evap"); assert.equal(evap.ok, false);
+  assert.equal(P.parseStatus("NO DATA"), null);
+  assert.deepEqual([...P.pidBytes("41 05 7B", "05")], [0x7b]);
+});
