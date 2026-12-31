@@ -144,7 +144,7 @@ function unknown(c) {
  const k = classify(c), s = SYS[c[0]];
  return `<div class="card"><h3>${c}</h3><p>${E(L(s[0], s[1]))}.</p><p>${k === "maker" ? L("This is a <strong>manufacturer specific</strong> code. What it means depends on the make, and sometimes the model and year. It is not in the list of generic codes yet. Search for the code together with your car's make, or ask a workshop.", "Det här är en <strong>tillverkarspecifik</strong> kod. Vad den betyder beror på märket, ibland också på modell och årsmodell. Den finns inte i listan över generiska koder än. Sök på koden tillsammans med bilens märke, eller fråga en verkstad.") : L("This code is not in the list. Check that you typed it correctly.", "Koden finns inte i listan. Kontrollera att du skrev rätt.")}</p></div>`;
 }
-let ENTRY = null;
+let ENTRY = null, savedNow = "";
 function vCode() {
  const c = cur;
  if (!ENTRY || ENTRY.c !== c) {
@@ -177,6 +177,7 @@ function vCode() {
  <div class="facts"><div><small>${L("Repair difficulty", "Svårighet att laga")}</small><b>${d ? F().lvl(d[0]) + " " + E(F().T("LV")[d[0]]) : "–"}</b></div><div><small>${L("Do it yourself?", "Göra själv?")}</small><b>${e.diy && e.df !== "shop_only" ? L("Often possible", "Ofta möjligt") : L("Workshop recommended", "Verkstad rekommenderas")}</b></div></div>
  ${g.length ? `<h2 class="h2">${L("Repair guides in the app", "Reparationsguider i appen")}</h2><div class="jobs">${g.map(i => `<button class="job" data-mx="diag" data-a="job" data-i="${i}"><span class="jt"><b>${E(P[i].n)}</b><span class="meta">${F().lvl(P[i].l)} ${E(F().T("LV")[P[i].l])}</span></span>${svgI(ICON.chev)}</button>`).join("")}</div><p class="muted small">${L("Only fix what your checks point to.", "Laga bara det som dina kontroller pekar på.")}</p>` : ""}
  <div class="card"><h3>${L("Repair cost", "Reparationskostnad")}</h3><p>${L("We do not show prices, because they vary a lot between cars and workshops and we have no reliable source. Ask a workshop for a quote.", "Vi visar inga priser, eftersom de skiljer sig mycket mellan bilar och verkstäder och vi saknar en pålitlig källa. Be en verkstad om en offert.")}</p></div>
+ ${window.FMC_HIST && window.FMC_HIST.hasCar() ? `<button class="btn ghost" data-mx="diag" data-a="save">${savedNow === c ? L("Saved in My car ✓", "Sparad i Min bil ✓") : L("Save the code in my car's history", "Spara koden i bilens historik")}</button>` : ""}
  ${e.rel.length ? `<h2 class="h2 sm">${L("Related codes", "Relaterade koder")}</h2><p class="drel">${e.rel.map(r => `<button class="chip" data-mx="diag" data-a="code" data-c="${E(r)}">${E(r)}</button>`).join("")}</p>` : ""}
  <details class="card"><summary>${L("Sources", "Källor")} (${e.src.length})</summary><p class="small">${L("Text from OBDex, an open database of generic OBD2 codes (CC0), checked", "Text från OBDex, en öppen databas över generiska OBD2-koder (CC0), granskad")} ${E(e.rev || "")}. ${L("The severity advice is the app's own general rule.", "Råden om allvar är appens egen allmänna regel.")}</p><ul class="dsrc">${e.src.map(u => `<li><a href="${E(u)}" target="_blank" rel="noopener">${E(u.replace(/^https?:\/\//, "").slice(0, 70))}</a></li>`).join("")}</ul></details>
  <p class="disc">${L("All information is general guidance. You do any work at your own risk. If you are unsure, take the car to a workshop.", "All information är allmän vägledning. Du gör allt arbete på egen risk. Om du är osäker, lämna bilen till en verkstad.")}</p></div>`;
@@ -197,6 +198,7 @@ function vCode() {
   else if (a === "codes") F().go("codes");
   else if (a === "code") { setCur(t.dataset.c); F().go("code"); }
   else if (a === "job") F().openJob(t.dataset.i);
+  else if (a === "save") { if (savedNow !== cur && window.FMC_HIST.addCode(cur)) savedNow = cur; const y = scrollY; F().show(); scrollTo(0, y); }
   else if (a === "en") { showEn = !showEn; const y = scrollY; F().show(); scrollTo(0, y); }
  },
  after(r) {

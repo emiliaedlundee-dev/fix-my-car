@@ -110,3 +110,38 @@ test("OBD2 reader replies are parsed correctly", () => {
   assert.equal(P.parseStatus("NO DATA"), null);
   assert.deepEqual([...P.pidBytes("41 05 7B", "05")], [0x7b]);
 });
+
+test("My car: saved data is protected", () => {
+  const mem = () => { const m = {}; return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, m }; };
+  const ctx = { window: { localStorage: mem() }, navigator: {}, Date, Math, JSON, Number, Set };
+  vm.runInNewContext(fs.readFileSync("garage.js", "utf8"), ctx);
+  const G = ctx.window.FMC_GARAGE;
+  const car = { id: "a1", brand: "Volvo", mod: "V70", year: "2008", km: 250000, reg: "abc 123" };
+  const d = G.sanitize({ cars: [car, { junk: 1 }, null], cur: "a1", log: [{ id: "l1", car: "a1", t: "repair", date: "2026-01-02", km: "", text: "Bytte klossar", codes: ["P0420", "bad", "<script>"] }, { car: "zz", t: "note" }], rem: [{ id: "r1", car: "a1", title: "Olja", km: 260000 }, { car: "a1", title: "no date or km" }] });
+  assert.equal(d.cars.length, 1); assert.equal(d.cars[0].reg, "ABC 123"); assert.equal(d.cars[0].km, 250000);
+  assert.equal(d.log.length, 1); assert.equal(d.log[0].km, null); assert.deepEqual([...d.log[0].codes], ["P0420"]);
+  assert.equal(d.rem.length, 1);
+  // reminders: due by mileage and by date
+  assert.equal(G.due({ km: 250800 }, { km: 250000 }, "2026-01-01"), true);
+  assert.equal(G.due({ km: 262000 }, { km: 250000 }, "2026-01-01"), false);
+  assert.equal(G.due({ date: "2026-01-20" }, {}, "2026-01-01"), true);
+  assert.equal(G.due({ date: "2026-06-01" }, {}, "2026-01-01"), false);
+  assert.equal(G.due({ date: "2026-01-20", done: true }, {}, "2026-01-01"), false);
+  // every save keeps the previous version, and a broken save falls back to it
+  const ls = mem();
+  G.store(ls, d);
+  const d2 = G.sanitize(d); d2.cars[0].km = 251000; G.store(ls, d2);
+  assert.equal(JSON.parse(ls.m[G.BAK]).cars[0].km, 250000);
+  ls.m[G.KEY] = "{broken json";
+  assert.equal(G.load(ls).cars[0].km, 250000);
+  ls.m[G.KEY] = JSON.stringify({ cars: "nope" });
+  assert.equal(G.load(ls).cars.length, 1);
+  // export and import round trip, merging without duplicates, and junk is refused
+  const txt = G.exportText(d2);
+  const back = G.importText(txt, G.empty());
+  assert.equal(back.cars.length, 1); assert.equal(back.log.length, 1); assert.equal(back.rem.length, 1);
+  const twice = G.importText(txt, back);
+  assert.equal(twice.cars.length, 1); assert.equal(twice.log.length, 1);
+  assert.throws(() => G.importText("hello", d2));
+  assert.throws(() => G.importText("{}", d2));
+});

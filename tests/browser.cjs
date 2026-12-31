@@ -6,7 +6,7 @@ for(const lang of ["sv","en","ar"]){
 const p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>errs.push(lang+": "+e.message));p.on('console',m=>{if(m.type()==='error')errs.push(lang+" console: "+m.text())});
 await p.addInitScript(l=>{localStorage.setItem('fixcar.lang',l)},lang);
 await p.goto((process.env.BASE||'http://localhost:8765')+'/');await p.waitForTimeout(800);
-await p.click('.dhome');await p.waitForTimeout(300);
+await p.click('.dhome:not(.mycar)');await p.waitForTimeout(300);
 await p.click('[data-a="codes"]');await p.waitForTimeout(1500);
 const n=await p.$$eval('#dres .job',x=>x.length);console.log(lang,'popular rows',n);
 await p.fill('#dq','p0420');await p.waitForTimeout(300);
@@ -30,7 +30,23 @@ const paths=await q.evaluate(()=>{const out=[];const w=(n,p)=>{if(n.q){w(n.y,p+"
 let ok=0;for(const pth of paths){const [i,ans]=pth.split(":");await q.evaluate(()=>{location.hash="#symptoms"});await q.waitForTimeout(80);
 await q.click(`[data-a="pick"][data-i="${i}"]`);for(const a of ans){await q.click(`[data-mx="sym"][data-a="${a}"]`)}
 const t=await q.textContent('.wrap');if(t.includes(lang==="sv"?"ingen diagnos":"not a diagnosis"))ok++;else errs.push("no result "+lang+" "+pth)}
-console.log(lang,'symptom paths',ok,'/',paths.length);await q.close()}// OBD2 reader flow with a simulated reader (as in the Android app)
+console.log(lang,'symptom paths',ok,'/',paths.length);await q.close()}// My car: save a car, add history and a reminder, survive a reload
+{const q=await b.newPage({viewport:{width:390,height:844}});q.on('pageerror',e=>errs.push("garage: "+e.message));
+await q.addInitScript(()=>{try{if(!localStorage.getItem('fixcar.lang')){localStorage.setItem('fixcar.lang','sv');localStorage.setItem('fixcar',JSON.stringify({brand:"Volvo",mod:"V70",year:"2008"}))}}catch(e){}});
+await q.goto(BASE+'/');await q.waitForTimeout(600);
+await q.click('.dhome.mycar');await q.click('[data-a="addsel"]');await q.waitForTimeout(200);
+await q.fill('#greg','abc123');await q.fill('#gkm','250000');await q.click('[data-a="savecar"]');
+await q.click('[data-a="addlog"]');await q.fill('#gtext','Bytte bromsklossar fram');await q.fill('#gcodes','p0420');await q.click('[data-a="savelog"]');
+await q.click('[data-a="addrem"]');await q.fill('#rtitle','Oljebyte');await q.fill('#rkm','250500');await q.click('[data-a="saverem"]');
+await q.goto('about:blank');await q.goto(BASE+'/');await q.waitForTimeout(600);
+const home=await q.textContent('.dhome.mycar');console.log('garage home:',home.trim().slice(0,60));
+if(!/påminnelse/.test(home))errs.push("reminder not shown on home");
+await q.click('.dhome.mycar');await q.waitForTimeout(200);const t=await q.textContent('.wrap');
+if(!(t.includes("ABC123")&&t.includes("Bytte bromsklossar")&&t.includes("P0420")&&t.includes("Oljebyte")))errs.push("garage data lost after reload");
+await q.screenshot({path:'tests/garage.png',fullPage:true});
+// the OBD reader saves into the current car
+await q.close()}
+// OBD2 reader flow with a simulated reader (as in the Android app)
 {const q=await b.newPage({viewport:{width:390,height:844}});q.on('pageerror',e=>errs.push("obd: "+e.message));
 await q.addInitScript(()=>{localStorage.setItem('fixcar.lang','sv');
  const R={ATZ:"ELM327 v1.5",ATDPN:"A6",ATRV:"12.4V","0100":"SEARCHING...\r41 00 BE 3E B8 11","0101":"41 01 82 07 65 04","03":"43 02 04 20 01 71","07":"47 00","0A":"4A 00","04":"44","0105":"41 05 7B","010C":"41 0C 1A F8","010D":"41 0D 00"};

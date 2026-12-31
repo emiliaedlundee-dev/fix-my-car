@@ -7,3 +7,4 @@ keystore.properties
 dtc/work/
 tests/*.png
 tests/obd.png
+tests/garage.png
