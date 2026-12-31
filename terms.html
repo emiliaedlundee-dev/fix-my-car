@@ -19,8 +19,8 @@ header{background:#1f5fd1;color:#fff;padding:20px max(5vw,16px);display:flex;fle
 .langs button{min-height:40px;padding:6px 11px;border:0;border-radius:999px;background:transparent;color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
 .langs button[aria-pressed=true]{background:#fff;color:#133f91}
 [data-l]{display:none}
-html[lang=en] [data-l=en],html[lang=sv] [data-l=sv],html[lang=ar] [data-l=ar],html[lang=es] [data-l=es],html[lang=de] [data-l=de]{display:block}
-footer [data-l]{display:none}html[lang=en] footer [data-l=en],html[lang=sv] footer [data-l=sv],html[lang=ar] footer [data-l=ar],html[lang=es] footer [data-l=es],html[lang=de] footer [data-l=de]{display:inline}
+html[lang=en] [data-l=en],html[lang=sv] [data-l=sv],html[lang=ar] [data-l=ar],html[lang=es] [data-l=es],html[lang=de] [data-l=de],html[lang=fr] [data-l=fr]{display:block}
+footer [data-l]{display:none}html[lang=en] footer [data-l=en],html[lang=sv] footer [data-l=sv],html[lang=ar] footer [data-l=ar],html[lang=es] footer [data-l=es],html[lang=de] footer [data-l=de],html[lang=fr] footer [data-l=fr]{display:inline}
 header a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:12px;font:700 26px/1 "Barlow Condensed",Barlow,sans-serif}
 header img{width:44px;height:44px;border-radius:22%}
 main{max-width:720px;margin:0 auto;padding:28px max(5vw,16px) 48px}
@@ -33,12 +33,12 @@ a{color:var(--blue)}
 ul{padding-left:22px} li{margin-bottom:6px}
 footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);text-align:center;font-size:15px;color:var(--mut)}
 footer a{margin:0 8px}
-.back [data-l]{display:none}html[lang=en] .back [data-l=en],html[lang=sv] .back [data-l=sv],html[lang=ar] .back [data-l=ar],html[lang=es] .back [data-l=es],html[lang=de] .back [data-l=de]{display:inline}
+.back [data-l]{display:none}html[lang=en] .back [data-l=en],html[lang=sv] .back [data-l=sv],html[lang=ar] .back [data-l=ar],html[lang=es] .back [data-l=es],html[lang=de] .back [data-l=de],html[lang=fr] .back [data-l=fr]{display:inline}
 .back{display:inline-block;margin-top:28px;padding:12px 20px;border-radius:10px;background:#1f5fd1;color:#fff;text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
-<header><a href="./"><img src="icon-192.png?v=12" alt="">Fix My Car</a><span class="langs"><button data-lang="sv">Svenska</button><button data-lang="en">English</button><button data-lang="es">Español</button><button data-lang="de">Deutsch</button><button data-lang="ar" lang="ar">العربية</button></span></header>
+<header><a href="./"><img src="icon-192.png?v=12" alt="">Fix My Car</a><span class="langs"><button data-lang="sv">Svenska</button><button data-lang="en">English</button><button data-lang="es">Español</button><button data-lang="de">Deutsch</button><button data-lang="fr">Français</button><button data-lang="ar" lang="ar">العربية</button></span></header>
 <main>
 <div data-l="en"><h1>Terms and disclaimer</h1>
 <p class="upd">Last updated: 10 December 2026</p>
@@ -175,12 +175,39 @@ footer a{margin:0 8px}
 <h2>Kontakt</h2>
 <p class="box">Kontakt-E-Mail: <a href="mailto:edlund1@live.se"><strong>edlund1@live.se</strong></a></p>
 </div>
-<a class="back" href="./"><span data-l="en">Back to the app</span><span data-l="sv">Tillbaka till appen</span><span data-l="ar">العودة إلى التطبيق</span><span data-l="de">Zurück zur App</span><span data-l="es">Volver a la app</span></a>
+<div data-l="fr"><h1>Conditions et avertissement</h1>
+<p class="upd">Dernière mise à jour : 10 décembre 2026</p>
+<div class="box"><strong>Toutes les réparations se font à vos propres risques.</strong> Si vous avez un doute, peu d'expérience ou si vous débutez en mécanique, confiez toujours votre voiture à un garage ou à un mécanicien qualifié.</div>
+<h2>Conseils généraux uniquement</h2>
+<p>Toutes les informations de Fix My Car, y compris les guides étape par étape, les niveaux de difficulté, les durées, les listes d'outils et les astuces, sont des conseils généraux pour de nombreuses voitures. Elles ne sont pas écrites pour votre voiture en particulier et peuvent ne pas lui correspondre. L'application ne peut pas voir votre voiture ni juger de son état.</p>
+<h2>Vidéos</h2>
+<p>Les vidéos vers lesquelles l'application renvoie sont faites par d'autres personnes, pas par Fix My Car. Nous ne les vérifions pas et ne pouvons pas garantir qu'elles sont exactes, sûres ou adaptées à votre voiture.</p>
+<h2>Vérifiez avant de commencer</h2>
+<p>Avant de commencer un travail, il vous incombe de vérifier que le guide, la vidéo et les pièces correspondent exactement à la marque, au modèle, à l'année et au moteur de votre voiture. Suivez toujours le carnet d'entretien de votre voiture et les instructions du fabricant de la pièce lorsqu'ils diffèrent de cette application.</p>
+<h2>Aucune responsabilité</h2>
+<p>Nous ne pouvons pas garantir que les informations de l'application sont exactes ou complètes, et nous déclinons toute responsabilité en cas d'erreurs, de blessures, de dommages à votre voiture ou à d'autres biens, ou de frais pouvant résulter de l'utilisation de l'application ou des vidéos vers lesquelles elle renvoie.</p>
+<h2>Sécurité</h2>
+<ul>
+<li>Garez-vous sur un sol plat, frein à main serré, moteur arrêté et froid.</li>
+<li>Ne vous glissez jamais sous une voiture tenue seulement par un cric. Utilisez des chandelles.</li>
+<li>Les freins, la direction, la suspension et les pneus sont essentiels à la sécurité. Faites vérifier votre travail par un garage en cas de doute.</li>
+<li>Ne touchez jamais aux airbags, aux prétensionneurs de ceinture ni aux pièces haute tension des voitures électriques et hybrides (souvent des câbles orange).</li>
+<li>Portez des gants et des lunettes de protection, et recyclez correctement l'huile usagée, le liquide de refroidissement et les batteries.</li>
+<li>Les interventions marquées <strong>Garage</strong> doivent être faites par un professionnel.</li>
+</ul>
+<h2>Garantie et loi</h2>
+<p>Faire vos propres réparations peut avoir un effet sur la garantie de votre voiture. Certains travaux, comme le gaz de climatisation, ne peuvent être faits que par des garages certifiés dans votre pays. Vérifiez les règles là où vous vivez.</p>
+<h2>Modifications</h2>
+<p>Nous pouvons mettre à jour ces conditions. La date en haut indique la dernière version.</p>
+<h2>Contact</h2>
+<p class="box">E-mail de contact : <a href="mailto:edlund1@live.se"><strong>edlund1@live.se</strong></a></p>
+</div>
+<a class="back" href="./"><span data-l="en">Back to the app</span><span data-l="sv">Tillbaka till appen</span><span data-l="ar">العودة إلى التطبيق</span><span data-l="fr">Retour à l’application</span><span data-l="de">Zurück zur App</span><span data-l="es">Volver a la app</span></a>
 </main>
-<footer><a href="about.html"><span data-l="en">About</span><span data-l="sv">Om appen</span><span data-l="ar">عن التطبيق</span><span data-l="de">Über die App</span><span data-l="es">Acerca de</span></a><a href="privacy.html"><span data-l="en">Privacy policy</span><span data-l="sv">Integritetspolicy</span><span data-l="ar">سياسة الخصوصية</span><span data-l="de">Datenschutzerklärung</span><span data-l="es">Política de privacidad</span></a><a href="terms.html"><span data-l="en">Terms and disclaimer</span><span data-l="sv">Villkor och ansvarsfriskrivning</span><span data-l="ar">الشروط وإخلاء المسؤولية</span><span data-l="de">Bedingungen und Haftungsausschluss</span><span data-l="es">Términos y exención de responsabilidad</span></a></footer>
+<footer><a href="about.html"><span data-l="en">About</span><span data-l="sv">Om appen</span><span data-l="ar">عن التطبيق</span><span data-l="fr">À propos</span><span data-l="de">Über die App</span><span data-l="es">Acerca de</span></a><a href="privacy.html"><span data-l="en">Privacy policy</span><span data-l="sv">Integritetspolicy</span><span data-l="ar">سياسة الخصوصية</span><span data-l="fr">Politique de confidentialité</span><span data-l="de">Datenschutzerklärung</span><span data-l="es">Política de privacidad</span></a><a href="terms.html"><span data-l="en">Terms and disclaimer</span><span data-l="sv">Villkor och ansvarsfriskrivning</span><span data-l="ar">الشروط وإخلاء المسؤولية</span><span data-l="fr">Conditions et avertissement</span><span data-l="de">Bedingungen und Haftungsausschluss</span><span data-l="es">Términos y exención de responsabilidad</span></a></footer>
 <script>
 {const T0=document.title;const set=l=>{document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";const h1=document.querySelector('div[data-l="'+l+'"] h1');document.title=h1?h1.textContent+" | Fix My Car":T0;document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));try{localStorage.setItem("fixcar.lang",l)}catch(e){}};
-let l="en";try{const v=localStorage.getItem("fixcar.lang"),n=(navigator.language||"").toLowerCase().slice(0,2);l=["sv","en","ar","es","de"].includes(v)?v:(["sv","ar","es","de"].includes(n)?n:"en")}catch(e){}
+let l="en";try{const v=localStorage.getItem("fixcar.lang"),n=(navigator.language||"").toLowerCase().slice(0,2);l=["sv","en","ar","es","de","fr"].includes(v)?v:(["sv","ar","es","de","fr"].includes(n)?n:"en")}catch(e){}
 set(l);document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>set(b.dataset.lang)));}
 </script>
 </body>
