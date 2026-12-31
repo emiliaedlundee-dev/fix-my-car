@@ -5,3 +5,4 @@ www/
 *.keystore
 keystore.properties
 dtc/work/
+tests/*.png

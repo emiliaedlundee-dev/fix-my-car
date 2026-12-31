@@ -172,11 +172,12 @@ function vHome(){
  <form class="sbox" id="sform" role="search">${ic("search")}<input id="q" type="search" placeholder="${esc(T("search"))}" aria-label="${esc(T("search"))}" value="${esc(st.q)}" autocomplete="off"></form>
  </div></section>
  <div class="wrap">${cont}
+ ${MODS.map(m=>m.home?m.home():"").join("")}
  <h2 class="h2">${T("brandH")}</h2>
  <div class="brands">${BRANDS.map(b=>`<button class="brand${brandPic(b)?" hasimg":""}" data-brand="${esc(b)}" style="--bc:${PAINT[b]}">${brandPic(b)?`<span class="bimg"><img src="${esc(brandPic(b).f)}" alt="" loading="lazy" decoding="async"></span>`:`<span class="bdot"></span>`}<b>${esc(b)}</b><small>${MODELS[b].split(",").length} ${T("models")}</small></button>`).join("")}</div>
  <div class="risk">${T("risk")}</div>
  <h2 class="h2">${T("beforeH")}</h2><ul class="before">${T("beforeL").map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
- <p class="disc">${T("disc")}</p>${footLinks()}<p class="ver">Version 20</p></div>`;
+ <p class="disc">${T("disc")}</p>${footLinks()}<p class="ver">Version 21 (test)</p></div>`;
 }
 function vModels(){
  const list=MODELS[st.brand].split(",").sort((a,b)=>a.localeCompare(b,"sv",{numeric:true}));
@@ -296,6 +297,10 @@ function vJob(){
 }
 const VIEWS={home:vHome,models:vModels,year:vYear,car:vCar,jobs:vJobs,job:vJob,search:vSearch};
 const TITLES={home:()=>"",models:()=>st.brand,year:()=>st.mod,car:()=>carName(),jobs:()=>(CATS.find(c=>c.id===st.cat)||{}).n,job:()=>(PARTS[st.job]||{}).n,search:()=>T("results")};
+/* ---------- add-on modules (diag.js and others) register screens in window.FMCX ---------- */
+const MODS=(window.FMCX||[]);
+window.FMC={go,show:()=>show(),back:()=>goBack(),esc,ic,lvl,T,L3:(en,sv)=>L3(en,sv),lang:()=>LANG,st,save,carName,carObj,PARTS,CATS,openJob:i=>{st.job=+i;go("job")},route:()=>route()};
+MODS.forEach(m=>{for(const r in m.routes||{}){const x=m.routes[r];ROUTES.push(r);VIEWS[r]=x.view;TITLES[r]=x.title||(()=>"");parent[r]=x.parent||"home"}});
 
 function show(){
  let r=route();
@@ -315,10 +320,12 @@ function show(){
  window.scrollTo(0,0);
  const f=$("sform");if(f)f.addEventListener("submit",e=>{e.preventDefault();const v=$("q").value.trim();st.q=v;if(v){if(route()==="search")show();else go("search")}});
  const eng=$("eng");if(eng)eng.addEventListener("input",e=>{st.model=e.target.value;save()});
+ MODS.forEach(m=>m.after&&m.after(r));
 }
 
 document.addEventListener("click",e=>{
  const t=e.target.closest("[data-bz],[data-gen],[data-fuel],[data-gear],[data-brand],[data-mod],[data-year],[data-cat],[data-job],[data-go],[data-paint],[data-lang],#bback,#bhome");
+ const mx=e.target.closest("[data-mx]");if(mx){const m=MODS.find(m=>m.id===mx.dataset.mx);if(m&&m.click){m.click(mx,e);return}}
  if(!t)return;
  if(t.id==="bback")return goBack();
  if(t.id==="bhome")return goHome();

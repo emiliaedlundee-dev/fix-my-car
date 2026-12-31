@@ -221,6 +221,21 @@ html[dir=rtl] .spec ul,html[dir=rtl] .tools ul,html[dir=rtl] .before{padding-lef
 html[dir=rtl] .steps li{padding:14px 58px 14px 14px}
 html[dir=rtl] .steps li::before{left:auto;right:14px}
 html[dir=rtl] svg text{direction:ltr;unicode-bidi:plaintext}
+
+/* AutoDiagnos */
+.dhome{display:flex;align-items:center;gap:14px;width:100%;padding:16px;margin:4px 0 8px;border:0;border-radius:18px;background:linear-gradient(135deg,#1f5fd1,#163f8f);color:#fff;text-align:left;box-shadow:var(--shadow)}
+.dhome b{display:block;font-size:18px}.dhome small{display:block;opacity:.85;margin-top:2px}.dhome>span:nth-child(2){flex:1}
+.dhi{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#ffc93c;color:#1a1d22;flex:none}.dhi .ic{width:28px;height:28px}
+.dhub .area .ic{width:30px;height:30px;color:var(--blue2)}
+.dsev{flex:none;width:12px;height:12px;border-radius:50%}.dsev.s1{background:#2f9e44}.dsev.s2{background:#f08c00}.dsev.s3{background:#e03131}
+.dtitle{font-size:20px;font-weight:700;margin:4px 0 8px}
+.dsevb{border-radius:14px;padding:14px 16px;margin:12px 0;border-left:6px solid}.dsevb p{margin:6px 0 0}.dsevb .small{font-size:.85em;opacity:.85}
+.dsevb.s1{background:light-dark(#e6f6ea,#16301f);border-color:#2f9e44}.dsevb.s2{background:light-dark(#fff1dc,#3a2a10);border-color:#f08c00}.dsevb.s3{background:light-dark(#ffe3e3,#3d1616);border-color:#e03131}
+.dlist{margin:6px 0 0;padding-left:20px}.dlist li{margin:6px 0}
+.dlk{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;margin-right:4px;background:light-dark(#e9edf3,#2a3242)}.dlk.high{background:#ffc93c;color:#1a1d22}
+.dcomp{display:flex;flex-wrap:wrap;gap:6px}.dcomp span{background:light-dark(#eef2f8,#232b3b);border-radius:99px;padding:4px 10px;font-size:14px}
+.drel{display:flex;flex-wrap:wrap;gap:8px}
+.dsrc{font-size:13px;padding-left:18px;word-break:break-all}
 </style>
 </head>
 <body>
@@ -236,7 +251,8 @@ html[dir=rtl] svg text{direction:ltr;unicode-bidi:plaintext}
 <script src="detail.js?v=15"></script>
 <script src="sketch.js?v=16"></script>
 <script src="carspec.js?v=22"></script>
-<script src="app.js?v=25"></script>
+<script src="diag.js?v=1"></script>
+<script src="app.js?v=26"></script>
 <script>
 if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
 </script>
