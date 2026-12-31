@@ -1,0 +1,94 @@
+name: Fault code database
+
+# Builds dtc/ (OBD2 fault codes) from OBDex (CC0) and translates the texts to Swedish with Opus-MT.
+# Runs on GitHub because the translation model is too slow and too large for anything else, and it's free here.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/autodiagnos"]
+    paths: ["scripts/dtc/**", ".github/workflows/dtc.yml"]
+
+permissions:
+  contents: write
+
+concurrency: dtc
+
+env:
+  OBDEX_SHA: 9ba1ffa095f3140d9e21b985b322ddea3134bb60
+  CHUNKS: 20
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Get OBDex at a fixed version
+        run: |
+          git init -q obdex && cd obdex
+          git remote add origin https://github.com/foerbsnavi/obdex
+          git fetch -q --depth 1 origin "$OBDEX_SHA" && git checkout -q FETCH_HEAD
+      - run: python scripts/dtc/extract.py obdex "$CHUNKS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: work
+          path: dtc/work/
+          retention-days: 3
+
+  translate:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: work
+          path: dtc/work/
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: opus-mt-en-sv
+      - run: pip install --index-url https://download.pytorch.org/whl/cpu torch && pip install "transformers<5" sentencepiece sacremoses
+      - run: python scripts/dtc/translate.py ${{ matrix.n }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sv-${{ matrix.n }}
+          path: dtc/work/sv-${{ matrix.n }}.json
+          retention-days: 3
+
+  build:
+    needs: translate
+    if: always() && needs.prepare.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          path: dl/
+      - run: mkdir -p dtc/work && cp dl/work/* dtc/work/ && (cp dl/sv-*/*.json dtc/work/ || true)
+      - run: python scripts/dtc/build.py
+      - name: Save the fault code files to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add dtc/index.json dtc/meta.json dtc/g
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Update fault code database from OBDex with Swedish translation"
+          git pull -q --rebase origin "${{ github.ref_name }}"
+          git push -q origin "HEAD:${{ github.ref_name }}"
