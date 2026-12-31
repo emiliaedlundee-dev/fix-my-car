@@ -8,8 +8,8 @@ const YEARS=Array.from({length:YEAR_MAX-1989},(_,i)=>String(YEAR_MAX-i));
 const SUFFIX=["arna","erna","orna","are","ar","er","or","en","et","na","es","s"];
 const stem=w=>{for(const x of SUFFIX)if(w.endsWith(x)&&w.length-x.length>=4)return w.slice(0,-x.length);return w};
 // Arabic: ignore vowel marks and unify letter variants, since people rarely type them.
-const norm=s=>String(s).toLowerCase().normalize("NFKD").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
-const matches=(p,q)=>{const c=CATS.find(x=>x.id===p.c);const hay=norm(p.en.n+" "+p.sv.n+" "+(p.ar?p.ar.n+" "+(c&&c.ar||""):"")+" "+p.q);return norm(q).split(/\s+/).filter(Boolean).every(w=>hay.includes(stem(w)))};
+const norm=s=>String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+const matches=(p,q)=>{const c=CATS.find(x=>x.id===p.c);const hay=norm(p.en.n+" "+p.sv.n+" "+(p[LANG]&&LANG!=="sv"&&LANG!=="en"?p[LANG].n+" "+(c&&c[LANG]||""):"")+" "+p.q);return norm(q).split(/\s+/).filter(Boolean).every(w=>hay.includes(stem(w)))};
 
 /* ---------- language ---------- */
 let LANG="en";
@@ -48,9 +48,27 @@ disc:"<strong>Ansvarsfriskrivning:</strong> All information i den här appen och
 about:"Om appen",privacy:"Integritetspolicy",terms:"Villkor och ansvarsfriskrivning",photo:"Foto",paint:"Färg",
 LV:["","Lätt","Medel","Svår","Verkstad"],
 body:{h:"Halvkombi",d:"Sedan",e:"Kombi",s:"SUV",v:"Skåpbil",p:"Pickup",c:"Coupé",m:"Familjebil (MPV)"}}};
-if(typeof AR!=="undefined")I18N.ar=AR.ui;
+/* Language packs (lang/<code>.js) are loaded only when that language is chosen. */
+const LPV=1;
+function packReady(l){const P=LP[l];if(!P||P.done)return;P.done=1;
+ if(P.ui)I18N[l]=P.ui;
+ if(P.where&&typeof WHERE!=="undefined")for(const k in P.where)if(WHERE[k])P.t[WHERE[k][1]]=P.where[k];
+ const tm=P.time||{};const tT=t=>String(t||"").replace(/ to /g," "+(tm.to||"to")+" ").replace(/\bdays\b/g,tm.days||"days").replace(/\bh\b/g,tm.h||"h").replace(/\bmin\b/g,tm.min||"min").replace(/per side/g,tm.side||"per side").replace(/per pair/g,tm.pair||"per pair");
+ PARTS.forEach(p=>{const a=P.parts[p.en.n];const d=typeof DET!=="undefined"&&DET[p.en.n];
+  if(d&&P.det&&P.det[p.en.n])d[l]=P.det[p.en.n];
+  p[l]=a?{n:a[0],tools:a[1],tip:a[2],s:a[3],t:tT(p.en.t),steps:d&&d[l]?d[l].split("|"):p.en.steps}:p.en});
+ CATS.forEach(c=>{c[l]=(P.cats&&P.cats[c.id])||c.en});
+}
+function needPack(l,cb){
+ if(l==="sv"||l==="en"||LP[l]){packReady(l);return cb()}
+ const s=document.createElement("script");s.src="lang/"+l+".js?v="+LPV;
+ s.onload=()=>{packReady(l);cb()};s.onerror=()=>cb();document.head.appendChild(s);
+}
+const langSel=()=>`<label class="lsel">${ic("globe")}<select class="lgs" aria-label="Language / Språk">${LANGS.map(l=>`<option value="${l}" lang="${l}"${l===LANG?" selected":""}>${LNAME[l]}</option>`).join("")}</select></label>`;
+function setLang(l){if(!LANGS.includes(l))return;LANG=l;try{localStorage.setItem("fixcar.lang",LANG)}catch(x){}needPack(l,()=>{show();document.dispatchEvent(new Event("fmc-lang"))})}
+document.addEventListener("change",e=>{if(e.target.classList&&e.target.classList.contains("lgs"))setLang(e.target.value)});
 const T=k=>I18N[LANG]&&I18N[LANG][k]!==undefined?I18N[LANG][k]:I18N.en[k];
-const applyData=()=>{FMC_LANG=LANG;PARTS.forEach(p=>Object.assign(p,p[LANG]||p.en));CATS.forEach(c=>c.n=c[LANG]||c.en);document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr"};
+const applyData=()=>{FMC_LANG=LANG;PARTS.forEach(p=>Object.assign(p,p[LANG]||p.en));CATS.forEach(c=>c.n=c[LANG]||c.en);document.documentElement.lang=LANG;document.documentElement.dir=LP[LANG]&&LP[LANG].rtl?"rtl":"ltr"};
 
 /* ---------- generations (e.g. BMW 3 Series E46) ---------- */
 const gensOf=(b,m)=>(typeof GENS!=="undefined"&&GENS[b]&&GENS[b][m])||[];
@@ -120,7 +138,7 @@ const paintOf=()=>st.paint||PAINT[st.brand]||"#7d8fa1";
 
 /* ---------- icons ---------- */
 const I={
-pin:'<path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',back:'<path d="M15 5l-7 7 7 7"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',chev:'<path d="M9 5l7 7-7 7"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',
+pin:'<path d="M12 21s-6-6.2-6-11a6 6 0 0 1 12 0c0 4.8-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/>',back:'<path d="M15 5l-7 7 7 7"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',chev:'<path d="M9 5l7 7-7 7"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',
 brakes:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M5 7a9 9 0 0 1 5-3"/>',elec:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',lights:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
 wipers:'<path d="M4 18a10 10 0 0 1 16 0"/><path d="M12 18L7 8"/>',fluids:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',engine:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
 cooling:'<path d="M12 3v12"/><circle cx="12" cy="17" r="3"/><path d="M9 14V5a3 3 0 0 1 6 0v9"/>',hvac:'<circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 1-7 4-7s3 4-2 6M14 12c4 0 7 1 7 4s-4 3-6-2M12 14c0 4-1 7-4 7s-3-4 2-6M10 12c-4 0-7-1-7-4s4-3 6 2"/>',
@@ -148,7 +166,7 @@ const photoBlock=(b,m,big)=>{const p=m&&photo(b,m);
 
 function vHome(){
  const cont=st.brand&&st.mod?`<button class="cont" data-go="car"><span class="cimg">${photoBlock(st.brand,st.mod,false)}</span><span><small>${T("continueH")}</small><b>${esc(carName())}</b></span>${ic("chev","chev")}</button>`:"";
- return `<section class="hero"><div class="langs"><button class="lg" data-lang="sv">Svenska</button><button class="lg" data-lang="en">English</button><button class="lg" data-lang="ar" lang="ar">العربية</button></div><div class="hin">
+ return `<section class="hero">${langSel()}<div class="hin">
  <div class="hrow"><img class="logo" src="icon-192.png?v=12" alt="" width="64" height="64"><div><h1>Fix My Car</h1><p class="tag">${T("tagline")}</p></div></div>
  <p class="sub">${T("sub")}</p>
  <form class="sbox" id="sform" role="search">${ic("search")}<input id="q" type="search" placeholder="${esc(T("search"))}" aria-label="${esc(T("search"))}" value="${esc(st.q)}" autocomplete="off"></form>
@@ -253,7 +271,7 @@ function toolsBlock(p){
 function stepsOf(p){const d=typeof DET!=="undefined"&&DET[p.en.n];return d?(d[LANG]||d.en).split("|"):p.steps}
 function specBlock(p){
  if(typeof CARSPEC==="undefined"||!st.brand)return{top:"",mid:""};
- const r=CARSPEC.notes(p.en.n,carObj()),sv=LANG;
+ const r=CARSPEC.notes(p.en.n,carObj()),sv=LANG==="sv"||LANG==="en"?LANG:"tr";
  const top=r.off?`<div class="off"><strong>${T("offH")}</strong><p>${esc((r.off[sv]||r.off.en))}</p><p class="small">${T("offP")}</p></div>`:"";
  const more=!r.p.fuel||(!r.p.gear&&p.c==="clutch")?`<button class="link" data-go="year">${T("specMore")}</button>`:"";
  const mid=r.list.length||more?`<div class="card spec"><h3>${ic("pin")} ${T("specH")}: ${esc(carName())}</h3>${r.list.length?`<ul>${r.list.map(n=>`<li>${esc(n[sv]||n.en)}</li>`).join("")}</ul><p class="muted small">${T("specP")}</p>`:""}${more}</div>`:"";
@@ -291,7 +309,8 @@ function show(){
  $("bback").setAttribute("aria-label",T("back"));$("bback").querySelector("span").textContent=T("back");
  $("bhome").setAttribute("aria-label",T("home"));
  $("view").innerHTML=VIEWS[r]();
- document.querySelectorAll(".lg").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
+ const bl=$("blang");if(bl)bl.innerHTML=langSel();
+ document.querySelectorAll(".lgs").forEach(x=>x.value=LANG);
  $("view").className="view v-"+r;
  window.scrollTo(0,0);
  const f=$("sform");if(f)f.addEventListener("submit",e=>{e.preventDefault();const v=$("q").value.trim();st.q=v;if(v){if(route()==="search")show();else go("search")}});
@@ -305,7 +324,7 @@ document.addEventListener("click",e=>{
  if(t.id==="bhome")return goHome();
  const d=t.dataset;
  if(d.bz){const m=t.closest(".baymap");if(m){const on=t.classList.contains("on")?"":d.bz;m.querySelectorAll(".bz").forEach(g=>g.classList.toggle("on",g.dataset.bz===on));m.querySelector(".bzout").innerHTML=bayList(on,+m.dataset.cur)}return}
- if(d.lang){LANG=d.lang;try{localStorage.setItem("fixcar.lang",LANG)}catch(x){}show();return}
+ if(d.lang){setLang(d.lang);return}
  if(d.brand!==undefined){if(st.brand!==d.brand){st.mod="";st.gen="";st.year="";st.model="";st.fuel="";st.gear="";st.paint=""}st.brand=d.brand;save();go("models");return}
  if(d.mod!==undefined){if(st.mod!==d.mod){st.gen="";st.year="";st.model="";st.fuel="";st.gear=""}st.mod=d.mod;save();go("year");return}
  if(d.fuel!==undefined||d.gear!==undefined){const k=d.fuel!==undefined?"fuel":"gear";st[k]=st[k]===d[k]?"":d[k];save();const g=t.closest(".chipg");if(g)g.outerHTML=chips().split('</div></div>')[k==="fuel"?0:1]+'</div></div>';return}
@@ -317,5 +336,5 @@ document.addEventListener("click",e=>{
  if(d.go){go(d.go)}
 });
 document.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest(".hot,.bz");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();h.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
-show();
+needPack(LANG,show);
 }

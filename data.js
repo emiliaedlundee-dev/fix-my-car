@@ -1,8 +1,11 @@
-// Languages. Swedish and English are written in the data files; other languages
-// (ar.js) translate from the English text, and fall back to English when missing.
+// Languages. Swedish and English are written in the data files. Other languages live in
+// lang/<code>.js, are loaded only when chosen, and translate from the English text
+// (falling back to English when something is missing).
 var FMC_LANG="en";
-const LANGS=["sv","en","ar"];
-const ART=en=>(typeof AR!=="undefined"&&AR.t&&AR.t[en])||en;
+const LANGS=["sv","en","es","ar"];
+const LNAME={sv:"Svenska",en:"English",es:"Español",ar:"العربية"};
+const LP={};
+const ART=en=>{const P=LP[FMC_LANG];return (P&&P.t&&P.t[en])||en};
 const L3=(en,sv)=>FMC_LANG==="sv"?sv:FMC_LANG==="en"?en:ART(en);
 // Fix My Car data: brands, areas, jobs, guides (English + Swedish), models
 const BRANDS=["Toyota","Volkswagen","Volvo","Ford","Honda","BMW","Mercedes-Benz","Audi","Kia","Hyundai","Nissan","Skoda","Peugeot","Renault","Mazda","Opel","Tesla","Chevrolet","Jeep","Dodge","Chrysler","Cadillac","Lancia","RAM","GMC","Lincoln","Buick","Pontiac","Hummer","Saab","Seat","Cupra","Citroën","Fiat","Alfa Romeo","Mini","Dacia","Suzuki","Mitsubishi","Subaru","Lexus","Land Rover","Jaguar","Porsche","Polestar","Smart","DS","MG","BYD"];

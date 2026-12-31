@@ -343,8 +343,8 @@ function notes(job,car){
  const fill=(s,ar)=>s.replace(/\{car\}/g,name||p.b).replace(/\{brand\}/g,p.b).replace(/\{oil\}/g,(ar?ART:String)((OIL[p.b]||["",""])[0])).replace(/\{oilsv\}/g,(OIL[p.b]||["",""])[1]).replace(/\{cool\}/g,COOL[p.b]||"");
  const hit=(jobs)=>jobs==="*"||jobs.includes(job);
  const off=NOT.find(r=>hit(r[0])&&r[1](p));
- const list=off?[]:R.filter(r=>hit(r[0])&&r[1](p)).map(r=>({en:fill(r[2]),sv:fill(r[3]),ar:fill(ART(r[2]),1)}));
- return{p,off:off?{en:fill(off[2]),sv:fill(off[3]),ar:fill(ART(off[2]),1)}:null,list};
+ const list=off?[]:R.filter(r=>hit(r[0])&&r[1](p)).map(r=>({en:fill(r[2]),sv:fill(r[3]),tr:fill(ART(r[2]),1)}));
+ return{p,off:off?{en:fill(off[2]),sv:fill(off[3]),tr:fill(ART(off[2]),1)}:null,list};
 }
 return{notes,scene,profile,detect,isEV:(b,m)=>inList(EV,b,m)};
 })();
