@@ -7,31 +7,39 @@ UA = "FixMyCarBot/1.0 (https://github.com/emiliaedlundee-dev/fix-my-car)"
 src = open("data.js", encoding="utf8").read()
 M = re.search(r"const MODELS=\{(.*?)\};", src, re.S).group(1)
 BR = [(b, v.split(",")) for b, v in re.findall(r'"([^"]+)":"([^"]+)"', M)]
-BADW = "buttons button console switches interior innen engine motorraum rear heck back badge dash logo emblem wheel wheels felge detail cockpit inside seat seats trunk boot light lights lamp grille crash wreck damage damaged race racing rally police polizei taxi toy lego diecast miniature concept prototype limo limousine tuning rust interieur steering ambulance fire camper advert brochure drawing sketch map hinten heckansicht rückansicht tail engine bay dashboard key".split()
+BADW = "buttons button console switches interior innen engine motorraum rear heck back badge dash logo emblem wheel wheels felge detail cockpit inside seat seats trunk boot light lights lamp grille crash wreck damage damaged race racing rally police polizei taxi toy lego diecast miniature concept prototype limo limousine tuning rust interieur steering ambulance fire camper advert brochure drawing sketch map hinten heckansicht rückansicht tail engine bay dashboard key crowd people spectators parade festival airplane aircraft plane motorcycle motorbike scooter bike".split()
 BAD = re.compile(r"\b(" + "|".join(BADW) + r")\b|model car|\.svg|\.tif|\.png", re.I)
 OK = re.compile(r"^(CC BY(-SA)? [0-9.]+|CC0|Public domain)", re.I)
 os.makedirs("photos", exist_ok=True)
 IDX = "photos/index.json"
 idx = json.load(open(IDX)) if os.path.exists(IDX) else {}
-def req(url, tries=6):
+START = time.time()
+def req(url, tries=3):
     for i in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
                 return r.read()
         except Exception as e:
-            print("  retry", getattr(e, "code", e), flush=True); time.sleep(10 * (i + 1))
+            print("  retry", getattr(e, "code", e), flush=True); time.sleep(15 * (i + 1))
     return None
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
-def search(q, mt, bn):
+def search(q, mt, bn, brand=""):
     u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrsearch": q, "gsrnamespace": "6", "gsrlimit": "50", "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": "960", "iiextmetadatafilter": "LicenseShortName|Artist"})
-    b = req(u)
-    if not b: return []
+    for i in range(3):
+        b = req(u)
+        if not b: return None
+        d = json.loads(b)
+        if "error" not in d: break
+        print("  api error", d["error"].get("code"), flush=True); time.sleep(15 * (i + 1))
+    else: return None
+    pages = d.get("query", {}).get("pages", {})
+    print("  search", repr(q), len(pages), "results", flush=True)
     L = []
-    for p in json.loads(b).get("query", {}).get("pages", {}).values():
+    for p in pages.values():
         t = p["title"]; tl = t.lower(); flat = re.sub(r"[-_ ,()]", "", tl)
         ii = (p.get("imageinfo") or [{}])[0]; md = ii.get("extmetadata", {})
         lic = html.unescape(md.get("LicenseShortName", {}).get("value", ""))
-        if not tl.endswith((".jpg", ".jpeg")) or mt not in flat or BAD.search(t[5:]) or not OK.search(lic): continue
+        if not tl.endswith((".jpg", ".jpeg")) or mt not in flat or BAD.search(re.sub(re.escape(brand), "", t[5:], flags=re.I) if brand else t[5:]) or not OK.search(lic): continue
         w, h = ii.get("width", 0), ii.get("height", 1)
         if w < 1000 or w < h * 1.25 or w > h * 2.2: continue
         sc = -p.get("index", 50) * 0.1
@@ -47,17 +55,20 @@ found = 0
 for b, ms in BR:
     bn = re.sub(r"[-_ ]", "", b.lower())
     for m in ms:
+        if time.time() - START > 1500: break
         k = f"{b}|{m}"
         mt = re.sub(r"[-_ ]", "", m.lower())
         old = idx.get(k)
         if k in REDO and idx.get(k + "#tried") == REDO[k]: continue
         if k in REDO and (not old or old.get("q") != REDO[k]):
             q, _, rx = REDO[k].partition("||")
-            L = [x for x in search(q, mt, bn) if (not old or x[3] != old.get("u")) and (not rx or re.search(rx, x[1].lower()))]
+            L = search(q, mt, bn, b)
+            if L is None: print("-- ", k, "search busy, try later", flush=True); continue
+            L = [x for x in L if (not old or x[3] != old.get("u")) and (not rx or re.search(rx, x[1].lower()))]
             L = [x for x in L if re.search(r"front|vorne|3/4|\bfl\b|avant", x[1].lower())] or L
         elif old: continue
-        else: L = search(f'"{b}" "{m}"', mt, bn) or search(f"{b} {m}", mt, bn)
-        time.sleep(1)
+        else: L = search(f'"{b}" "{m}"', mt, bn, b) or search(f"{b} {m}", mt, bn, b) or []
+        time.sleep(3)
         for sc, t, tu, page, lic, art in L[:3]:
             data = req(tu)
             if not data: continue
@@ -79,5 +90,5 @@ for b, ms in BR:
                 if os.path.exists(old["f"]): os.remove(old["f"])
                 idx[k + "#tried"] = REDO[k]
         json.dump(idx, open(IDX, "w", encoding="utf8"), ensure_ascii=False, indent=0, sort_keys=True)
-        time.sleep(1)
+        time.sleep(3)
 print("found", found, "total", len(idx))

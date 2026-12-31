@@ -20,13 +20,13 @@ SÅ FUNKAR DET
 
 DET HÄR FÅR DU
 • 141 reparationer i 14 områden: bromsar, batteri och el, lampor, torkare, vätskor, motor, kylning, värme och AC, fjädring, koppling, bränsle, avgas, hjul och kaross
-• 29 bilmärken och över 600 modeller, bland annat Volvo, Volkswagen, Toyota, Ford, BMW, Tesla, Chevrolet och Jeep
+• 49 bilmärken och över 850 modeller, bland annat Volvo, Volkswagen, Toyota, Ford, BMW, Tesla, Chevrolet och Jeep
 • Tydliga steg-för-steg-guider med tips för nybörjare
 • Skisser som visar exakt var delen sitter och hur den ser ut
 • Svårighetsgrad, ungefärlig tid och vilka verktyg du behöver
 • Säkerhetstips för varje jobb
 • En knapp som öppnar YouTube-videor för exakt din bilmodell
-• Svenska och engelska
+• Svenska, engelska och arabiska
 • Guiderna fungerar utan internet (videorna behöver internet)
 • Gratis att ladda ner och använda, inget konto behövs
 • Ta bort reklamen för alltid med ett engångsköp på 19 kr
