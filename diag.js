@@ -10,6 +10,7 @@ const ICON = {
  diag: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
  code: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h4M7 14h10"/>',
  chev: '<path d="M9 5l7 7-7 7"/>',
+ sym: '<path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17h.01"/>',
  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
 };
 
@@ -110,12 +111,13 @@ const SYN = { oxygen: ["o2", "oxygen"], lambda: ["o2", "lambda"], lambdasond: ["
 const POP = ["P0420", "P0300", "P0171", "P0101", "P0442", "P0128", "P0401", "P0700"];
 
 function home() {
- return `<button class="dhome" data-mx="diag" data-a="hub"><span class="dhi">${svgI(ICON.diag)}</span><span><b>${L("AutoDiagnos: find the fault", "AutoDiagnos: hitta felet")}</b><small>${L("Look up fault codes from a code reader and see what they mean", "Slå upp felkoder från en kodläsare och se vad de betyder")}</small></span>${svgI(ICON.chev)}</button>`;
+ return `<button class="dhome" data-mx="diag" data-a="hub"><span class="dhi">${svgI(ICON.diag)}</span><span><b>${L("AutoDiagnos: find the fault", "AutoDiagnos: hitta felet")}</b><small>${L("Describe a problem or look up a fault code", "Beskriv ett problem eller slå upp en felkod")}</small></span>${svgI(ICON.chev)}</button>`;
 }
 function vHub() {
  return `<div class="wrap"><h1 class="h1">AutoDiagnos</h1><p class="lead">${L("Find and understand what is wrong with your car.", "Hitta och förstå vad som är fel på bilen.")}</p>
  <div class="areas dhub">
   <button class="area" data-mx="diag" data-a="codes">${svgI(ICON.code)}<b>${L("Fault codes", "Felkoder")}</b><small>${L("Type or search a code", "Skriv eller sök en kod")}</small></button>
+  <button class="area" data-mx="sym" data-a="list">${svgI(ICON.sym)}<b>${L("Symptoms", "Symptom")}</b><small>${L("Describe what the car does", "Beskriv vad bilen gör")}</small></button>
  </div>
  <div class="risk">${L("<strong>A fault code is a clue, not a verdict.</strong> It points to a system or problem area and does not prove which part is broken. If you are unsure, take the car to a workshop.", "<strong>En felkod är en ledtråd, inte ett facit.</strong> Den pekar på ett system eller problemområde och bevisar inte vilken del som är trasig. Om du är osäker, lämna bilen till en verkstad.")}</div></div>`;
 }

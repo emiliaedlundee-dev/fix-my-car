@@ -59,3 +59,22 @@ test("code rules: generic and manufacturer ranges", () => {
   assert.equal(classify("U0100"), "generic");
   assert.equal(classify("C2000"), "maker");
 });
+
+test("symptom guide: every path ends in a result, both languages, real guides", () => {
+  const ctx = { window: {} };
+  vm.runInNewContext(fs.readFileSync("symptoms.js", "utf8"), ctx);
+  const raw = fs.readFileSync("data.js", "utf8");
+  const { SYM } = ctx.window.FMC_SYM;
+  let results = 0;
+  const two = (x, w) => { assert.ok(Array.isArray(x) && x.length === 2 && x[0].trim() && x[1].trim() && x[0] === x[0].trim() && x[1] === x[1].trim(), w); };
+  const walk = (n, w) => {
+    if (n.q) { two(n.q, w); assert.ok(n.y && n.n, w); walk(n.y, w + "/y"); walk(n.n, w + "/n"); return; }
+    results++;
+    two(n.r, w); assert.ok([1, 2, 3].includes(n.s), w); assert.ok(n.a.length > 0, w);
+    n.a.forEach(a => two(a, w)); if (n.x) two(n.x, w);
+    if (n.s === 3) assert.ok(n.x, "stop result needs advice " + w);
+    for (const g of n.g) assert.ok(raw.includes(`,"${g}",`), "unknown guide " + g + " in " + w);
+  };
+  for (const s of SYM) { two(s.n, s.id); walk(s.t, s.id); }
+  assert.ok(results >= 25, "results " + results);
+});
