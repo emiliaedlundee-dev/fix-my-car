@@ -136,6 +136,7 @@ async function readAll() {
  const p = await cmd("0A", 8000); if (!errorIn(p)) c.permanent = parseDTCs(p, "0A", S.can);
  S.codes = c;
  const all = [...new Set([...c.stored, ...c.pending, ...c.permanent])];
+ S.toOrder = !!(window.FMC_SHOP && window.FMC_SHOP.addCodes(all));
  if (window.FMC_HIST && window.FMC_HIST.addScan) window.FMC_HIST.addScan({ codes: c, mil: S.status && S.status.mil, reader: S.link.dev && S.link.dev.name });
  return all;
 }

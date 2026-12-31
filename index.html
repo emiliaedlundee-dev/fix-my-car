@@ -241,6 +241,8 @@ html[dir=rtl] svg text{direction:ltr;unicode-bidi:plaintext}
 .ghist{list-style:none;padding:0;margin:8px 0}.ghist li{background:var(--card);border-radius:14px;padding:12px 14px;margin:8px 0;box-shadow:var(--shadow)}.ghist b{display:block}.ghist p{margin:6px 0 0}.gdt{font-size:13px;color:var(--muted,#667)}.ghist .link{min-height:32px;padding:4px 0;font-size:13px}
 .grem{display:flex;align-items:center;gap:10px}.grem.due{border-left:6px solid #f08c00}
 .mot{list-style:none;padding:0;margin:8px 0}.mot li{background:var(--card);border-radius:14px;padding:6px 14px 10px;margin:8px 0;box-shadow:var(--shadow)}.mot li.ok{opacity:.65}.mot .dchk{align-items:flex-start;font-weight:400}.mot .dchk input{flex:none;margin-top:2px}.mlinks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0 34px}
+.shopl{display:block;margin:0 0 6px auto;font-size:14px;min-height:36px}.rpre{white-space:pre-wrap}
+@media print{.bar,.links,footer,.noprint,#noads,.shopl{display:none!important}body{background:#fff}.report .card{box-shadow:none}}
 .dlist{margin:6px 0 0;padding-left:20px}.dlist li{margin:6px 0}
 .dlk{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;margin-right:4px;background:light-dark(#e9edf3,#2a3242)}.dlk.high{background:#ffc93c;color:#1a1d22}
 .dcomp{display:flex;flex-wrap:wrap;gap:6px}.dcomp span{background:light-dark(#eef2f8,#232b3b);border-radius:99px;padding:4px 10px;font-size:14px}
@@ -264,10 +266,11 @@ html[dir=rtl] svg text{direction:ltr;unicode-bidi:plaintext}
 <script src="garage.js?v=1"></script>
 <script src="checks.js?v=1"></script>
 <script src="mot.js?v=1"></script>
+<script src="workshop.js?v=1"></script>
 <script src="diag.js?v=3"></script>
 <script src="symptoms.js?v=2"></script>
-<script src="obd.js?v=1"></script>
-<script src="obdui.js?v=1"></script>
+<script src="obd.js?v=2"></script>
+<script src="obdui.js?v=2"></script>
 <script src="app.js?v=26"></script>
 <script>
 if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}

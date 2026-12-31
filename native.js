@@ -14,7 +14,11 @@
   const TESTING = false;
   // The product ID you create in Play Console (Monetize > In-app products).
   const PRODUCT_ID = "remove_ads";
-  const FALLBACK_PRICE = "19 kr";
+  const FALLBACK_PRICE = "59 kr";
+  // Workshop subscription (Play Console > Monetize > Subscriptions): product id and its base plan id.
+  const PRO_ID = "workshop";
+  const PRO_PLAN = "monthly";
+  const PRO_FALLBACK = "149 kr";
   // -------------------------------------------------------------------------
 
   const AdMob = Cap.registerPlugin("AdMob");
@@ -109,10 +113,43 @@
     if (bannerOn) { try { await AdMob.removeBanner(); } catch (e) {} bannerOn = false; }
   }
 
+  // ---- Workshop subscription ------------------------------------------------
+  const PRO_KEY = "fixcar.pro";
+  let proPrice = PRO_FALLBACK;
+  const setPro = v => { try { v ? localStorage.setItem(PRO_KEY, "1") : localStorage.removeItem(PRO_KEY); } catch (e) {} };
+  const hasPro = () => { try { return localStorage.getItem(PRO_KEY) === "1"; } catch (e) { return false; } };
+  const proOwned = list => (list || []).some(p => p.productIdentifier === PRO_ID && (p.purchaseState === "PURCHASED" || p.purchaseState === "1" || p.purchaseState === 1));
+  async function checkPro() {
+    try { const r = await Store.getPurchases({ productType: "subs" }); const on = proOwned(r.purchases); setPro(on); return on; }
+    catch (e) { return hasPro(); } // offline: trust what we saved
+  }
+  window.FMC_PRO = {
+    native: true,
+    active: hasPro,
+    price: () => proPrice,
+    check: checkPro,
+    async buy() {
+      const tr = await Store.purchaseProduct({ productIdentifier: PRO_ID, planIdentifier: PRO_PLAN, productType: "subs" });
+      if (tr && (tr.purchaseState === "PENDING" || tr.purchaseState === "2")) return "pending";
+      await checkPro(); if (hasPro()) await removeAds();
+      return hasPro() ? "ok" : "failed";
+    },
+    async restore() { try { await Store.restorePurchases(); } catch (e) {} const on = await checkPro(); if (on) await removeAds(); return on; },
+    manage() { window.open("https://play.google.com/store/account/subscriptions?sku=" + PRO_ID + "&package=se.emiliaedlundee.fixmycar", "_blank"); },
+  };
+  async function loadProPrice() {
+    try {
+      const r = await Store.getProducts({ productIdentifiers: [PRO_ID], productType: "subs" });
+      const p = (r.products || []).find(x => x.identifier === PRO_PLAN) || (r.products || [])[0];
+      if (p && p.priceString) proPrice = p.priceString;
+    } catch (e) {}
+  }
+
   async function checkPurchases() {
     try {
       const r = await Store.getPurchases({ productType: "inapp" });
       if (owned(r.purchases)) { await removeAds(); return true; }
+      if (await checkPro()) { await removeAds(); return true; } // workshop subscribers get no ads
       setNoAds(false); // e.g. refunded
       return false;
     } catch (e) {
@@ -181,6 +218,8 @@
     draw();
     const paid = await checkPurchases();
     loadPrice();
+    loadProPrice();
+    document.dispatchEvent(new Event("fmc-pro"));
     if (!paid) startAds();
   }
 

@@ -46,6 +46,19 @@ await q.goto('about:blank');await q.goto(BASE+'/#mot');await q.waitForTimeout(50
 const t=await q.textContent('.wrap');console.log('mot:',/maj 2027/.test(t),await q.isChecked('[data-id="horn"]'));
 if(!/maj 2027/.test(t)||!(await q.isChecked('[data-id="horn"]')))errs.push("mot state lost");
 await q.screenshot({path:'tests/mot.png',fullPage:true});await q.close()}
+// Workshop: locked without a subscription, works with one (simulated)
+{const q=await b.newPage({viewport:{width:390,height:844}});q.on('pageerror',e=>errs.push("shop: "+e.message));
+await q.addInitScript(()=>{try{localStorage.setItem('fixcar.lang','sv')}catch(e){}});
+await q.goto(BASE+'/#shop');await q.waitForTimeout(400);
+if(!/Verkstadsversionen finns i/.test(await q.textContent('.wrap')))errs.push("shop not locked on web");
+await q.addInitScript(()=>{window.FMC_PRO={native:true,active:()=>true,price:()=>"149 kr",check:async()=>true,buy:async()=>"ok",restore:async()=>true,manage(){}}});
+await q.goto('about:blank');await q.goto(BASE+'/#shop');await q.waitForTimeout(400);
+await q.click('[data-a="new"]');await q.fill('#nname','Anna Andersson');await q.fill('#nreg','abc123');await q.fill('#ndesc','Volvo V70 2008');await q.fill('#nissue','Motorlampan lyser');await q.click('[data-a="create"]');await q.waitForTimeout(150);
+await q.fill('#ocodes','P0420');await q.fill('#owork','Bytt lambdasond bak');await q.click('[data-a="saveorder"]');await q.waitForTimeout(100);
+await q.click('[data-a="report"]');await q.waitForTimeout(900);
+const r=await q.textContent('.report');console.log('shop report:',/#1/.test(r),/P0420/.test(r),/Anna/.test(r));
+if(!(/P0420/.test(r)&&/Anna Andersson/.test(r)&&/Bytt lambdasond/.test(r)&&/Catalyst|Katalysator/.test(r)))errs.push("shop report incomplete");
+await q.screenshot({path:'tests/shop.png',fullPage:true});await q.close()}
 // My car: save a car, add history and a reminder, survive a reload
 {const q=await b.newPage({viewport:{width:390,height:844}});q.on('pageerror',e=>errs.push("garage: "+e.message));
 await q.addInitScript(()=>{try{if(!localStorage.getItem('fixcar.lang')){localStorage.setItem('fixcar.lang','sv');localStorage.setItem('fixcar',JSON.stringify({brand:"Volvo",mod:"V70",year:"2008"}))}}catch(e){}});

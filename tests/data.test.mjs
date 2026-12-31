@@ -173,3 +173,18 @@ test("MOT: due dates follow Transportstyrelsen's 36/24/14 month rule and the lis
   assert.equal(M.dueMonth("last", "", 2), "");
   for (const [id, t, g] of M.ITEMS) { assert.ok(t[0] && t[1], id); for (const j of g) assert.ok(raw.includes(`,"${j}",`), "unknown guide " + j); }
 });
+
+test("workshop: data is cleaned, numbered and backed up", () => {
+  const mem = () => { const m = {}; return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, m }; };
+  const ctx = { window: { localStorage: mem() }, document: { addEventListener() {} }, navigator: {} };
+  vm.runInNewContext(fs.readFileSync("workshop.js", "utf8"), ctx);
+  const W = ctx.window.FMC_SHOP_LOGIC;
+  const d = W.sanitize({ cust: [{ id: "c1", name: "Anna" }, { name: "" }], orders: [{ id: "o1", cust: "c1", car: { reg: "abc123", km: "120000" }, codes: ["P0420", "x"] }, { id: "o2", cust: "c1" }, { id: "o3", cust: "nobody" }] });
+  assert.equal(d.cust.length, 1); assert.equal(d.orders.length, 2);
+  assert.deepEqual([...d.orders.map(o => o.no)], [1, 2]);
+  assert.equal(d.orders[0].car.reg, "ABC123"); assert.equal(d.orders[0].car.km, 120000); assert.deepEqual([...d.orders[0].codes], ["P0420"]);
+  // without a subscription nothing can be added from the OBD2 reader
+  assert.equal(ctx.window.FMC_SHOP.addCodes(["P0420"]), false);
+  const ls = mem(); W.store(ls, d); W.store(ls, W.sanitize({ ...d, cust: [] }));
+  ls.m[W.KEY] = "{bad"; assert.equal(W.load(ls).cust.length, 1);
+});
