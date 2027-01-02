@@ -24,3 +24,10 @@ jobs:
           python3 -m http.server 8765 >/dev/null 2>&1 &
           sleep 2
           node tests/browser.cjs
+      - name: Android copy of the app (ads, purchases and Bluetooth bridge)
+        run: |
+          npm ci --no-audit --no-fund
+          node scripts/build-www.mjs
+          (cd www && python3 -m http.server 8766 >/dev/null 2>&1 &)
+          sleep 2
+          node tests/www.cjs

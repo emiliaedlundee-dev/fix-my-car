@@ -29,8 +29,18 @@ for (const f of readdirSync(OUT)) {
 rmSync(`${OUT}/sw.js`, { force: true });
 
 // Ads and the "Remove ads" purchase (native.js) are only for the Android app.
+// capacitor.js (from @capacitor/core) gives Capacitor.registerPlugin, which native.js and the
+// Bluetooth OBD2 reader (obd.js) need. Android's own bridge does not include it, and without it
+// ads, purchases and Bluetooth silently do nothing. It must load before every other script.
+cpSync("node_modules/@capacitor/core/dist/capacitor.js", `${OUT}/capacitor.js`);
 const idx = `${OUT}/index.html`;
-writeFileSync(idx, readFileSync(idx, "utf8").replace("</body>", '<script src="native.js"></script>\n</body>'));
+let html = readFileSync(idx, "utf8");
+const first = html.indexOf("<script src=");
+if (first < 0) throw new Error("no script tag in index.html");
+html = html.slice(0, first) + '<script src="capacitor.js"></script>\n' + html.slice(first);
+html = html.replace("</body>", '<script src="native.js"></script>\n</body>');
+writeFileSync(idx, html);
+for (const need of ["capacitor.js", "native.js"]) if (!existsSync(`${OUT}/${need}`)) throw new Error(need + " missing");
 
 if (!existsSync(`${OUT}/index.html`)) throw new Error("index.html missing");
 console.log("www/ ready:", readdirSync(OUT).join(", "));
