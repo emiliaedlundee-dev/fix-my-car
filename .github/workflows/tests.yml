@@ -27,6 +27,7 @@ jobs:
       - name: Android copy of the app (ads, purchases and Bluetooth bridge)
         run: |
           npm ci --no-audit --no-fund
+          npm install --no-save playwright@1
           node scripts/build-www.mjs
           (cd www && python3 -m http.server 8766 >/dev/null 2>&1 &)
           sleep 2
