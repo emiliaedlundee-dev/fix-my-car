@@ -100,14 +100,14 @@ def loc_sv(loc):
 
 def acr_case(sv, core):
     # The model sometimes changes the case of abbreviations (EVAP -> eVAP, EV -> ev). Put them back.
-    for w in set(re.findall(r"[A-Za-z0-9/]+", core)):
+    for w in set(re.findall(r"[A-Za-z0-9/]+", core)) | set(re.findall(r"[A-Za-z0-9]+", core)):
         if ACR.match(w) and len(w) > 1:
             sv = re.sub(r"(?i)(?<![A-Za-zåäöÅÄÖ])" + re.escape(w) + r"(?![a-zåäö])", w, sv)
     return sv
 def good(sv, core):
     if not sv: return False
     if re.search(r"70\d\d|\b70\d\b", sv): return False          # a protected letter got lost
-    if len(sv) > 2 * len(core) + 25: return False                  # the model invented text
+    if len(sv) > 1.6 * len(core) + 12: return False                  # the model invented text
     return True
 def lower1(s):
     w = s.split(" ", 1)[0]

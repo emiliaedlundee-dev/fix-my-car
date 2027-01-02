@@ -1,12 +1,10 @@
 name: Fault code database
 
 # Builds dtc/ (OBD2 fault codes) from OBDex (CC0) and translates the texts to Swedish with Opus-MT.
+# Run it by hand (Actions > Fault code database > Run workflow), then run "Fault code names (Swedish)".
 # Runs on GitHub because the translation model is too slow and too large for anything else, and it's free here.
 on:
   workflow_dispatch:
-  push:
-    branches: ["claude/autodiagnos"]
-    paths: ["scripts/dtc/extract.py", "scripts/dtc/translate.py", "scripts/dtc/build.py", ".github/workflows/dtc.yml"]
 
 permissions:
   contents: write
