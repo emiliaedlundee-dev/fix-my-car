@@ -89,7 +89,7 @@ def restore(sv):
     return sv
 
 FIX = [(r'[Mm]issbildning\w*', 'feltändning'), (r'[Ff]eltändningsfel', 'feltändning'), (r'\b[Dd]rivrutin\w*', 'förar'), (r'\bförar\s+', 'förar'),
-       (r'\bstolen\b', 'sätet'), (r'\bbaksätet\b', 'bak'), (r'\bBank\b', 'bank'), (r'\s+', ' ')]
+       (r'\bstolen\b', 'sätet'), (r'\bbaksätet\b', 'bak'), (r'\bBank\b', 'bank'), (r'\bkamera\b', 'kam'), (r'\binjektionsspruta\b', 'insprutare'), (r'\binjektor\b', 'insprutare'), (r'\s+', ' ')]
 def fix(s):
     for a, b in FIX: s = re.sub(a, b, s)
     return s.strip(" ,.:")
@@ -98,13 +98,28 @@ def loc_sv(loc):
     loc = loc.strip("() -–")
     return " ".join(LOCW.get(w, w) for w in loc.split())
 
+def acr_case(sv, core):
+    # The model sometimes changes the case of abbreviations (EVAP -> eVAP, EV -> ev). Put them back.
+    for w in set(re.findall(r"[A-Za-z0-9/]+", core)):
+        if ACR.match(w) and len(w) > 1:
+            sv = re.sub(r"(?i)(?<![A-Za-zåäöÅÄÖ])" + re.escape(w) + r"(?![a-zåäö])", w, sv)
+    return sv
+def good(sv, core):
+    if not sv: return False
+    if re.search(r"70\d\d|\b70\d\b", sv): return False          # a protected letter got lost
+    if len(sv) > 2 * len(core) + 25: return False                  # the model invented text
+    return True
+def lower1(s):
+    w = s.split(" ", 1)[0]
+    return s if (ACR.match(w) or any(ch.isupper() for ch in w[1:])) else s[:1].lower() + s[1:]
+
 def build(code, title, tr):
     if code in OVR: return OVR[code]
     pre, core, des, suf, loc = parse(title)
-    c = fix(restore(tr.get(mt_input(core), ""))) if core else ""
-    if core and not c: return ""
+    c = acr_case(fix(restore(tr.get(mt_input(core), ""))), core) if core else ""
+    if core and not good(c, core): return ""
     c = c[:1].upper() + c[1:]
-    if pre: c = PRE[pre] + " " + (c[:1].lower() + c[1:] if not ACR.match(c.split()[0]) else c)
+    if pre: c = PRE[pre] + " " + lower1(c)
     if des: c += " " + des
     s = dict(SUF).get(suf, "")
     out = c + (": " + s if s else "")
@@ -121,20 +136,21 @@ def main():
         print(len(segs), "part names to translate")
         return
     tr = json.load(open("dtc/work/sv-t.json", encoding="utf8"))
-    new = {}
+    new, dropped = {}, 0
     for r in idx:
         sv = build(r[0], r[1], tr)
         if sv: new[r[0]] = sv
+        else: dropped += 1
     left = sum(1 for v in new.values() if ENG.search(v))
     for r in idx:
-        if r[0] in new: r[2] = new[r[0]]
+        r[2] = new.get(r[0], "")   # no Swedish name is better than a wrong one: the app then shows English
     json.dump(idx, open(IDX, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
     for f in glob.glob("dtc/g/*.json"):
         g = json.load(open(f, encoding="utf8"))
         for e in g:
-            if e["c"] in new: e["t"]["sv"] = new[e["c"]]
+            e["t"]["sv"] = new.get(e["c"]) or None
         json.dump(g, open(f, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
-    print(len(new), "names updated;", left, "still contain English words")
+    print(len(new), "names updated;", dropped, "left in English;", left, "still contain English words")
     import random; random.seed(7)
     for r in random.sample(idx, 60): print(r[0], "|", r[1], "|", r[2])
     for c in ["P0171", "P0300", "P0420", "P0101", "U0100", "B0001", "C0035", "P0603", "B1000"]:

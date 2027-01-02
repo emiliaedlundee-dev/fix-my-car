@@ -105,7 +105,7 @@ const setCur = c => { cur = c; showEn = false; try { sessionStorage.setItem("fix
 /* ---------- text helpers ---------- */
 // Swedish texts are machine translated. Other languages show English for now.
 const tx = o => { if (!o) return ""; if (isSv() && o.sv && !showEn) return o.sv; return o.en; };
-const mtNote = e => isSv() && e.t.sv ? `<p class="muted small dmt">Texterna är översatta automatiskt från engelska och kan innehålla fel. <button class="link" data-mx="diag" data-a="en">${showEn ? "Visa svenska" : "Visa originalet på engelska"}</button></p>` : (isSv() ? `<p class="muted small">Svensk översättning saknas för den här koden, så texten visas på engelska.</p>` : "");
+const mtNote = e => isSv() && (e.d.sv || e.t.sv) ? `<p class="muted small dmt">Texterna är översatta automatiskt från engelska och kan innehålla fel. <button class="link" data-mx="diag" data-a="en">${showEn ? "Visa svenska" : "Visa originalet på engelska"}</button></p>` : (isSv() ? `<p class="muted small">Svensk översättning saknas för den här koden, så texten visas på engelska.</p>` : "");
 
 /* ---------- screens ---------- */
 const searchBox = (ph) => `<form class="sbox inl" id="dform" role="search">${svgI(ICON.search)}<input id="dq" type="search" inputmode="text" autocapitalize="characters" placeholder="${E(ph)}" aria-label="${E(ph)}" value="${E(q)}" autocomplete="off"></form>`;

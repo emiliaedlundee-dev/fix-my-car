@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["claude/autodiagnos"]
-    paths: ["scripts/dtc/**", ".github/workflows/dtc.yml"]
+    paths: ["scripts/dtc/extract.py", "scripts/dtc/translate.py", "scripts/dtc/build.py", ".github/workflows/dtc.yml"]
 
 permissions:
   contents: write
